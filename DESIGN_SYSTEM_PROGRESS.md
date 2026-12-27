@@ -42,7 +42,7 @@ Version 1.0.0 is tagged in git but not on a public registry. Still open:
 
 1. Test with NVDA, JAWS or VoiceOver. Automated checks do not replace this.
 2. Test in Firefox and Safari. Only Chromium has been used.
-3. Check that the npm name is free, choose a licence and publish. The package is private.
+3. Register the npm scope and publish. The package is private.
 4. Run these checks in CI.
 
 ## Architecture decisions

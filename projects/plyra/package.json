@@ -2,6 +2,7 @@
   "name": "@plyra/ui",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Plyra design system for Angular.",
   "sideEffects": [
     "**/*.css"

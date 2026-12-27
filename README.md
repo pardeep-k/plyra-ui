@@ -33,3 +33,7 @@ See [docs/installation.md](docs/installation.md), then [docs/getting-started.md]
 - [Accessibility](docs/accessibility.md)
 - [Contributing](CONTRIBUTING.md) and the [component checklist](docs/component-checklist.md)
 - [Changelog](CHANGELOG.md)
+
+## Licence
+
+[MIT](LICENSE)

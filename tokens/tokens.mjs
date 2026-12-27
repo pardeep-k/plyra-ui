@@ -1,4 +1,4 @@
-/* The single source of truth for every Keel design token.
+/* The single source of truth for every Plyra design token.
    `npm run generate` turns this file into CSS variables, a typed TS module and tokens.json. */
 
 export const palette = {
@@ -301,7 +301,7 @@ export const themes = { light, dark, highContrastLight, highContrastDark };
 export const foundations = {
   typography: {
     'font-sans': "'Archivo Variable', 'Archivo', system-ui, 'Segoe UI', sans-serif",
-    'font-display': 'var(--kl-font-sans)',
+    'font-display': 'var(--pl-font-sans)',
     'font-mono': "ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace",
     'display-stretch': '112%',
     'text-2xs': '0.6875rem',
@@ -383,16 +383,16 @@ export const foundations = {
   borders: {
     'border-hairline': '1px',
     'border-thick': '2px',
-    'keel-line': '3px',
+    'ply-line': '3px',
     'focus-width': '2px',
     'focus-offset': '2px',
   },
   elevation: {
     'shadow-0': 'none',
-    'shadow-1': '0 1px 2px var(--kl-shadow-color)',
-    'shadow-2': '0 2px 8px -2px var(--kl-shadow-color)',
-    'shadow-3': '0 8px 24px -8px var(--kl-shadow-color), 0 2px 6px -2px var(--kl-shadow-color)',
-    'shadow-4': '0 24px 56px -16px var(--kl-shadow-color), 0 6px 16px -6px var(--kl-shadow-color)',
+    'shadow-1': '0 1px 2px var(--pl-shadow-color)',
+    'shadow-2': '0 2px 8px -2px var(--pl-shadow-color)',
+    'shadow-3': '0 8px 24px -8px var(--pl-shadow-color), 0 2px 6px -2px var(--pl-shadow-color)',
+    'shadow-4': '0 24px 56px -16px var(--pl-shadow-color), 0 6px 16px -6px var(--pl-shadow-color)',
   },
   layers: {
     'z-base': '0',

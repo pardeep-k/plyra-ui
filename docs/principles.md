@@ -1,10 +1,10 @@
 # Design principles
 
-Keel is made for tools that people use for hours. These five principles settle most decisions.
+Plyra is made for tools that people use for hours. These five principles settle most decisions.
 
 ## Say where you are
 
-The keel line, a short thick bar, marks the current or selected thing in navigation, tabs and lists. It has one meaning everywhere. It is never decoration.
+The ply line, a short thick bar, marks the current or selected thing in navigation, tabs and lists. It has one meaning everywhere. It is never decoration.
 
 ## Words first
 
@@ -16,7 +16,7 @@ Most of a screen is neutral. The page is white and the main button is near black
 
 ## Dense, not cramped
 
-Work tools need many things on one screen. Keel uses small type steps and fine lines, and keeps space between groups. People can choose a compact or a spacious setting.
+Work tools need many things on one screen. Plyra uses small type steps and fine lines, and keeps space between groups. People can choose a compact or a spacious setting.
 
 ## Forgive
 

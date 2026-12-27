@@ -1,71 +1,71 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { KlCodeBlock, KlLink, KlPage, KlSearchField } from '@keel/ui';
+import { PlCodeBlock, PlLink, PlPage, PlSearchField } from '@plyra/ui';
 import { ExUtilitySpace, ExUtilityState } from '../examples/utilities';
 import { SOURCES } from '../generated/sources';
 import { STATES, UTILITIES } from '../generated/utilities';
 
 const VARIANTS: Record<string, string> = {
-  r: 'kl-md: for the screen, kl-in-md: for the container',
-  s: 'kl-when-saving: and the other states',
-  h: 'kl-hover:',
+  r: 'pl-md: for the screen, pl-in-md: for the container',
+  s: 'pl-when-saving: and the other states',
+  h: 'pl-hover:',
 };
 
 @Component({
   selector: 'docs-utilities',
-  imports: [KlPage, KlSearchField, KlCodeBlock, KlLink, RouterLink, ExUtilityState, ExUtilitySpace],
-  template: `<kl-page
+  imports: [PlPage, PlSearchField, PlCodeBlock, PlLink, RouterLink, ExUtilityState, ExUtilitySpace],
+  template: `<pl-page
     heading="Utility classes"
     description="Small classes that each do one thing, built from the design tokens."
     width="wide"
   >
-    <p class="kl-m-0 kl-mb-8">
-      Learn how they fit together in <a klLink routerLink="/guide/utilities">Using classes</a>.
+    <p class="pl-m-0 pl-mb-8">
+      Learn how they fit together in <a plLink routerLink="/guide/utilities">Using classes</a>.
     </p>
     <section class="docs-section">
-      <h2 class="kl-h3">Classes that respond to state</h2>
+      <h2 class="pl-h3">Classes that respond to state</h2>
       <p>Set one attribute, and the box, its colour and its message all follow.</p>
       <div class="docs-stage"><ex-utility-state /></div>
-      <kl-code-block [code]="state" language="typescript" label="State example" />
+      <pl-code-block [code]="state" language="typescript" label="State example" />
     </section>
     <section class="docs-section">
-      <h2 class="kl-h3">Classes that respond to their space</h2>
+      <h2 class="pl-h3">Classes that respond to their space</h2>
       <p>The columns depend on the width of the box around them, not on the screen.</p>
       <div class="docs-stage"><ex-utility-space /></div>
-      <kl-code-block [code]="space" language="typescript" label="Space example" />
+      <pl-code-block [code]="space" language="typescript" label="Space example" />
     </section>
     <section class="docs-section">
-      <h2 class="kl-h3">States</h2>
-      <dl class="kl-m-0 kl-grid kl-cols-fit kl-gap-4">
+      <h2 class="pl-h3">States</h2>
+      <dl class="pl-m-0 pl-grid pl-cols-fit pl-gap-4">
         @for (s of states; track s.name) {
           <div>
             <dt>
-              <code>kl-when-{{ s.name }}:</code>
+              <code>pl-when-{{ s.name }}:</code>
             </dt>
-            <dd class="kl-m-0 kl-text-muted">{{ s.meaning }}</dd>
+            <dd class="pl-m-0 pl-text-muted">{{ s.meaning }}</dd>
           </div>
         }
       </dl>
     </section>
-    <h2 class="kl-h3 kl-mt-10">All classes</h2>
+    <h2 class="pl-h3 pl-mt-10">All classes</h2>
     <div class="docs-filter">
-      <kl-search-field label="Find a class" placeholder="Find a class" [(value)]="query" />
+      <pl-search-field label="Find a class" placeholder="Find a class" [(value)]="query" />
       <p role="status">{{ total() }} classes</p>
     </div>
     @for (g of groups(); track g.title) {
       <section class="docs-section">
-        <h3 class="kl-h4">{{ g.title }}</h3>
+        <h3 class="pl-h4">{{ g.title }}</h3>
         @if (g.note) {
           <p>{{ g.note }}</p>
         }
         @if (g.variants) {
-          <p class="kl-text-muted">Also with {{ also(g.variants) }}.</p>
+          <p class="pl-text-muted">Also with {{ also(g.variants) }}.</p>
         }
         <dl class="docs-classes">
           @for (c of g.classes; track c[0]) {
             <div>
               <dt>
-                <code>kl-{{ c[0] }}</code>
+                <code>pl-{{ c[0] }}</code>
               </dt>
               <dd>{{ c[1] }}</dd>
             </div>
@@ -73,7 +73,7 @@ const VARIANTS: Record<string, string> = {
         </dl>
       </section>
     }
-  </kl-page>`,
+  </pl-page>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UtilitiesPage {
@@ -86,7 +86,7 @@ export class UtilitiesPage {
     return UTILITIES.map((g) => ({
       ...g,
       classes: g.classes.filter((c) => {
-        const text = `${g.title} kl-${c[0]} ${c[1]}`.toLowerCase();
+        const text = `${g.title} pl-${c[0]} ${c[1]}`.toLowerCase();
         return words.every((w) => text.includes(w));
       }),
     })).filter((g) => g.classes.length);

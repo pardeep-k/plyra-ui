@@ -2,24 +2,24 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "projects": {
-    "keel": {
+    "plyra": {
       "projectType": "library",
-      "root": "projects/keel",
-      "sourceRoot": "projects/keel/src",
-      "prefix": "kl",
+      "root": "projects/plyra",
+      "sourceRoot": "projects/plyra/src",
+      "prefix": "pl",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
           "options": {
-            "project": "projects/keel/ng-package.json",
-            "tsConfig": "projects/keel/tsconfig.lib.json"
+            "project": "projects/plyra/ng-package.json",
+            "tsConfig": "projects/plyra/tsconfig.lib.json"
           }
         },
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
             "buildTarget": "docs:build:development",
-            "tsConfig": "projects/keel/tsconfig.spec.json",
+            "tsConfig": "projects/plyra/tsconfig.spec.json",
             "include": ["**/*.spec.ts"],
             "runner": "vitest"
           }
@@ -41,8 +41,8 @@
             "tsConfig": "projects/docs/tsconfig.app.json",
             "styles": [
               "node_modules/@fontsource-variable/archivo/wdth.css",
-              "projects/keel/styles/keel.css",
-              "projects/keel/styles/utilities.css",
+              "projects/plyra/styles/plyra.css",
+              "projects/plyra/styles/utilities.css",
               "projects/docs/src/docs.css"
             ]
           },

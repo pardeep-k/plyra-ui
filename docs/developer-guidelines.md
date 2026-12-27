@@ -1,32 +1,32 @@
 # Developer guidelines
 
-How to use Keel well in an application.
+How to use Plyra well in an application.
 
 ## Import what you use
 
-Every component is standalone. Import each one in the component that uses it. Keel is one entry point, and unused components are removed by the production build. The stylesheet is loaded whole.
+Every component is standalone. Import each one in the component that uses it. Plyra is one entry point, and unused components are removed by the production build. The stylesheet is loaded whole.
 
 ## Bind values
 
 Controls have a `value` you can bind with signals, and they work with reactive forms and `ngModel`.
 
 ```html
-<kl-switch [(value)]="alerts">Wind alerts</kl-switch>
-<kl-switch formControlName="alerts">Wind alerts</kl-switch>
+<pl-switch [(value)]="alerts">Wind alerts</pl-switch>
+<pl-switch formControlName="alerts">Wind alerts</pl-switch>
 ```
 
-Native inputs stay native: add `klInput` to `input`, `textarea` or `select`.
+Native inputs stay native: add `plInput` to `input`, `textarea` or `select`.
 
 ## Dates are text
 
-Date controls use `YYYY-MM-DD` and time controls `HH:mm`. That avoids the time zone errors that come with `Date` objects. `klDate` has helpers for adding days, comparing and formatting.
+Date controls use `YYYY-MM-DD` and time controls `HH:mm`. That avoids the time zone errors that come with `Date` objects. `plDate` has helpers for adding days, comparing and formatting.
 
 ## Dialogs from code
 
-Use `KlDialogs` when a dialog belongs to an action, not to a template.
+Use `PlDialogs` when a dialog belongs to an action, not to a template.
 
 ```typescript
-const dialogs = inject(KlDialogs);
+const dialogs = inject(PlDialogs);
 
 const sure = await dialogs.confirm({
   title: 'Delete order WO-1184?',
@@ -46,7 +46,7 @@ const crew = await dialogs.open<string[]>(AssignCrew, {
 
 ## Toasts
 
-Place one `kl-toast-outlet` in the root component, then inject `KlToasts`.
+Place one `pl-toast-outlet` in the root component, then inject `PlToasts`.
 
 ```typescript
 toasts.show({ message: 'Report sent', tone: 'success' });
@@ -59,10 +59,10 @@ Provide your own words for built-in text and for validation messages.
 
 ```typescript
 providers: [
-  { provide: KL_MESSAGES, useValue: { ...KL_DEFAULT_MESSAGES, close: 'Schließen' } },
+  { provide: PL_MESSAGES, useValue: { ...PL_DEFAULT_MESSAGES, close: 'Schließen' } },
   {
-    provide: KL_ERROR_MESSAGES,
-    useValue: { ...KL_DEFAULT_ERRORS, required: () => 'Bitte ausfüllen.' },
+    provide: PL_ERROR_MESSAGES,
+    useValue: { ...PL_DEFAULT_ERRORS, required: () => 'Bitte ausfüllen.' },
   },
 ];
 ```
@@ -71,7 +71,7 @@ Dates and weekdays follow the Angular `LOCALE_ID`. A few longer sentences inside
 
 ## Test
 
-Find elements by role and name, as people do. Do not select Keel's inner classes; they can change in a minor version.
+Find elements by role and name, as people do. Do not select Plyra's inner classes; they can change in a minor version.
 
 ```typescript
 await page.getByRole('button', { name: 'Save changes' }).click();
@@ -81,7 +81,7 @@ await page.getByRole('button', { name: 'Save changes' }).click();
 
 - The rich text editor cleans its HTML with an allow list. Clean it again on the server.
 - File type and size checks in the browser are a convenience. Repeat them on the server.
-- `provideKlIcons` trusts its input. Never pass markup that came from a user.
+- `providePlIcons` trusts its input. Never pass markup that came from a user.
 
 ## Known limits
 

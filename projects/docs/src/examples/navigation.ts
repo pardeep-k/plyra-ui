@@ -1,36 +1,36 @@
 import { Component, signal } from '@angular/core';
 import {
-  KlAppShell,
-  KlBreadcrumbs,
-  KlHorizontalNav,
-  KlIconButton,
-  KlMegaMenu,
-  KlMegaSection,
-  KlMenu,
-  KlMenuItem,
-  KlMenuTrigger,
-  KlButton,
-  KlNavItem,
-  KlNavbar,
-  KlNavigationRail,
-  KlPagination,
-  KlSidebar,
-  KlStep,
-  KlStepper,
-  KlTab,
-  KlTabs,
-  KlTreeNav,
-  KlVerticalNav,
-  KlSkipLink,
-} from '@keel/ui';
+  PlAppShell,
+  PlBreadcrumbs,
+  PlHorizontalNav,
+  PlIconButton,
+  PlMegaMenu,
+  PlMegaSection,
+  PlMenu,
+  PlMenuItem,
+  PlMenuTrigger,
+  PlButton,
+  PlNavItem,
+  PlNavbar,
+  PlNavigationRail,
+  PlPagination,
+  PlSidebar,
+  PlStep,
+  PlStepper,
+  PlTab,
+  PlTabs,
+  PlTreeNav,
+  PlVerticalNav,
+  PlSkipLink,
+} from '@plyra/ui';
 
-const MAIN: KlNavItem[] = [
+const MAIN: PlNavItem[] = [
   { id: 'home', label: 'Home', icon: 'home', active: true },
   { id: 'jobs', label: 'Jobs', icon: 'list', badge: 4 },
   { id: 'plan', label: 'Schedule', icon: 'calendar' },
   { id: 'people', label: 'People', icon: 'users' },
 ];
-const activate = (items: KlNavItem[], id?: string): KlNavItem[] =>
+const activate = (items: PlNavItem[], id?: string): PlNavItem[] =>
   items.map((item) => ({
     ...item,
     active: item.id === id,
@@ -39,33 +39,33 @@ const activate = (items: KlNavItem[], id?: string): KlNavItem[] =>
 
 @Component({
   selector: 'ex-navbar',
-  imports: [KlNavbar, KlHorizontalNav, KlIconButton],
-  template: `<kl-navbar>
-    <span klBrand>Drydock</span>
-    <kl-horizontal-nav label="Product" [items]="items()" (selected)="go($event)" />
-    <button klNavbarActions klIconButton icon="help" label="Help"></button>
-  </kl-navbar>`,
+  imports: [PlNavbar, PlHorizontalNav, PlIconButton],
+  template: `<pl-navbar>
+    <span plBrand>Drydock</span>
+    <pl-horizontal-nav label="Product" [items]="items()" (selected)="go($event)" />
+    <button plNavbarActions plIconButton icon="help" label="Help"></button>
+  </pl-navbar>`,
 })
 export class ExNavbar {
   items = signal(MAIN.map(({ icon, ...item }) => item));
-  go = (item: KlNavItem) => this.items.update((all) => activate(all, item.id) as never);
+  go = (item: PlNavItem) => this.items.update((all) => activate(all, item.id) as never);
 }
 
 @Component({
   selector: 'ex-sidebar',
-  imports: [KlSidebar],
+  imports: [PlSidebar],
   template: `<div style="block-size: 20rem">
-    <kl-sidebar label="Yard" [items]="items()" collapsible (selected)="go($event)"
-      ><strong klSidebarHeader>Yard 4</strong></kl-sidebar
+    <pl-sidebar label="Yard" [items]="items()" collapsible (selected)="go($event)"
+      ><strong plSidebarHeader>Yard 4</strong></pl-sidebar
     >
   </div>`,
 })
 export class ExSidebar {
   items = signal(MAIN);
-  go = (item: KlNavItem) => this.items.update((all) => activate(all, item.id));
+  go = (item: PlNavItem) => this.items.update((all) => activate(all, item.id));
 }
 
-const SECTIONS: KlNavItem[] = [
+const SECTIONS: PlNavItem[] = [
   { id: 'general', label: 'General' },
   {
     label: 'Access',
@@ -84,39 +84,39 @@ const SECTIONS: KlNavItem[] = [
 ];
 @Component({
   selector: 'ex-vertical-nav',
-  imports: [KlVerticalNav],
+  imports: [PlVerticalNav],
   template: `<div style="max-inline-size: 15rem">
-    <kl-vertical-nav label="Settings" [items]="items()" (selected)="go($event)" />
+    <pl-vertical-nav label="Settings" [items]="items()" (selected)="go($event)" />
   </div>`,
 })
 export class ExVerticalNav {
   items = signal(SECTIONS);
-  go = (item: KlNavItem) => this.items.update((all) => activate(all, item.id));
+  go = (item: PlNavItem) => this.items.update((all) => activate(all, item.id));
 }
 
 @Component({
   selector: 'ex-horizontal-nav',
-  imports: [KlHorizontalNav],
-  template: `<kl-horizontal-nav label="Project" [items]="items()" (selected)="go($event)" />`,
+  imports: [PlHorizontalNav],
+  template: `<pl-horizontal-nav label="Project" [items]="items()" (selected)="go($event)" />`,
 })
 export class ExHorizontalNav {
-  items = signal<KlNavItem[]>([
+  items = signal<PlNavItem[]>([
     { id: 'summary', label: 'Summary', active: true },
     { id: 'files', label: 'Files' },
     { id: 'history', label: 'History' },
   ]);
-  go = (item: KlNavItem) => this.items.update((all) => activate(all, item.id));
+  go = (item: PlNavItem) => this.items.update((all) => activate(all, item.id));
 }
 
 @Component({
   selector: 'ex-tabs',
-  imports: [KlTabs, KlTab],
-  template: `<kl-tabs label="Vessel" [(index)]="index">
-    <kl-tab label="Overview">Built in 2009, last docked in March.</kl-tab>
-    <kl-tab label="Work orders" [badge]="3">Three orders are open.</kl-tab>
-    <kl-tab label="Documents">Class certificate and tonnage survey.</kl-tab>
-    <kl-tab label="Archive" disabled>Nothing yet.</kl-tab>
-  </kl-tabs>`,
+  imports: [PlTabs, PlTab],
+  template: `<pl-tabs label="Vessel" [(index)]="index">
+    <pl-tab label="Overview">Built in 2009, last docked in March.</pl-tab>
+    <pl-tab label="Work orders" [badge]="3">Three orders are open.</pl-tab>
+    <pl-tab label="Documents">Class certificate and tonnage survey.</pl-tab>
+    <pl-tab label="Archive" disabled>Nothing yet.</pl-tab>
+  </pl-tabs>`,
 })
 export class ExTabs {
   index = signal(0);
@@ -124,11 +124,11 @@ export class ExTabs {
 
 @Component({
   selector: 'ex-breadcrumbs',
-  imports: [KlBreadcrumbs],
-  template: `<kl-breadcrumbs [items]="path" />`,
+  imports: [PlBreadcrumbs],
+  template: `<pl-breadcrumbs [items]="path" />`,
 })
 export class ExBreadcrumbs {
-  path: KlNavItem[] = [
+  path: PlNavItem[] = [
     { label: 'Yard', href: '#yard' },
     { label: 'Docks', href: '#docks' },
     { label: 'Dock 2', href: '#dock' },
@@ -139,8 +139,8 @@ export class ExBreadcrumbs {
 
 @Component({
   selector: 'ex-pagination',
-  imports: [KlPagination],
-  template: `<kl-pagination
+  imports: [PlPagination],
+  template: `<pl-pagination
     [total]="248"
     [(page)]="page"
     [(pageSize)]="size"
@@ -154,11 +154,11 @@ export class ExPagination {
 
 @Component({
   selector: 'ex-stepper',
-  imports: [KlStepper],
-  template: `<kl-stepper [steps]="steps" [(index)]="index" label="Booking" free />`,
+  imports: [PlStepper],
+  template: `<pl-stepper [steps]="steps" [(index)]="index" label="Booking" free />`,
 })
 export class ExStepper {
-  steps: KlStep[] = [
+  steps: PlStep[] = [
     { label: 'Vessel' },
     { label: 'Dates' },
     { label: 'Services', optional: true },
@@ -167,7 +167,7 @@ export class ExStepper {
   index = signal(1);
 }
 
-const FILE_MENU: KlMenuItem[] = [
+const FILE_MENU: PlMenuItem[] = [
   { id: 'new', label: 'New drawing', icon: 'file', shortcut: 'Ctrl+N' },
   {
     id: 'export',
@@ -183,15 +183,15 @@ const FILE_MENU: KlMenuItem[] = [
 ];
 @Component({
   selector: 'ex-menu',
-  imports: [KlButton, KlMenu, KlMenuTrigger],
-  template: `<kl-menu #file label="File" [items]="items()" (selected)="pick($event)" />
-    <button klButton [klMenuFor]="file">File</button>
+  imports: [PlButton, PlMenu, PlMenuTrigger],
+  template: `<pl-menu #file label="File" [items]="items()" (selected)="pick($event)" />
+    <button plButton [plMenuFor]="file">File</button>
     <p role="status">{{ last() }}</p>`,
 })
 export class ExMenu {
   items = signal(FILE_MENU);
   last = signal('Nothing chosen yet');
-  pick(item: KlMenuItem) {
+  pick(item: PlMenuItem) {
     this.last.set(item.label);
     if (item.checked !== undefined)
       this.items.update((all) =>
@@ -200,7 +200,7 @@ export class ExMenu {
   }
 }
 
-const MEGA: KlMegaSection[] = [
+const MEGA: PlMegaSection[] = [
   {
     label: 'Services',
     groups: [
@@ -235,8 +235,8 @@ const MEGA: KlMegaSection[] = [
 ];
 @Component({
   selector: 'ex-mega-menu',
-  imports: [KlMegaMenu],
-  template: `<kl-mega-menu label="Site" [sections]="sections" />`,
+  imports: [PlMegaMenu],
+  template: `<pl-mega-menu label="Site" [sections]="sections" />`,
 })
 export class ExMegaMenu {
   sections = MEGA;
@@ -244,15 +244,15 @@ export class ExMegaMenu {
 
 @Component({
   selector: 'ex-rail',
-  imports: [KlNavigationRail],
-  template: `<kl-navigation-rail label="Yard" [items]="items()" (selected)="go($event)" />`,
+  imports: [PlNavigationRail],
+  template: `<pl-navigation-rail label="Yard" [items]="items()" (selected)="go($event)" />`,
 })
 export class ExRail {
   items = signal(MAIN);
-  go = (item: KlNavItem) => this.items.update((all) => activate(all, item.id));
+  go = (item: PlNavItem) => this.items.update((all) => activate(all, item.id));
 }
 
-const TREE: KlNavItem[] = [
+const TREE: PlNavItem[] = [
   { id: 'start', label: 'Start here' },
   {
     id: 'hull',
@@ -270,28 +270,28 @@ const TREE: KlNavItem[] = [
 ];
 @Component({
   selector: 'ex-tree-nav',
-  imports: [KlTreeNav],
+  imports: [PlTreeNav],
   template: `<div style="max-inline-size: 16rem">
-    <kl-tree-nav label="Manual" [items]="items()" (selected)="go($event)" />
+    <pl-tree-nav label="Manual" [items]="items()" (selected)="go($event)" />
   </div>`,
 })
 export class ExTreeNav {
   items = signal(TREE);
-  go = (item: KlNavItem) => this.items.update((all) => activate(all, item.id));
+  go = (item: PlNavItem) => this.items.update((all) => activate(all, item.id));
 }
 
 @Component({
   selector: 'ex-responsive-nav',
-  imports: [KlAppShell, KlNavbar, KlNavigationRail, KlSidebar],
+  imports: [PlAppShell, PlNavbar, PlNavigationRail, PlSidebar],
   template: `<div
     style="display: flex; flex-direction: column; inline-size: min(100%, 22rem); block-size: 22rem"
   >
-    <kl-app-shell #shell style="flex: 1; min-block-size: 0" framed forceNarrow mainId="phone-main">
-      <kl-navbar klShellTop menuButton [menuOpen]="shell.navOpen()" (menuToggle)="shell.toggleNav()"
-        ><span klBrand>Drydock</span></kl-navbar
+    <pl-app-shell #shell style="flex: 1; min-block-size: 0" framed forceNarrow mainId="phone-main">
+      <pl-navbar plShellTop menuButton [menuOpen]="shell.navOpen()" (menuToggle)="shell.toggleNav()"
+        ><span plBrand>Drydock</span></pl-navbar
       >
-      <kl-sidebar
-        klShellNav
+      <pl-sidebar
+        plShellNav
         label="All sections"
         [items]="items()"
         (selected)="go($event); shell.navOpen.set(false)"
@@ -299,8 +299,8 @@ export class ExTreeNav {
       <p style="padding: 1rem">
         The top button opens everything. The bar below keeps the main places in reach.
       </p>
-    </kl-app-shell>
-    <kl-navigation-rail
+    </pl-app-shell>
+    <pl-navigation-rail
       placement="bottom"
       label="Main places"
       [items]="items()"
@@ -310,13 +310,13 @@ export class ExTreeNav {
 })
 export class ExResponsiveNav {
   items = signal(MAIN);
-  go = (item: KlNavItem) => this.items.update((all) => activate(all, item.id));
+  go = (item: PlNavItem) => this.items.update((all) => activate(all, item.id));
 }
 
 @Component({
   selector: 'ex-skip-link',
-  imports: [KlSkipLink],
-  template: `<kl-skip-link target="main">Skip to main content</kl-skip-link>
+  imports: [PlSkipLink],
+  template: `<pl-skip-link target="main">Skip to main content</pl-skip-link>
     <p>Press Tab from the top of the page to see it.</p>`,
 })
 export class ExSkipLink {}

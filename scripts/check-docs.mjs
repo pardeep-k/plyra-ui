@@ -65,7 +65,7 @@ for (const d of docs) {
 // Small helpers may be covered by an example or a guide instead of a page of their own.
 const everywhere =
   Object.values(sources).join('\n') +
-  JSON.stringify(guides).replace(/kl(Visually|Auto|Roving)/g, (m) => `K${m.slice(1)}`) +
+  JSON.stringify(guides).replace(/pl(Visually|Auto|Roving)/g, (m) => `P${m.slice(1)}`) +
   docs.map((d) => d.api?.getText()).join(' ');
 const missing = Object.keys(api).filter(
   (n) => !covered.has(n) && !new RegExp(`\\b${n}\\b`).test(everywhere),
@@ -90,9 +90,9 @@ for (const [name, g] of Object.entries(guides))
     for (const m of (b.html ?? '').matchAll(/href="(\/[^"#]*)/g))
       if (!pages.has(m[1])) problems.push(`guide ${name}: broken link ${m[1]}`);
 
-const specs = readdirSync('projects/keel/src', { recursive: true })
+const specs = readdirSync('projects/plyra/src', { recursive: true })
   .filter((f) => f.endsWith('.spec.ts'))
-  .map((f) => read(`projects/keel/src/${f}`))
+  .map((f) => read(`projects/plyra/src/${f}`))
   .join('\n');
 let e2e = '';
 try {

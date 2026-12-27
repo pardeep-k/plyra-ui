@@ -2,6 +2,17 @@
 
 Changes are listed for people who upgrade. Versions follow the policy in the [contribution guidelines](/guide/contributing).
 
+## Unreleased
+
+The design system is now called Plyra. It was called Keel. To upgrade, change these names:
+
+- The package `@keel/ui` is now `@plyra/ui`, and `styles/keel.css` is now `styles/plyra.css`.
+- `provideKeel` is now `providePlyra`.
+- Classes, elements, attributes, CSS variables and cascade layers start with `pl` instead of `kl`: `klButton` is `plButton`, `--kl-primary` is `--pl-primary`.
+- TypeScript names start with `Pl` and `PL_` instead of `Kl` and `KL_`.
+- The token `--kl-keel-line` is now `--pl-ply-line`.
+- A saved theme choice is stored under a new key, so people choose it once more.
+
 ## 1.0.0 (27 December 2026)
 
 The first version.

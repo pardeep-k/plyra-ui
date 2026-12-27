@@ -1,43 +1,43 @@
 import { Component, computed, signal } from '@angular/core';
 import {
-  KlBarChart,
-  KlButton,
-  KlChartContainer,
-  KlCodeBlock,
-  KlCodeEditor,
-  KlCommand,
-  KlCommandPalette,
-  KlDashboardWidget,
-  KlDonutChart,
-  KlFileExplorer,
-  KlFileNode,
-  KlFilterBuilder,
-  KlGrid,
-  KlInfiniteScroll,
-  KlKanbanBoard,
-  KlKanbanColumn,
-  KlLineChart,
-  KlList,
-  KlPanel,
-  KlQueryBuilder,
-  KlQueryField,
-  KlResizablePanels,
-  KlRichTextEditor,
-  KlRuleGroup,
-  KlSeries,
-  KlSortableList,
-  KlSparkline,
-  KlSplitPane,
-  KlStack,
-  KlStat,
-  KlVirtualScroll,
-  klMatchesRules,
-} from '@keel/ui';
+  PlBarChart,
+  PlButton,
+  PlChartContainer,
+  PlCodeBlock,
+  PlCodeEditor,
+  PlCommand,
+  PlCommandPalette,
+  PlDashboardWidget,
+  PlDonutChart,
+  PlFileExplorer,
+  PlFileNode,
+  PlFilterBuilder,
+  PlGrid,
+  PlInfiniteScroll,
+  PlKanbanBoard,
+  PlKanbanColumn,
+  PlLineChart,
+  PlList,
+  PlPanel,
+  PlQueryBuilder,
+  PlQueryField,
+  PlResizablePanels,
+  PlRichTextEditor,
+  PlRuleGroup,
+  PlSeries,
+  PlSortableList,
+  PlSparkline,
+  PlSplitPane,
+  PlStack,
+  PlStat,
+  PlVirtualScroll,
+  plMatchesRules,
+} from '@plyra/ui';
 
 @Component({
   selector: 'ex-rich-text',
-  imports: [KlRichTextEditor],
-  template: `<kl-rich-text-editor
+  imports: [PlRichTextEditor],
+  template: `<pl-rich-text-editor
     label="Survey report"
     placeholder="Describe what you found"
     [(value)]="html"
@@ -56,22 +56,22 @@ export const dock = {
 `;
 @Component({
   selector: 'ex-code-editor',
-  imports: [KlCodeEditor],
-  template: `<kl-code-editor label="Dock settings" language="typescript" [(value)]="code" />`,
+  imports: [PlCodeEditor],
+  template: `<pl-code-editor label="Dock settings" language="typescript" [(value)]="code" />`,
 })
 export class ExCodeEditor {
   code = signal(CONFIG);
 }
 @Component({
   selector: 'ex-code-block',
-  imports: [KlCodeBlock],
-  template: `<kl-code-block language="typescript" [code]="code" />`,
+  imports: [PlCodeBlock],
+  template: `<pl-code-block language="typescript" [code]="code" />`,
 })
 export class ExCodeBlock {
   code = CONFIG;
 }
 
-const COMMANDS: KlCommand[] = [
+const COMMANDS: PlCommand[] = [
   { id: 'new', label: 'New work order', group: 'Create', icon: 'add', shortcut: 'N' },
   { id: 'vessel', label: 'Add vessel', group: 'Create', icon: 'add' },
   { id: 'docks', label: 'Go to docks', group: 'Go to', keywords: 'berths slipway' },
@@ -79,9 +79,9 @@ const COMMANDS: KlCommand[] = [
 ];
 @Component({
   selector: 'ex-command-palette',
-  imports: [KlCommandPalette, KlButton],
-  template: `<button klButton (click)="open.set(true)">Search commands</button>
-    <kl-command-palette
+  imports: [PlCommandPalette, PlButton],
+  template: `<button plButton (click)="open.set(true)">Search commands</button>
+    <pl-command-palette
       heading="Commands"
       [shortcut]="false"
       [commands]="commands"
@@ -96,7 +96,7 @@ export class ExCommandPalette {
   last = signal('Nothing run yet');
 }
 
-const FILES: KlFileNode = {
+const FILES: PlFileNode = {
   id: 'root',
   name: 'Calypso',
   kind: 'folder',
@@ -134,14 +134,14 @@ const FILES: KlFileNode = {
 };
 @Component({
   selector: 'ex-file-explorer',
-  imports: [KlFileExplorer],
-  template: `<kl-file-explorer [root]="root" />`,
+  imports: [PlFileExplorer],
+  template: `<pl-file-explorer [root]="root" />`,
 })
 export class ExFileExplorer {
   root = FILES;
 }
 
-const BOARD: KlKanbanColumn[] = [
+const BOARD: PlKanbanColumn[] = [
   {
     id: 'todo',
     title: 'To do',
@@ -160,8 +160,8 @@ const BOARD: KlKanbanColumn[] = [
 ];
 @Component({
   selector: 'ex-kanban',
-  imports: [KlKanbanBoard],
-  template: `<kl-kanban-board label="Calypso refit" [(columns)]="columns" />`,
+  imports: [PlKanbanBoard],
+  template: `<pl-kanban-board label="Calypso refit" [(columns)]="columns" />`,
 })
 export class ExKanban {
   columns = signal(BOARD);
@@ -169,8 +169,8 @@ export class ExKanban {
 
 @Component({
   selector: 'ex-sortable',
-  imports: [KlSortableList],
-  template: `<kl-sortable-list
+  imports: [PlSortableList],
+  template: `<pl-sortable-list
     label="Launch checklist"
     [(items)]="items"
     [itemId]="text"
@@ -183,23 +183,23 @@ export class ExSortable {
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
-const HOURS: KlSeries[] = [
+const HOURS: PlSeries[] = [
   { name: 'Planned', values: [320, 300, 410, 460, 430, 500, 540, 510] },
   { name: 'Worked', values: [290, 335, 390, 505, 470, 485, 610, 560] },
 ];
 const hours = (value: number) => value.toLocaleString('en') + ' h';
 @Component({
   selector: 'ex-chart-container',
-  imports: [KlChartContainer, KlLineChart],
-  template: `<kl-chart-container
+  imports: [PlChartContainer, PlLineChart],
+  template: `<pl-chart-container
     heading="Yard hours"
     description="Planned against worked"
     categoryLabel="Month"
     [categories]="months"
     [series]="series"
     [format]="format"
-    ><kl-line-chart label="Yard hours by month" [categories]="months" [series]="series"
-  /></kl-chart-container>`,
+    ><pl-line-chart label="Yard hours by month" [categories]="months" [series]="series"
+  /></pl-chart-container>`,
 })
 export class ExChartContainer {
   months = MONTHS;
@@ -209,27 +209,27 @@ export class ExChartContainer {
 
 @Component({
   selector: 'ex-data-visualization',
-  imports: [KlBarChart, KlDonutChart, KlChartContainer, KlGrid, KlSparkline],
-  template: `<div klGrid minColumn="18rem">
-      <kl-chart-container
+  imports: [PlBarChart, PlDonutChart, PlChartContainer, PlGrid, PlSparkline],
+  template: `<div plGrid minColumn="18rem">
+      <pl-chart-container
         heading="Hours by dock"
         categoryLabel="Month"
         [categories]="months"
         [series]="series"
-        ><kl-bar-chart
+        ><pl-bar-chart
           stack
           label="Hours by dock"
           [categories]="months"
           [series]="series"
           [height]="200"
-      /></kl-chart-container>
-      <kl-chart-container heading="Work by type"
-        ><kl-donut-chart label="Work by type" totalLabel="Orders" [data]="types"
-      /></kl-chart-container>
+      /></pl-chart-container>
+      <pl-chart-container heading="Work by type"
+        ><pl-donut-chart label="Work by type" totalLabel="Orders" [data]="types"
+      /></pl-chart-container>
     </div>
     <p>
       Turnaround
-      <kl-sparkline
+      <pl-sparkline
         label="Falling over eight months"
         [values]="[9, 8.4, 8.8, 7.9, 7.2, 7.4, 6.6, 6.2]"
       />
@@ -237,7 +237,7 @@ export class ExChartContainer {
 })
 export class ExDataVisualization {
   months = MONTHS.slice(0, 5);
-  series: KlSeries[] = [
+  series: PlSeries[] = [
     { name: 'Dock 1', values: [120, 140, 160, 180, 150] },
     { name: 'Dock 2', values: [90, 60, 130, 170, 160] },
     { name: 'Slipway', values: [40, 70, 50, 80, 90] },
@@ -252,15 +252,15 @@ export class ExDataVisualization {
 
 @Component({
   selector: 'ex-dashboard-widget',
-  imports: [KlDashboardWidget, KlStat, KlButton, KlGrid],
-  template: `<div klGrid minColumn="14rem">
-    <kl-dashboard-widget heading="Docks"
-      ><kl-stat label="In use" [value]="5" unit="of 6"
-    /></kl-dashboard-widget>
-    <kl-dashboard-widget heading="Weather" state="loading" />
-    <kl-dashboard-widget heading="Crane log" [state]="state()"
-      ><button klWidgetRetry klButton size="sm" (click)="state.set('ready')">Try again</button>
-      <p>No open faults.</p></kl-dashboard-widget
+  imports: [PlDashboardWidget, PlStat, PlButton, PlGrid],
+  template: `<div plGrid minColumn="14rem">
+    <pl-dashboard-widget heading="Docks"
+      ><pl-stat label="In use" [value]="5" unit="of 6"
+    /></pl-dashboard-widget>
+    <pl-dashboard-widget heading="Weather" state="loading" />
+    <pl-dashboard-widget heading="Crane log" [state]="state()"
+      ><button plWidgetRetry plButton size="sm" (click)="state.set('ready')">Try again</button>
+      <p>No open faults.</p></pl-dashboard-widget
     >
   </div>`,
 })
@@ -268,7 +268,7 @@ export class ExDashboardWidget {
   state = signal<'ready' | 'error'>('error');
 }
 
-const FIELDS: KlQueryField[] = [
+const FIELDS: PlQueryField[] = [
   { key: 'vessel', label: 'Vessel', type: 'text' },
   { key: 'length', label: 'Length', type: 'number' },
   {
@@ -288,9 +288,9 @@ const VESSELS = [
 ];
 @Component({
   selector: 'ex-filter-builder',
-  imports: [KlFilterBuilder, KlList, KlStack],
-  template: `<div klStack>
-    <kl-filter-builder [fields]="fields" [(value)]="rules" /><kl-list
+  imports: [PlFilterBuilder, PlList, PlStack],
+  template: `<div plStack>
+    <pl-filter-builder [fields]="fields" [(value)]="rules" /><pl-list
       label="Matching vessels"
       [items]="found()"
     />
@@ -298,12 +298,12 @@ const VESSELS = [
 })
 export class ExFilterBuilder {
   fields = FIELDS;
-  rules = signal<KlRuleGroup>({
+  rules = signal<PlRuleGroup>({
     match: 'all',
     rules: [{ field: 'length', operator: 'gt', value: '30' }],
   });
   found = computed(() =>
-    VESSELS.filter((v) => klMatchesRules(v, this.rules())).map((v) => ({
+    VESSELS.filter((v) => plMatchesRules(v, this.rules())).map((v) => ({
       id: v.id,
       title: v.vessel,
       detail: v.length + ' m',
@@ -313,12 +313,12 @@ export class ExFilterBuilder {
 
 @Component({
   selector: 'ex-query-builder',
-  imports: [KlQueryBuilder],
-  template: `<kl-query-builder [fields]="fields" [(value)]="rules" />`,
+  imports: [PlQueryBuilder],
+  template: `<pl-query-builder [fields]="fields" [(value)]="rules" />`,
 })
 export class ExQueryBuilder {
   fields = FIELDS;
-  rules = signal<KlRuleGroup>({
+  rules = signal<PlRuleGroup>({
     match: 'all',
     rules: [
       { field: 'length', operator: 'gt', value: '30' },
@@ -335,11 +335,11 @@ export class ExQueryBuilder {
 
 @Component({
   selector: 'ex-split-pane',
-  imports: [KlSplitPane],
+  imports: [PlSplitPane],
   template: `<div style="block-size: 12rem">
-    <kl-split-pane [(size)]="size" label="Resize list"
-      ><div klPaneStart style="padding: 1rem">List</div>
-      <div klPaneEnd style="padding: 1rem">Preview</div></kl-split-pane
+    <pl-split-pane [(size)]="size" label="Resize list"
+      ><div plPaneStart style="padding: 1rem">List</div>
+      <div plPaneEnd style="padding: 1rem">Preview</div></pl-split-pane
     >
   </div>`,
 })
@@ -349,24 +349,24 @@ export class ExSplitPane {
 
 @Component({
   selector: 'ex-resizable-panels',
-  imports: [KlResizablePanels, KlPanel],
+  imports: [PlResizablePanels, PlPanel],
   template: `<div style="block-size: 12rem">
-    <kl-resizable-panels [sizes]="[25, 50, 25]">
-      <ng-template klPanel="Files"><p style="padding: 0 1rem">Files</p></ng-template>
-      <ng-template klPanel="Drawing"><p style="padding: 0 1rem">Drawing</p></ng-template>
-      <ng-template klPanel="Properties"><p style="padding: 0 1rem">Properties</p></ng-template>
-    </kl-resizable-panels>
+    <pl-resizable-panels [sizes]="[25, 50, 25]">
+      <ng-template plPanel="Files"><p style="padding: 0 1rem">Files</p></ng-template>
+      <ng-template plPanel="Drawing"><p style="padding: 0 1rem">Drawing</p></ng-template>
+      <ng-template plPanel="Properties"><p style="padding: 0 1rem">Properties</p></ng-template>
+    </pl-resizable-panels>
   </div>`,
 })
 export class ExResizablePanels {}
 
 @Component({
   selector: 'ex-virtual-scroll',
-  imports: [KlVirtualScroll],
-  template: `<kl-virtual-scroll label="Log" [items]="items" [height]="220" [itemHeight]="36"
+  imports: [PlVirtualScroll],
+  template: `<pl-virtual-scroll label="Log" [items]="items" [height]="220" [itemHeight]="36"
     ><ng-template let-item let-i="index"
       ><span style="padding-inline: 1rem">{{ i + 1 }}. {{ item }}</span></ng-template
-    ></kl-virtual-scroll
+    ></pl-virtual-scroll
   >`,
 })
 export class ExVirtualScroll {
@@ -375,16 +375,16 @@ export class ExVirtualScroll {
 
 @Component({
   selector: 'ex-infinite-scroll',
-  imports: [KlInfiniteScroll, KlList],
+  imports: [PlInfiniteScroll, PlList],
   template: `<div
     style="max-block-size: 18rem; overflow: auto"
     tabindex="0"
     role="region"
     aria-label="Deliveries"
   >
-    <kl-infinite-scroll [loading]="loading()" [done]="items().length >= 40" (more)="load()"
-      ><kl-list label="Deliveries" [items]="items()"
-    /></kl-infinite-scroll>
+    <pl-infinite-scroll [loading]="loading()" [done]="items().length >= 40" (more)="load()"
+      ><pl-list label="Deliveries" [items]="items()"
+    /></pl-infinite-scroll>
   </div>`,
 })
 export class ExInfiniteScroll {

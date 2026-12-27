@@ -1,6 +1,6 @@
 # Getting started
 
-Keel gives an Angular team one set of tokens, components and patterns. This page takes you from an empty application to a working screen.
+Plyra gives an Angular team one set of tokens, components and patterns. This page takes you from an empty application to a working screen.
 
 ## 1. Install
 
@@ -8,35 +8,35 @@ Follow [Installation](/guide/installation) to add the package, the stylesheet an
 
 ## 2. Frame the application
 
-`kl-app-shell` holds the top bar, the navigation and the main area. On narrow screens the navigation becomes a drawer.
+`pl-app-shell` holds the top bar, the navigation and the main area. On narrow screens the navigation becomes a drawer.
 
 ```typescript
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { KlAppShell, KlNavItem, KlNavbar, KlSidebar, KlToastOutlet } from '@keel/ui';
+import { PlAppShell, PlNavItem, PlNavbar, PlSidebar, PlToastOutlet } from '@plyra/ui';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, KlAppShell, KlNavbar, KlSidebar, KlToastOutlet],
+  imports: [RouterOutlet, PlAppShell, PlNavbar, PlSidebar, PlToastOutlet],
   template: `
-    <kl-app-shell #shell>
-      <kl-navbar
-        klShellTop
+    <pl-app-shell #shell>
+      <pl-navbar
+        plShellTop
         [menuButton]="shell.narrow()"
         [menuOpen]="shell.navOpen()"
         (menuToggle)="shell.toggleNav()"
       >
-        <span klBrand>Drydock</span>
-      </kl-navbar>
-      <kl-sidebar klShellNav [items]="nav" collapsible />
+        <span plBrand>Drydock</span>
+      </pl-navbar>
+      <pl-sidebar plShellNav [items]="nav" collapsible />
       <router-outlet />
-    </kl-app-shell>
-    <kl-toast-outlet />
+    </pl-app-shell>
+    <pl-toast-outlet />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly nav: KlNavItem[] = [
+  protected readonly nav: PlNavItem[] = [
     { label: 'Orders', route: '/orders', icon: 'list' },
     { label: 'Settings', route: '/settings', icon: 'settings' },
   ];
@@ -45,28 +45,28 @@ export class App {
 
 ## 3. Build a form
 
-Form controls work with Angular's reactive forms. `kl-field` adds the label, the hint and the error message.
+Form controls work with Angular's reactive forms. `pl-field` adds the label, the hint and the error message.
 
 ```typescript
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { KlButton, KlDatePicker, KlField, KlInput, KlPage, KlStack, KlToasts } from '@keel/ui';
+import { PlButton, PlDatePicker, PlField, PlInput, PlPage, PlStack, PlToasts } from '@plyra/ui';
 
 @Component({
   selector: 'app-new-order',
-  imports: [ReactiveFormsModule, KlPage, KlStack, KlField, KlInput, KlDatePicker, KlButton],
+  imports: [ReactiveFormsModule, PlPage, PlStack, PlField, PlInput, PlDatePicker, PlButton],
   template: `
-    <kl-page heading="New order" width="narrow">
-      <form klStack [formGroup]="form" (ngSubmit)="save()">
-        <kl-field label="Vessel" required><input klInput formControlName="vessel" /></kl-field>
-        <kl-field label="Arrival" required><kl-date-picker formControlName="arrival" /></kl-field>
-        <button klButton variant="solid" tone="primary">Create order</button>
+    <pl-page heading="New order" width="narrow">
+      <form plStack [formGroup]="form" (ngSubmit)="save()">
+        <pl-field label="Vessel" required><input plInput formControlName="vessel" /></pl-field>
+        <pl-field label="Arrival" required><pl-date-picker formControlName="arrival" /></pl-field>
+        <button plButton variant="solid" tone="primary">Create order</button>
       </form>
-    </kl-page>
+    </pl-page>
   `,
 })
 export class NewOrder {
-  private readonly toasts = inject(KlToasts);
+  private readonly toasts = inject(PlToasts);
   protected readonly form = inject(FormBuilder).nonNullable.group({
     vessel: ['', Validators.required],
     arrival: ['', Validators.required],

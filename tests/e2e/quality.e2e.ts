@@ -39,8 +39,8 @@ for (const path of PAGES)
         .locator('html')
         .evaluate(
           (e, [t, c]) => (
-            e.setAttribute('data-kl-theme', t),
-            e.setAttribute('data-kl-contrast', c)
+            e.setAttribute('data-pl-theme', t),
+            e.setAttribute('data-pl-contrast', c)
           ),
           [theme, contrast],
         );
@@ -76,6 +76,6 @@ for (const slug of SLUGS)
     await expect(
       page.locator('.docs-play-main table').last().locator('tbody tr').first(),
     ).toBeAttached();
-    await expect(page.locator('.docs-play-main > kl-code-block')).toContainText(/<|import/);
+    await expect(page.locator('.docs-play-main > pl-code-block')).toContainText(/<|import/);
     expect(errors).toEqual([]);
   });

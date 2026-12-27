@@ -7,8 +7,8 @@ How the design system is built, for people who work on it.
 | Path                           | Holds                                   |
 | ------------------------------ | --------------------------------------- |
 | `tokens/tokens.mjs`            | The one source of every token           |
-| `projects/keel/src/lib`        | Components, by family                   |
-| `projects/keel/styles`         | CSS, one file per family                |
+| `projects/plyra/src/lib`       | Components, by family                   |
+| `projects/plyra/styles`        | CSS, one file per family                |
 | `projects/docs/src/examples`   | One live example or more per page       |
 | `projects/docs/src/content.ts` | Guidance for each component and pattern |
 | `projects/docs/src/play.ts`    | Starting values for the playground      |
@@ -32,13 +32,13 @@ So API pages cannot drift from the code. Never edit a generated file.
 
 **Angular CDK under the overlays.** Positioning, focus traps and live announcements are hard to get right and have no look of their own. CDK is the only UI dependency.
 
-**Plain CSS in cascade layers.** Styles are global classes with a `kl-` prefix in `@layer kl.*`. Applications can override them with ordinary CSS. The cost is that inner classes are visible, so treat them as private.
+**Plain CSS in cascade layers.** Styles are global classes with a `pl-` prefix in `@layer pl.*`. Applications can override them with ordinary CSS. The cost is that inner classes are visible, so treat them as private.
 
-**Attribute selectors for native elements.** `button klButton` and `input klInput` keep native behaviour, forms and autofill.
+**Attribute selectors for native elements.** `button plButton` and `input plInput` keep native behaviour, forms and autofill.
 
 **A small set of utility classes, not a copy of Tailwind.** They cover spacing, layout, text, colour and state, and use only token values. A larger set would need its own build step.
 
-**Brand colours are a style sheet.** `KlTheme` writes them into the `kl.brand` layer for each theme, so a part of the page with its own theme gets them too. It uses Angular's CSP nonce.
+**Brand colours are a style sheet.** `PlTheme` writes them into the `pl.brand` layer for each theme, so a part of the page with its own theme gets them too. It uses Angular's CSP nonce.
 
 **One entry point.** Imports are simple and the production build removes unused code. Separate entry points can come later without breaking imports.
 

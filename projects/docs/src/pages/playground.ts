@@ -14,20 +14,20 @@ import {
 import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import {
-  KlButton,
-  KlCodeBlock,
-  KlCombobox,
-  KlDensity,
-  KlField,
-  KlInput,
-  KlLink,
-  KlPage,
-  KlSwitch,
-  KlTheme,
-  KlToggle,
+  PlButton,
+  PlCodeBlock,
+  PlCombobox,
+  PlDensity,
+  PlField,
+  PlInput,
+  PlLink,
+  PlPage,
+  PlSwitch,
+  PlTheme,
+  PlToggle,
   createIntent,
   isHexColor,
-} from '@keel/ui';
+} from '@plyra/ui';
 import { DOCS, bySlug } from '../content';
 import { SOURCES } from '../generated/sources';
 import { PLAY } from '../play';
@@ -39,13 +39,13 @@ interface Used {
   value: string;
   where: string;
 }
-/** Every --kl-* variable used by rules that match something inside `root`. */
+/** Every --pl-* variable used by rules that match something inside `root`. */
 function usedTokens(root: HTMLElement): Used[] {
   const found = new Map<string, Set<string>>();
   const visit = (rules: CSSRuleList) => {
     for (const rule of Array.from(rules)) {
       if (rule instanceof CSSStyleRule) {
-        if (!rule.cssText.includes('var(--kl-') || /^\*/.test(rule.selectorText)) continue;
+        if (!rule.cssText.includes('var(--pl-') || /^\*/.test(rule.selectorText)) continue;
         const selector = rule.selectorText.replace(
           /::?(hover|active|focus-visible|focus-within|focus|before|after|placeholder|marker|-webkit-[\w-]+|-moz-[\w-]+)/g,
           '',
@@ -57,8 +57,8 @@ function usedTokens(root: HTMLElement): Used[] {
           // A selector this browser cannot test on its own is skipped.
         }
         if (!hit) continue;
-        for (const m of rule.cssText.matchAll(/([\w-]+):\s*([^;{}]*var\(--kl-[^;{}]*)/g))
-          for (const v of m[2].matchAll(/var\((--kl-[\w-]+)/g))
+        for (const m of rule.cssText.matchAll(/([\w-]+):\s*([^;{}]*var\(--pl-[^;{}]*)/g))
+          for (const v of m[2].matchAll(/var\((--pl-[\w-]+)/g))
             found.set(v[1], (found.get(v[1]) ?? new Set()).add(m[1]));
       } else if ('cssRules' in rule) visit((rule as CSSGroupingRule).cssRules);
     }
@@ -86,38 +86,38 @@ function usedTokens(root: HTMLElement): Used[] {
   imports: [
     NgComponentOutlet,
     RouterLink,
-    KlPage,
-    KlButton,
-    KlCombobox,
-    KlField,
-    KlInput,
-    KlSwitch,
-    KlToggle,
-    KlCodeBlock,
-    KlLink,
+    PlPage,
+    PlButton,
+    PlCombobox,
+    PlField,
+    PlInput,
+    PlSwitch,
+    PlToggle,
+    PlCodeBlock,
+    PlLink,
     Mount,
   ],
-  template: `<kl-page
+  template: `<pl-page
     [heading]="(doc()?.name ?? 'Unknown component') + ' playground'"
     description="Change the inputs, theme and tokens. The code follows."
     width="full"
   >
     <div class="docs-play">
       <div class="docs-play-side">
-        <kl-field label="Component"
-          ><kl-combobox [options]="components" [value]="slug()" (valueChange)="open($event)"
-        /></kl-field>
-        <h2 class="kl-h5">Inputs</h2>
+        <pl-field label="Component"
+          ><pl-combobox [options]="components" [value]="slug()" (valueChange)="open($event)"
+        /></pl-field>
+        <h2 class="pl-h5">Inputs</h2>
         @for (c of controls(); track c.name) {
           @if (c.control === 'switch') {
-            <kl-switch [value]="!!values()[c.name]" (valueChange)="set(c, $event)">{{
+            <pl-switch [value]="!!values()[c.name]" (valueChange)="set(c, $event)">{{
               c.name
-            }}</kl-switch>
+            }}</pl-switch>
           } @else {
-            <kl-field [label]="c.name">
+            <pl-field [label]="c.name">
               @if (c.control === 'select') {
                 <select
-                  klInput
+                  plInput
                   size="sm"
                   [value]="values()[c.name] ?? ''"
                   (change)="set(c, $any($event.target).value)"
@@ -133,41 +133,41 @@ function usedTokens(root: HTMLElement): Used[] {
                 </select>
               } @else {
                 <input
-                  klInput
+                  plInput
                   size="sm"
                   [type]="c.control"
                   [value]="values()[c.name] ?? ''"
                   (input)="set(c, $any($event.target).value)"
                 />
               }
-            </kl-field>
+            </pl-field>
           }
         } @empty {
-          <p class="kl-body-sm">
+          <p class="pl-body-sm">
             The preview is a whole example, so its inputs are set in the code. You can still change
             the theme and tokens.
           </p>
         }
         @if (native()) {
-          <kl-switch [(value)]="disabled">disabled</kl-switch>
+          <pl-switch [(value)]="disabled">disabled</pl-switch>
         }
         @if (fixed().length) {
-          <p class="kl-caption">Set in code: {{ fixed().join(', ') }}</p>
+          <p class="pl-caption">Set in code: {{ fixed().join(', ') }}</p>
         }
-        <h2 class="kl-h5">Theme</h2>
-        <kl-field label="Mode"><kl-toggle size="sm" [options]="modes" [(value)]="mode" /></kl-field>
-        <kl-field label="Contrast"
-          ><kl-toggle size="sm" [options]="contrasts" [(value)]="contrast"
-        /></kl-field>
-        <kl-field label="Density"
-          ><kl-toggle size="sm" [options]="densities" [(value)]="density"
-        /></kl-field>
-        <kl-field
+        <h2 class="pl-h5">Theme</h2>
+        <pl-field label="Mode"><pl-toggle size="sm" [options]="modes" [(value)]="mode" /></pl-field>
+        <pl-field label="Contrast"
+          ><pl-toggle size="sm" [options]="contrasts" [(value)]="contrast"
+        /></pl-field>
+        <pl-field label="Density"
+          ><pl-toggle size="sm" [options]="densities" [(value)]="density"
+        /></pl-field>
+        <pl-field
           label="Primary colour"
           [error]="!color() || validColor() ? '' : 'Enter six digits, like #5236e0'"
           ><div class="docs-color">
             <input
-              klInput
+              plInput
               size="sm"
               placeholder="Default"
               [value]="color()"
@@ -178,20 +178,20 @@ function usedTokens(root: HTMLElement): Used[] {
               [value]="validColor() ? color() : '#5236e0'"
               (input)="color.set($any($event.target).value)"
             /></div
-        ></kl-field>
-        <kl-field label="Width"
-          ><kl-toggle size="sm" [options]="widths" [(value)]="width"
-        /></kl-field>
-        <kl-switch [(value)]="rtl">Right to left</kl-switch>
-        <button klButton size="sm" (click)="reset()">Reset</button>
+        ></pl-field>
+        <pl-field label="Width"
+          ><pl-toggle size="sm" [options]="widths" [(value)]="width"
+        /></pl-field>
+        <pl-switch [(value)]="rtl">Right to left</pl-switch>
+        <button plButton size="sm" (click)="reset()">Reset</button>
       </div>
       <div class="docs-play-main">
         <div
           #stage
           class="docs-canvas docs-play-stage"
-          [attr.data-kl-theme]="mode()"
-          [attr.data-kl-contrast]="contrast()"
-          [attr.data-kl-density]="density()"
+          [attr.data-pl-theme]="mode()"
+          [attr.data-pl-contrast]="contrast()"
+          [attr.data-pl-density]="density()"
           [attr.dir]="rtl() ? 'rtl' : 'ltr'"
           [style]="style()"
         >
@@ -203,33 +203,33 @@ function usedTokens(root: HTMLElement): Used[] {
             }
           </div>
         </div>
-        <h2 class="kl-h4">Code</h2>
-        <kl-code-block
+        <h2 class="pl-h4">Code</h2>
+        <pl-code-block
           [code]="code()"
           [language]="play() ? 'html' : 'typescript'"
           label="Playground code"
         />
-        <h2 class="kl-h4">Tokens in use</h2>
+        <h2 class="pl-h4">Tokens in use</h2>
         <p>
           Change one to see what it affects. This only touches the preview. Read more in
-          <a klLink routerLink="/guide/theming">Theming</a>.
+          <a plLink routerLink="/guide/theming">Theming</a>.
         </p>
         <div class="docs-token-edit">
-          <kl-field label="Token"
-            ><kl-combobox
+          <pl-field label="Token"
+            ><pl-combobox
               [options]="tokenOptions()"
               [(value)]="token"
-              placeholder="Choose a token" /></kl-field
-          ><kl-field label="Value"
+              placeholder="Choose a token" /></pl-field
+          ><pl-field label="Value"
             ><input
-              klInput
+              plInput
               [value]="token() ? shown() : ''"
               [disabled]="!token()"
               (input)="override($any($event.target).value)"
-          /></kl-field>
+          /></pl-field>
         </div>
         <div class="docs-scroll" tabindex="0" role="region" aria-label="Tokens in use">
-          <table class="kl-table">
+          <table class="pl-table">
             <thead>
               <tr>
                 <th scope="col">Token</th>
@@ -263,13 +263,13 @@ function usedTokens(root: HTMLElement): Used[] {
         </div>
       </div>
     </div>
-  </kl-page>`,
+  </pl-page>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaygroundPage {
   readonly slug = input.required<string>();
   private readonly router = inject(Router);
-  private readonly theme = inject(KlTheme);
+  private readonly theme = inject(PlTheme);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   protected readonly components = DOCS.map((d) => ({
     value: d.slug,
@@ -307,7 +307,7 @@ export class PlaygroundPage {
   }));
   protected readonly mode = signal<'light' | 'dark'>(this.theme.resolvedMode());
   protected readonly contrast = signal<'standard' | 'high'>('standard');
-  protected readonly density = signal<KlDensity>(this.theme.density());
+  protected readonly density = signal<PlDensity>(this.theme.density());
   protected readonly color = signal('');
   protected readonly width = signal('none');
   protected readonly rtl = signal(false);
@@ -359,7 +359,7 @@ export class PlaygroundPage {
   constructor() {
     const title = inject(Title);
     effect(() => {
-      title.setTitle(`${this.doc()?.name ?? 'Unknown component'} playground · Keel`);
+      title.setTitle(`${this.doc()?.name ?? 'Unknown component'} playground · Plyra`);
       this.edits.set({});
       this.overrides.set({});
       this.token.set(null);

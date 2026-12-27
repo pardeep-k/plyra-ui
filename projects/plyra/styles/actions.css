@@ -1,0 +1,237 @@
+@layer pl.components {
+  .pl-button {
+    --_bg: var(--pl-surface);
+    --_fg: var(--pl-fg);
+    --_edge: var(--pl-border-control);
+    --_hover: var(--pl-state-hover);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pl-space-2);
+    min-block-size: var(--pl-button-height, var(--_height, var(--pl-control-md)));
+    padding: 0 calc(var(--pl-pad-x) + var(--pl-space-05));
+    margin: 0;
+    border: var(--pl-border-hairline) solid var(--_edge);
+    border-radius: var(--pl-button-radius, var(--pl-radius-md));
+    background: var(--_bg);
+    color: var(--_fg);
+    font: var(--pl-weight-medium) var(--pl-text-md) / var(--pl-leading-tight) var(--pl-font-sans);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--pl-duration-fast) var(--pl-ease-standard),
+      border-color var(--pl-duration-fast) var(--pl-ease-standard);
+  }
+  .pl-button:hover {
+    background: linear-gradient(var(--_hover), var(--_hover)), var(--_bg);
+  }
+  .pl-button:active {
+    background: linear-gradient(var(--pl-state-active), var(--pl-state-active)), var(--_bg);
+  }
+  .pl-button[data-size='sm'] {
+    --_height: var(--pl-control-sm);
+    padding-inline: var(--pl-space-2);
+    font-size: var(--pl-text-sm);
+    gap: var(--pl-space-1);
+  }
+  .pl-button[data-size='lg'] {
+    --_height: var(--pl-control-lg);
+    padding-inline: var(--pl-space-5);
+    font-size: var(--pl-text-lg);
+  }
+  .pl-button[data-full] {
+    inline-size: 100%;
+  }
+  .pl-button[data-tone='primary'] {
+    --_fg: var(--pl-primary-fg);
+    --_edge: var(--pl-primary);
+  }
+  .pl-button[data-tone='danger'] {
+    --_fg: var(--pl-error-fg);
+    --_edge: var(--pl-error);
+  }
+  .pl-button[data-variant='soft'] {
+    --_bg: var(--pl-secondary-soft-hover);
+    --_edge: transparent;
+  }
+  .pl-button[data-variant='soft'][data-tone='primary'] {
+    --_bg: var(--pl-primary-soft-hover);
+  }
+  .pl-button[data-variant='soft'][data-tone='danger'] {
+    --_bg: var(--pl-error-soft-hover);
+  }
+  .pl-button[data-variant='ghost'] {
+    --_bg: transparent;
+    --_edge: transparent;
+  }
+  .pl-button[data-variant='solid'] {
+    --_bg: var(--pl-secondary);
+    --_fg: var(--pl-on-secondary);
+    --_edge: transparent;
+  }
+  .pl-button[data-variant='solid'][data-tone='primary'] {
+    --_bg: var(--pl-action);
+    --_fg: var(--pl-on-action);
+  }
+  .pl-button[data-variant='solid'][data-tone='danger'] {
+    --_bg: var(--pl-error);
+    --_fg: var(--pl-on-error);
+  }
+  .pl-button[data-variant='solid'][data-tone='primary']:hover {
+    background: var(--pl-action-hover);
+  }
+  .pl-button[data-variant='solid'][data-tone='primary']:active {
+    background: var(--pl-action-active);
+  }
+  .pl-button[data-variant='solid'][data-tone='danger']:hover {
+    background: var(--pl-error-hover);
+  }
+  .pl-button[data-variant='solid'][data-tone='danger']:active {
+    background: var(--pl-error-active);
+  }
+  .pl-button:disabled {
+    --_bg: var(--pl-state-disabled);
+    --_fg: var(--pl-fg-disabled);
+    --_edge: var(--pl-border-disabled);
+    cursor: not-allowed;
+  }
+  .pl-button:disabled,
+  .pl-button:disabled:hover,
+  .pl-button[data-variant='solid']:disabled:hover {
+    background: var(--_bg);
+  }
+  .pl-button[data-variant='solid']:disabled {
+    --_bg: var(--pl-state-disabled);
+    --_fg: var(--pl-fg-disabled);
+  }
+  .pl-button[data-variant='ghost']:disabled {
+    --_bg: transparent;
+    --_edge: transparent;
+  }
+  .pl-button[aria-busy='true'] {
+    cursor: progress;
+  }
+  .pl-button[aria-busy='true']::before {
+    content: '';
+    inline-size: var(--pl-icon-sm);
+    block-size: var(--pl-icon-sm);
+    border: var(--pl-border-thick) solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: var(--pl-radius-full);
+    animation: pl-spin var(--pl-duration-spin) linear infinite;
+  }
+
+  .pl-icon-button {
+    position: relative;
+    padding: 0;
+    inline-size: var(--pl-button-height, var(--pl-control-md));
+    flex: none;
+  }
+  .pl-button.pl-icon-button[data-size] {
+    padding: 0;
+  }
+  .pl-toggle-button[aria-pressed='true'],
+  .pl-button[aria-pressed='true'] {
+    --_bg: var(--pl-state-selected);
+    --_fg: var(--pl-state-selected-fg);
+    --_edge: var(--pl-primary);
+  }
+
+  .pl-button-group {
+    display: inline-flex;
+    isolation: isolate;
+  }
+  .pl-button-group > .pl-button {
+    border-radius: 0;
+  }
+  .pl-button-group > .pl-button:focus-visible {
+    z-index: var(--pl-z-raised);
+  }
+  .pl-button-group:not([data-orientation='vertical']) > .pl-button:not(:first-child) {
+    margin-inline-start: -1px;
+  }
+  .pl-button-group:not([data-orientation='vertical']) > .pl-button:first-child {
+    border-start-start-radius: var(--pl-radius-md);
+    border-end-start-radius: var(--pl-radius-md);
+  }
+  .pl-button-group:not([data-orientation='vertical']) > .pl-button:last-child {
+    border-start-end-radius: var(--pl-radius-md);
+    border-end-end-radius: var(--pl-radius-md);
+  }
+  .pl-button-group[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+  .pl-button-group[data-orientation='vertical'] > .pl-button:not(:first-child) {
+    margin-block-start: -1px;
+  }
+  .pl-button-group[data-orientation='vertical'] > .pl-button:first-child {
+    border-start-start-radius: var(--pl-radius-md);
+    border-start-end-radius: var(--pl-radius-md);
+  }
+  .pl-button-group[data-orientation='vertical'] > .pl-button:last-child {
+    border-end-start-radius: var(--pl-radius-md);
+    border-end-end-radius: var(--pl-radius-md);
+  }
+  .pl-split-button > .pl-button[data-variant='solid']:last-child {
+    margin-inline-start: 1px;
+  }
+
+  .pl-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pl-space-2);
+    min-inline-size: var(--pl-size-lg);
+    block-size: var(--pl-size-lg);
+    padding: 0 var(--pl-space-3);
+    border: 0;
+    border-radius: var(--pl-radius-lg);
+    background: var(--pl-action);
+    color: var(--pl-on-action);
+    box-shadow: var(--pl-shadow-3);
+    font: var(--pl-weight-medium) var(--pl-text-md) / 1 var(--pl-font-sans);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .pl-fab:hover {
+    background: var(--pl-action-hover);
+  }
+  .pl-fab[data-position^='bottom'] {
+    position: fixed;
+    inset-block-end: var(--pl-space-6);
+    z-index: var(--pl-z-fab);
+  }
+  .pl-fab[data-position='bottom-end'] {
+    inset-inline-end: var(--pl-space-6);
+  }
+  .pl-fab[data-position='bottom-start'] {
+    inset-inline-start: var(--pl-space-6);
+  }
+
+  .pl-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pl-primary-fg);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .pl-link:hover {
+    text-decoration-thickness: var(--pl-border-thick);
+  }
+  .pl-link[data-variant='quiet'] {
+    text-decoration-color: transparent;
+  }
+  .pl-link[data-variant='quiet']:hover {
+    text-decoration-color: currentColor;
+  }
+  .pl-link:disabled {
+    color: var(--pl-fg-disabled);
+    cursor: not-allowed;
+  }
+}

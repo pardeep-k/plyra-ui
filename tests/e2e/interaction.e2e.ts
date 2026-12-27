@@ -214,7 +214,7 @@ test('input-mask formats while typing', async ({ page }) => {
 test('form-validation moves focus to the summary, and its link to the field', async ({ page }) => {
   const stage = await open(page, 'form-validation');
   await stage.getByRole('button').last().click();
-  const link = stage.locator('kl-error-summary a, kl-error-summary button').first();
+  const link = stage.locator('pl-error-summary a, pl-error-summary button').first();
   await expect(link).toBeVisible();
   await link.click();
   await expect(stage.locator(':focus')).toHaveAttribute('aria-invalid', 'true');
@@ -254,7 +254,7 @@ test('virtualized-table keeps few rows in the page while scrolling to the end', 
 }) => {
   const stage = await open(page, 'virtualized-table');
   await stage
-    .locator('cdk-virtual-scroll-viewport, .kl-virtual-table [tabindex], [role=table] [tabindex]')
+    .locator('cdk-virtual-scroll-viewport, .pl-virtual-table [tabindex], [role=table] [tabindex]')
     .first()
     .evaluate((e) => (e.scrollTop = e.scrollHeight));
   await expect(stage.getByText('20000', { exact: true })).toBeVisible();
@@ -359,7 +359,7 @@ test('arrow keys and icons follow the reading direction', async ({ page }) => {
   const state = await item.getAttribute('aria-expanded');
   await page.keyboard.press(state === 'true' ? 'ArrowRight' : 'ArrowLeft');
   await expect(item).toHaveAttribute('aria-expanded', state === 'true' ? 'false' : 'true');
-  await expect(stage.locator('.kl-tree-toggle svg').first()).toHaveCSS('scale', '-1 1');
+  await expect(stage.locator('.pl-tree-toggle svg').first()).toHaveCSS('scale', '-1 1');
 });
 
 test('command-palette searches and runs', async ({ page }) => {
@@ -415,18 +415,18 @@ test('chart-container shows its data as a table', async ({ page }) => {
 
 test('data-visualization reads values with the arrow keys', async ({ page }) => {
   const stage = await open(page, 'data-visualization');
-  await stage.locator('kl-bar-chart').focus();
+  await stage.locator('pl-bar-chart').focus();
   await page.keyboard.press('ArrowRight');
-  await expect(stage.locator('kl-bar-chart')).toContainText(/Jan|Feb/);
+  await expect(stage.locator('pl-bar-chart')).toContainText(/Jan|Feb/);
   await expect(
-    stage.locator('kl-bar-chart .kl-chart-tip, kl-bar-chart [class*=tip]').first(),
+    stage.locator('pl-bar-chart .pl-chart-tip, pl-bar-chart [class*=tip]').first(),
   ).toBeVisible();
 });
 
 test('toast and snackbar report, and Undo works', async ({ page }) => {
   let stage = await open(page, 'toast');
   await stage.getByRole('button', { name: 'Upload' }).click();
-  await expect(page.locator('kl-toast-outlet')).toContainText('larger than 5 MB');
+  await expect(page.locator('pl-toast-outlet')).toContainText('larger than 5 MB');
   await passes(page);
   stage = await open(page, 'snackbar');
   await stage.getByRole('button', { name: 'Archive order' }).click();
@@ -522,14 +522,14 @@ test('playground inputs, theme and tokens change the preview', async ({ page }) 
   await page.getByLabel('variant', { exact: true }).selectOption('soft');
   await page.getByLabel('size', { exact: true }).selectOption('lg');
   await expect(button).toHaveAttribute('data-variant', 'soft');
-  await expect(page.locator('.docs-play-main > kl-code-block')).toContainText(
+  await expect(page.locator('.docs-play-main > pl-code-block')).toContainText(
     'variant="soft" tone="primary" size="lg"',
   );
   await page.getByRole('switch', { name: 'loading' }).check();
   await expect(button).toHaveAttribute('aria-busy', 'true');
   await page.getByRole('radio', { name: 'Dark', exact: true }).click();
-  await expect(page.locator('.docs-play-stage')).toHaveAttribute('data-kl-theme', 'dark');
-  await page.getByRole('combobox', { name: 'Token' }).fill('--kl-radius-md');
+  await expect(page.locator('.docs-play-stage')).toHaveAttribute('data-pl-theme', 'dark');
+  await page.getByRole('combobox', { name: 'Token' }).fill('--pl-radius-md');
   await page.keyboard.press('Enter');
   await page.getByRole('textbox', { name: 'Value' }).fill('20px');
   await expect(button).toHaveCSS('border-top-left-radius', '20px');
@@ -541,7 +541,7 @@ test('theme-builder writes settings for the chosen colour', async ({ page }) => 
   const before = await button.evaluate((b) => getComputedStyle(b).backgroundColor);
   await page.getByRole('textbox', { name: 'Primary colour', exact: true }).fill('#c2185b');
   await expect(button).not.toHaveCSS('background-color', before);
-  await expect(page.locator('kl-code-block')).toContainText("primary: '#c2185b'");
+  await expect(page.locator('pl-code-block')).toContainText("primary: '#c2185b'");
 });
 
 test('search opens with Ctrl+K and goes to a page, and the display settings last', async ({
@@ -555,7 +555,7 @@ test('search opens with Ctrl+K and goes to a page, and the display settings last
   await page.getByRole('button', { name: 'Display settings' }).click();
   await page.getByRole('radio', { name: 'Dark' }).click();
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-kl-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-pl-theme', 'dark');
 });
 
 test('high contrast and forced colours keep the current tab visible', async ({ page }) => {
@@ -582,10 +582,10 @@ test('high contrast and forced colours keep the current tab visible', async ({ p
 test('forced colours keep every kind of chosen item visible', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   for (const [slug, on] of Object.entries({
-    'vertical-navigation': '.kl-nav-link.kl-active',
-    pagination: '.kl-page-button[aria-current]',
-    toggle: '.kl-toggle > button[aria-checked=true]',
-    chip: '.kl-chip[aria-pressed=true]',
+    'vertical-navigation': '.pl-nav-link.pl-active',
+    pagination: '.pl-page-button[aria-current]',
+    toggle: '.pl-toggle > button[aria-checked=true]',
+    chip: '.pl-chip[aria-pressed=true]',
     'tree-view': 'li[aria-selected=true]',
   })) {
     const stage = await open(page, slug);
@@ -602,13 +602,13 @@ test('a palette can be tried on the whole site, and reaches parts with their own
 }) => {
   await page.goto('/theme-builder');
   await page.getByRole('button', { name: 'Cobalt' }).click();
-  await expect(page.locator('main kl-code-block')).toContainText("neutral: '#5a6b8a'");
+  await expect(page.locator('main pl-code-block')).toContainText("neutral: '#5a6b8a'");
   await page.getByRole('button', { name: 'Use on this whole site' }).click();
   const read = (role: string) =>
     page.evaluate((name) => {
       const inner = document.body.appendChild(document.createElement('div'));
-      inner.dataset['klTheme'] = 'dark';
-      const get = (e: Element) => getComputedStyle(e).getPropertyValue(`--kl-${name}`).trim();
+      inner.dataset['plTheme'] = 'dark';
+      const get = (e: Element) => getComputedStyle(e).getPropertyValue(`--pl-${name}`).trim();
       const both = [get(document.documentElement), get(inner)];
       inner.remove();
       return both;
@@ -648,17 +648,17 @@ test('utility classes respond to state, space and theme', async ({ page }) => {
   await passes(page);
   const columns = () =>
     page
-      .locator('ex-utility-space .kl-grid')
+      .locator('ex-utility-space .pl-grid')
       .evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
   expect(await columns()).toBe(3);
   await page.locator('ex-utility-space').getByRole('radio', { name: 'Narrow' }).click();
   await expect.poll(columns).toBe(1);
-  const box = page.locator('ex-utility-space .kl-text-primary').first();
+  const box = page.locator('ex-utility-space .pl-text-primary').first();
   const before = await box.evaluate((e) => getComputedStyle(e).color);
-  await page.locator('html').evaluate((e) => e.setAttribute('data-kl-theme', 'dark'));
+  await page.locator('html').evaluate((e) => e.setAttribute('data-pl-theme', 'dark'));
   await expect(box).not.toHaveCSS('color', before);
   await page.getByRole('searchbox', { name: 'Find a class' }).fill('padding 16px nothing');
   await expect(page.locator('.docs-classes')).toHaveCount(0);
-  await page.getByRole('searchbox', { name: 'Find a class' }).fill('kl-gap-4');
+  await page.getByRole('searchbox', { name: 'Find a class' }).fill('pl-gap-4');
   await expect(page.locator('.docs-classes dt')).toHaveCount(1);
 });

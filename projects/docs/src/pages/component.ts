@@ -2,15 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input } f
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import {
-  KlBreadcrumbs,
-  KlButton,
-  KlCard,
-  KlCodeBlock,
-  KlGrid,
-  KlIcon,
-  KlLink,
-  KlPage,
-} from '@keel/ui';
+  PlBreadcrumbs,
+  PlButton,
+  PlCard,
+  PlCodeBlock,
+  PlGrid,
+  PlIcon,
+  PlLink,
+  PlPage,
+} from '@plyra/ui';
 import { CATEGORIES, DOCS, bySlug } from '../content';
 import { PLAY } from '../play';
 import { ApiTable, Example, Mount, apiOf, controlsOf } from './shared';
@@ -30,26 +30,26 @@ const INTRO: Record<string, string> = {
 
 @Component({
   selector: 'docs-list',
-  imports: [KlPage, KlCard, KlGrid, RouterLink],
-  template: `<kl-page [heading]="heading()" [description]="intro()" width="wide">
+  imports: [PlPage, PlCard, PlGrid, RouterLink],
+  template: `<pl-page [heading]="heading()" [description]="intro()" width="wide">
     @for (group of groups(); track group.name) {
       <section class="docs-section">
         @if (groups().length > 1) {
-          <h2 class="kl-h3">{{ group.name }}</h2>
+          <h2 class="pl-h3">{{ group.name }}</h2>
         }
-        <div klGrid minColumn="16rem" gap="4">
+        <div plGrid minColumn="16rem" gap="4">
           @for (d of group.items; track d.slug) {
-            <kl-card interactive
-              ><h3 class="kl-h5">
-                <a class="kl-card-link" [routerLink]="'/components/' + d.slug">{{ d.name }}</a>
+            <pl-card interactive
+              ><h3 class="pl-h5">
+                <a class="pl-card-link" [routerLink]="'/components/' + d.slug">{{ d.name }}</a>
               </h3>
-              <p>{{ d.summary }}</p></kl-card
+              <p>{{ d.summary }}</p></pl-card
             >
           }
         </div>
       </section>
     }
-  </kl-page>`,
+  </pl-page>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ListPage {
@@ -71,19 +71,19 @@ export class ListPage {
   );
   constructor() {
     const title = inject(Title);
-    effect(() => title.setTitle(`${this.heading()} · Keel`));
+    effect(() => title.setTitle(`${this.heading()} · Plyra`));
   }
 }
 
 @Component({
   selector: 'docs-component',
   imports: [
-    KlPage,
-    KlBreadcrumbs,
-    KlButton,
-    KlIcon,
-    KlLink,
-    KlCodeBlock,
+    PlPage,
+    PlBreadcrumbs,
+    PlButton,
+    PlIcon,
+    PlLink,
+    PlCodeBlock,
     RouterLink,
     Example,
     ApiTable,
@@ -91,24 +91,24 @@ export class ListPage {
     NotFound,
   ],
   template: `@if (doc(); as d) {
-      <kl-page [heading]="d.name" [description]="d.summary" width="wide">
-        <kl-breadcrumbs klPageBreadcrumbs [items]="trail()" />
-        <ng-container klPageActions
-          ><a klButton [routerLink]="'/playground/' + d.slug"
-            ><kl-icon name="settings" />Open in playground</a
+      <pl-page [heading]="d.name" [description]="d.summary" width="wide">
+        <pl-breadcrumbs plPageBreadcrumbs [items]="trail()" />
+        <ng-container plPageActions
+          ><a plButton [routerLink]="'/playground/' + d.slug"
+            ><pl-icon name="settings" />Open in playground</a
           ></ng-container
         >
         <div class="docs-columns">
           <div class="docs-article">
             <section id="examples">
-              <h2 class="kl-h3">Example</h2>
+              <h2 class="pl-h3">Example</h2>
               @for (e of d.examples; track e) {
                 <docs-example [example]="e" />
               }
             </section>
             <section id="usage" class="docs-pair">
               <div>
-                <h2 class="kl-h4">When to use</h2>
+                <h2 class="pl-h4">When to use</h2>
                 <ul>
                   @for (t of d.use; track t) {
                     <li>{{ t }}</li>
@@ -116,7 +116,7 @@ export class ListPage {
                 </ul>
               </div>
               <div>
-                <h2 class="kl-h4">When not to use</h2>
+                <h2 class="pl-h4">When not to use</h2>
                 <ul>
                   @for (t of d.avoid; track t) {
                     <li>{{ t }}</li>
@@ -125,7 +125,7 @@ export class ListPage {
               </div>
             </section>
             <section id="anatomy">
-              <h2 class="kl-h3">Anatomy</h2>
+              <h2 class="pl-h3">Anatomy</h2>
               <ol class="docs-anatomy">
                 @for (t of d.anatomy; track t) {
                   <li>{{ t }}</li>
@@ -133,13 +133,13 @@ export class ListPage {
               </ol>
             </section>
             <section id="variants">
-              <h2 class="kl-h3">Variants and sizes</h2>
+              <h2 class="pl-h3">Variants and sizes</h2>
               @for (v of variants(); track v.name) {
-                <h3 class="kl-h5">{{ v.name }}</h3>
+                <h3 class="pl-h5">{{ v.name }}</h3>
                 <div class="docs-gallery">
                   @for (value of v.values; track value) {
                     <div class="docs-specimen">
-                      <span class="kl-caption">{{ value }}</span
+                      <span class="pl-caption">{{ value }}</span
                       ><docs-mount [play]="play()!" [inputs]="one(v.name, value)" />
                     </div>
                   }
@@ -149,19 +149,19 @@ export class ListPage {
               }
             </section>
             <section id="states">
-              <h2 class="kl-h3">States</h2>
+              <h2 class="pl-h3">States</h2>
               <p>Hover, focus and pressed states show on the examples as you use them.</p>
               @if (states().length || nativeDisabled()) {
                 <div class="docs-gallery">
                   @for (s of states(); track s.name) {
                     <div class="docs-specimen">
-                      <span class="kl-caption">{{ s.name }}: {{ s.value }}</span
+                      <span class="pl-caption">{{ s.name }}: {{ s.value }}</span
                       ><docs-mount [play]="play()!" [inputs]="one(s.name, s.value)" />
                     </div>
                   }
                   @if (nativeDisabled()) {
                     <div class="docs-specimen">
-                      <span class="kl-caption">disabled</span
+                      <span class="pl-caption">disabled</span
                       ><docs-mount [play]="play()!" [disabled]="true" />
                     </div>
                   }
@@ -169,22 +169,22 @@ export class ListPage {
               }
             </section>
             <section id="api">
-              <h2 class="kl-h3">API</h2>
+              <h2 class="pl-h3">API</h2>
               @if (api().length) {
-                <kl-code-block [code]="importLine()" language="typescript" label="Import" />
+                <pl-code-block [code]="importLine()" language="typescript" label="Import" />
               }
               @for (e of api(); track e.name) {
                 <docs-api [entry]="e" />
               } @empty {
                 <p>
-                  This is used from code with the <code class="kl-code">KlDialogs</code> service.
+                  This is used from code with the <code class="pl-code">PlDialogs</code> service.
                   The example shows every call. Options are described in the
-                  <a klLink routerLink="/guide/developer-guidelines">developer guidelines</a>.
+                  <a plLink routerLink="/guide/developer-guidelines">developer guidelines</a>.
                 </p>
               }
             </section>
             <section id="accessibility">
-              <h2 class="kl-h3">Accessibility</h2>
+              <h2 class="pl-h3">Accessibility</h2>
               <ul>
                 @for (t of d.a11y; track t) {
                   <li>{{ t }}</li>
@@ -192,7 +192,7 @@ export class ListPage {
               </ul>
               @if (d.keys.length) {
                 <div class="docs-scroll" tabindex="0" role="region" aria-label="Keyboard">
-                  <table class="kl-table">
+                  <table class="pl-table">
                     <thead>
                       <tr>
                         <th scope="col">Key</th>
@@ -215,7 +215,7 @@ export class ListPage {
             </section>
             <section id="guidance" class="docs-pair">
               <div class="docs-do">
-                <h2 class="kl-h4"><kl-icon name="check" />Do</h2>
+                <h2 class="pl-h4"><pl-icon name="check" />Do</h2>
                 <ul>
                   @for (t of d.dos; track t) {
                     <li>{{ t }}</li>
@@ -223,7 +223,7 @@ export class ListPage {
                 </ul>
               </div>
               <div class="docs-dont">
-                <h2 class="kl-h4"><kl-icon name="close" />Don’t</h2>
+                <h2 class="pl-h4"><pl-icon name="close" />Don’t</h2>
                 <ul>
                   @for (t of d.donts; track t) {
                     <li>{{ t }}</li>
@@ -233,13 +233,13 @@ export class ListPage {
             </section>
           </div>
           <nav class="docs-toc" aria-label="On this page">
-            <p class="kl-overline">On this page</p>
+            <p class="pl-overline">On this page</p>
             @for (t of toc; track t[0]) {
               <a [routerLink]="[]" [fragment]="t[0]">{{ t[1] }}</a>
             }
           </nav>
         </div>
-      </kl-page>
+      </pl-page>
     } @else {
       <docs-not-found />
     }`,
@@ -268,7 +268,7 @@ export class ComponentPage {
   private readonly controls = computed(() => controlsOf(this.api()[0], this.play()));
   protected readonly variants = computed(() =>
     this.controls()
-      .filter((c) => c.values && c.type !== 'KlIconName' && c.name !== 'position')
+      .filter((c) => c.values && c.type !== 'PlIconName' && c.name !== 'position')
       .map((c) => ({
         name: c.name,
         values:
@@ -296,7 +296,7 @@ export class ComponentPage {
     () =>
       `import { ${this.api()
         .map((e) => e.name)
-        .join(', ')} } from '@keel/ui';`,
+        .join(', ')} } from '@plyra/ui';`,
   );
   protected readonly trail = computed(() => {
     const d = this.doc()!;
@@ -305,6 +305,6 @@ export class ComponentPage {
   protected one = (name: string, value: unknown): Record<string, unknown> => ({ [name]: value });
   constructor() {
     const title = inject(Title);
-    effect(() => title.setTitle(`${this.doc()?.name ?? 'Page not found'} · Keel`));
+    effect(() => title.setTitle(`${this.doc()?.name ?? 'Page not found'} · Plyra`));
   }
 }

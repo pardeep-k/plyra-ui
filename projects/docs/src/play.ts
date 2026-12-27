@@ -1,55 +1,55 @@
 /* Host components for directives, so the playground can create them like any component. */
 import { Component, Type, input } from '@angular/core';
-import * as K from '@keel/ui';
+import * as K from '@plyra/ui';
 
 @Component({
   selector: 'button[playButton]',
   template: '<ng-content />',
   hostDirectives: [
-    { directive: K.KlButton, inputs: ['variant', 'tone', 'size', 'full', 'loading'] },
+    { directive: K.PlButton, inputs: ['variant', 'tone', 'size', 'full', 'loading'] },
   ],
 })
 class PlayButton {}
 @Component({
   selector: 'button[playToggle]',
   template: '<ng-content />',
-  hostDirectives: [{ directive: K.KlToggleButton, inputs: ['pressed', 'size'] }],
+  hostDirectives: [{ directive: K.PlToggleButton, inputs: ['pressed', 'size'] }],
 })
 class PlayToggleButton {}
 @Component({
   selector: 'a[playLink]',
   template: '<ng-content />',
-  hostDirectives: [{ directive: K.KlLink, inputs: ['variant'] }],
+  hostDirectives: [{ directive: K.PlLink, inputs: ['variant'] }],
 })
 class PlayLink {}
 @Component({
   selector: 'span[playBadge]',
   template: '<ng-content />',
-  hostDirectives: [{ directive: K.KlBadge, inputs: ['klBadge', 'variant'] }],
+  hostDirectives: [{ directive: K.PlBadge, inputs: ['plBadge', 'variant'] }],
 })
 class PlayBadge {}
 @Component({
   selector: 'input[playInput]',
   template: '',
-  hostDirectives: [{ directive: K.KlInput, inputs: ['size', 'invalid'] }],
+  hostDirectives: [{ directive: K.PlInput, inputs: ['size', 'invalid'] }],
 })
 class PlayInput {}
 @Component({
   selector: 'textarea[playTextarea]',
   template: '',
-  hostDirectives: [{ directive: K.KlInput, inputs: ['size', 'invalid'] }],
+  hostDirectives: [{ directive: K.PlInput, inputs: ['size', 'invalid'] }],
 })
 class PlayTextarea {}
 @Component({
   selector: 'select[playSelect]',
   template: '<option>Dock 1</option><option>Dock 2</option><option>Slipway</option>',
-  hostDirectives: [{ directive: K.KlInput, inputs: ['size', 'invalid'] }],
+  hostDirectives: [{ directive: K.PlInput, inputs: ['size', 'invalid'] }],
 })
 class PlaySelect {}
 @Component({
   selector: 'div[playBox]',
   template: '<ng-content />',
-  hostDirectives: [{ directive: K.KlBox, inputs: ['padding', 'surface', 'border', 'radius'] }],
+  hostDirectives: [{ directive: K.PlBox, inputs: ['padding', 'surface', 'border', 'radius'] }],
 })
 class PlayBox {}
 const tiles =
@@ -57,42 +57,42 @@ const tiles =
 @Component({
   selector: 'div[playStack]',
   template: tiles,
-  hostDirectives: [{ directive: K.KlStack, inputs: ['gap', 'align'] }],
+  hostDirectives: [{ directive: K.PlStack, inputs: ['gap', 'align'] }],
 })
 class PlayStack {}
 @Component({
   selector: 'div[playFlex]',
   template: tiles,
   hostDirectives: [
-    { directive: K.KlFlex, inputs: ['direction', 'gap', 'align', 'justify', 'wrap'] },
+    { directive: K.PlFlex, inputs: ['direction', 'gap', 'align', 'justify', 'wrap'] },
   ],
 })
 class PlayFlex {}
 @Component({
   selector: 'div[playCluster]',
   template: tiles,
-  hostDirectives: [{ directive: K.KlCluster, inputs: ['gap', 'justify'] }],
+  hostDirectives: [{ directive: K.PlCluster, inputs: ['gap', 'justify'] }],
 })
 class PlayCluster {}
 @Component({
   selector: 'div[playGrid]',
   template: tiles,
-  hostDirectives: [{ directive: K.KlGrid, inputs: ['columns', 'minColumn', 'gap'] }],
+  hostDirectives: [{ directive: K.PlGrid, inputs: ['columns', 'minColumn', 'gap'] }],
 })
 class PlayGrid {}
 
 @Component({
   selector: 'play-field',
-  imports: [K.KlField, K.KlInput],
-  template: `<kl-field
+  imports: [K.PlField, K.PlInput],
+  template: `<pl-field
     [label]="label()"
     [hint]="hint()"
     [error]="error()"
     [required]="required()"
     [optional]="optional()"
     [hideLabel]="hideLabel()"
-    ><input klInput
-  /></kl-field>`,
+    ><input plInput
+  /></pl-field>`,
 })
 class PlayField {
   label = input('Vessel name');
@@ -104,16 +104,16 @@ class PlayField {
 }
 @Component({
   selector: 'play-tabs',
-  imports: [K.KlTabs, K.KlTab],
-  template: `<kl-tabs
+  imports: [K.PlTabs, K.PlTab],
+  template: `<pl-tabs
     [index]="index()"
     [label]="label()"
     [variant]="variant()"
     [orientation]="orientation()"
     [activation]="activation()"
-    ><kl-tab label="Overview">Built in 2009.</kl-tab
-    ><kl-tab label="Orders" [badge]="3">Three orders are open.</kl-tab
-    ><kl-tab label="Archive" disabled>Nothing yet.</kl-tab></kl-tabs
+    ><pl-tab label="Overview">Built in 2009.</pl-tab
+    ><pl-tab label="Orders" [badge]="3">Three orders are open.</pl-tab
+    ><pl-tab label="Archive" disabled>Nothing yet.</pl-tab></pl-tabs
   >`,
 })
 class PlayTabs {
@@ -145,13 +145,13 @@ class PlayTabs {
         <td>30 m</td>
       </tr>
     </tbody>`,
-  hostDirectives: [{ directive: K.KlTable, inputs: ['striped', 'stickyHeader'] }],
+  hostDirectives: [{ directive: K.PlTable, inputs: ['striped', 'stickyHeader'] }],
 })
 class PlayTable {}
 @Component({
   selector: 'button[playTooltip]',
   template: 'Hover or focus me',
-  hostDirectives: [{ directive: K.KlTooltip, inputs: ['klTooltip', 'placement'] }, K.KlButton],
+  hostDirectives: [{ directive: K.PlTooltip, inputs: ['plTooltip', 'placement'] }, K.PlButton],
 })
 class PlayTooltip {}
 
@@ -206,85 +206,85 @@ export const PLAY: Record<string, Play> = {
     attrs: { 'aria-label': 'Survey notes', rows: '3' },
   },
   select: { component: PlaySelect, tag: 'select', attrs: { 'aria-label': 'Berth' } },
-  KlButton: {
+  PlButton: {
     component: PlayButton,
     tag: 'button',
     inputs: { variant: 'solid', tone: 'primary' },
     text: 'Save changes',
   },
-  KlIconButton: {
-    component: K.KlIconButton,
+  PlIconButton: {
+    component: K.PlIconButton,
     tag: 'button',
     inputs: { icon: 'edit', label: 'Edit' },
   },
-  KlFab: {
-    component: K.KlFab,
+  PlFab: {
+    component: K.PlFab,
     tag: 'button',
     inputs: { icon: 'add', label: 'New job', position: 'inline', extended: true },
   },
-  KlToggleButton: {
+  PlToggleButton: {
     component: PlayToggleButton,
     tag: 'button',
     inputs: { pressed: true },
     text: 'Star',
   },
-  KlLink: { component: PlayLink, tag: 'a', attrs: { href: '#link' }, text: 'Survey guide' },
-  KlMenuButton: { component: K.KlMenuButton, inputs: { label: 'Actions', items: menu } },
-  KlSplitButton: { component: K.KlSplitButton, inputs: { label: 'Publish', items: menu } },
-  KlInput: {
+  PlLink: { component: PlayLink, tag: 'a', attrs: { href: '#link' }, text: 'Survey guide' },
+  PlMenuButton: { component: K.PlMenuButton, inputs: { label: 'Actions', items: menu } },
+  PlSplitButton: { component: K.PlSplitButton, inputs: { label: 'Publish', items: menu } },
+  PlInput: {
     component: PlayInput,
     tag: 'input',
     attrs: { 'aria-label': 'Vessel name', value: 'Calypso' },
   },
-  KlCheckbox: {
-    component: K.KlCheckbox,
+  PlCheckbox: {
+    component: K.PlCheckbox,
     inputs: { value: true, hint: 'Needed before launch' },
     text: 'Hull checked',
   },
-  KlSwitch: {
-    component: K.KlSwitch,
+  PlSwitch: {
+    component: K.PlSwitch,
     inputs: { value: true, hint: 'Sent to your phone' },
     text: 'Wind alerts',
   },
-  KlRadioGroup: { component: K.KlRadioGroup, inputs: { label: 'Dock', options, value: 'a' } },
-  KlToggle: { component: K.KlToggle, inputs: { label: 'Dock', options, value: 'a' } },
-  KlSlider: { component: K.KlSlider, inputs: { label: 'Ballast', value: 40 } },
-  KlRangeSlider: { component: K.KlRangeSlider, inputs: { label: 'Length', value: [20, 65] } },
-  KlDatePicker: { component: K.KlDatePicker, inputs: { label: 'Arrival', value: '2026-03-09' } },
-  KlDateRangePicker: {
-    component: K.KlDateRangePicker,
+  PlRadioGroup: { component: K.PlRadioGroup, inputs: { label: 'Dock', options, value: 'a' } },
+  PlToggle: { component: K.PlToggle, inputs: { label: 'Dock', options, value: 'a' } },
+  PlSlider: { component: K.PlSlider, inputs: { label: 'Ballast', value: 40 } },
+  PlRangeSlider: { component: K.PlRangeSlider, inputs: { label: 'Length', value: [20, 65] } },
+  PlDatePicker: { component: K.PlDatePicker, inputs: { label: 'Arrival', value: '2026-03-09' } },
+  PlDateRangePicker: {
+    component: K.PlDateRangePicker,
     inputs: { label: 'Dock period', value: { start: '2026-03-09', end: '2026-03-16' } },
   },
-  KlTimePicker: { component: K.KlTimePicker, inputs: { label: 'High water', value: '09:30' } },
-  KlFileUpload: { component: K.KlFileUpload, inputs: { label: 'Certificates', accept: '.pdf' } },
-  KlSearchField: { component: K.KlSearchField, inputs: { label: 'Search parts', value: 'anode' } },
-  KlAutocomplete: {
-    component: K.KlAutocomplete,
+  PlTimePicker: { component: K.PlTimePicker, inputs: { label: 'High water', value: '09:30' } },
+  PlFileUpload: { component: K.PlFileUpload, inputs: { label: 'Certificates', accept: '.pdf' } },
+  PlSearchField: { component: K.PlSearchField, inputs: { label: 'Search parts', value: 'anode' } },
+  PlAutocomplete: {
+    component: K.PlAutocomplete,
     inputs: { label: 'Supplier', options, value: 'Dock' },
   },
-  KlCombobox: { component: K.KlCombobox, inputs: { label: 'Dock', options, value: 'a' } },
-  KlMultiSelect: {
-    component: K.KlMultiSelect,
+  PlCombobox: { component: K.PlCombobox, inputs: { label: 'Dock', options, value: 'a' } },
+  PlMultiSelect: {
+    component: K.PlMultiSelect,
     inputs: { label: 'Docks', options, value: ['a', 'b'] },
   },
-  KlOtpInput: { component: K.KlOtpInput, inputs: { label: 'Code', value: '204' } },
-  KlField: {
+  PlOtpInput: { component: K.PlOtpInput, inputs: { label: 'Code', value: '204' } },
+  PlField: {
     component: PlayField,
     inputs: { label: 'Vessel name', hint: 'As painted on the hull' },
   },
-  KlNavbar: { component: K.KlNavbar, inputs: { menuButton: true }, text: '' },
-  KlSidebar: { component: K.KlSidebar, inputs: { items: nav, collapsible: true } },
-  KlVerticalNav: { component: K.KlVerticalNav, inputs: { items: nav } },
-  KlHorizontalNav: { component: K.KlHorizontalNav, inputs: { items: nav } },
-  KlNavigationRail: { component: K.KlNavigationRail, inputs: { items: nav } },
-  KlTreeNav: {
-    component: K.KlTreeNav,
+  PlNavbar: { component: K.PlNavbar, inputs: { menuButton: true }, text: '' },
+  PlSidebar: { component: K.PlSidebar, inputs: { items: nav, collapsible: true } },
+  PlVerticalNav: { component: K.PlVerticalNav, inputs: { items: nav } },
+  PlHorizontalNav: { component: K.PlHorizontalNav, inputs: { items: nav } },
+  PlNavigationRail: { component: K.PlNavigationRail, inputs: { items: nav } },
+  PlTreeNav: {
+    component: K.PlTreeNav,
     inputs: {
       items: [{ id: 'a', label: 'Hull', children: [{ id: 'b', label: 'Plating', active: true }] }],
     },
   },
-  KlBreadcrumbs: {
-    component: K.KlBreadcrumbs,
+  PlBreadcrumbs: {
+    component: K.PlBreadcrumbs,
     inputs: {
       items: ['Yard', 'Docks', 'Dock 2', 'Orders', 'WO-1184'].map((label) => ({
         label,
@@ -292,13 +292,13 @@ export const PLAY: Record<string, Play> = {
       })),
     },
   },
-  KlPagination: { component: K.KlPagination, inputs: { total: 240 } },
-  KlStepper: {
-    component: K.KlStepper,
+  PlPagination: { component: K.PlPagination, inputs: { total: 240 } },
+  PlStepper: {
+    component: K.PlStepper,
     inputs: { steps: [{ label: 'Vessel' }, { label: 'Dates' }, { label: 'Review' }], index: 1 },
   },
-  KlMegaMenu: {
-    component: K.KlMegaMenu,
+  PlMegaMenu: {
+    component: K.PlMegaMenu,
     inputs: {
       sections: [
         {
@@ -308,8 +308,8 @@ export const PLAY: Record<string, Play> = {
       ],
     },
   },
-  KlDataGrid: {
-    component: K.KlDataGrid,
+  PlDataGrid: {
+    component: K.PlDataGrid,
     inputs: {
       label: 'Vessels',
       rowId: (r: { id: string }) => r.id,
@@ -323,8 +323,8 @@ export const PLAY: Record<string, Play> = {
       ],
     },
   },
-  KlList: {
-    component: K.KlList,
+  PlList: {
+    component: K.PlList,
     inputs: {
       label: 'Docks',
       selectable: true,
@@ -335,8 +335,8 @@ export const PLAY: Record<string, Play> = {
       ],
     },
   },
-  KlDescriptionList: {
-    component: K.KlDescriptionList,
+  PlDescriptionList: {
+    component: K.PlDescriptionList,
     inputs: {
       items: [
         { term: 'Length', detail: '42.6 m' },
@@ -344,33 +344,33 @@ export const PLAY: Record<string, Play> = {
       ],
     },
   },
-  KlCard: {
-    component: K.KlCard,
+  PlCard: {
+    component: K.PlCard,
     inputs: { heading: 'Dock 1', description: 'Free from Tuesday' },
     text: 'Takes vessels up to 60 m.',
   },
-  KlAvatar: { component: K.KlAvatar, inputs: { name: 'Noor Haddad', status: 'online' } },
-  KlAvatarGroup: {
-    component: K.KlAvatarGroup,
+  PlAvatar: { component: K.PlAvatar, inputs: { name: 'Noor Haddad', status: 'online' } },
+  PlAvatarGroup: {
+    component: K.PlAvatarGroup,
     inputs: { names: ['Noor Haddad', 'Ines Calvo', 'Tomasz Wilk', 'Mei Tan', 'Ola Berg'] },
   },
-  KlBadge: { component: PlayBadge, tag: 'span', inputs: { klBadge: 'success' }, text: 'Paid' },
-  KlChip: { component: K.KlChip, inputs: { label: 'Overdue', selectable: true, selected: true } },
-  KlTag: { component: K.KlTag, inputs: { icon: 'tag' }, text: 'Steel' },
-  KlProgressBar: { component: K.KlProgressBar, inputs: { label: 'Pumping out', value: 64 } },
-  KlCircularProgress: {
-    component: K.KlCircularProgress,
+  PlBadge: { component: PlayBadge, tag: 'span', inputs: { plBadge: 'success' }, text: 'Paid' },
+  PlChip: { component: K.PlChip, inputs: { label: 'Overdue', selectable: true, selected: true } },
+  PlTag: { component: K.PlTag, inputs: { icon: 'tag' }, text: 'Steel' },
+  PlProgressBar: { component: K.PlProgressBar, inputs: { label: 'Pumping out', value: 64 } },
+  PlCircularProgress: {
+    component: K.PlCircularProgress,
     inputs: { label: 'Paint cured', value: 72 },
   },
-  KlSkeleton: { component: K.KlSkeleton, inputs: { lines: 3 } },
-  KlDivider: { component: K.KlDivider, inputs: { label: 'or' } },
-  KlAccordionItem: {
-    component: K.KlAccordionItem,
+  PlSkeleton: { component: K.PlSkeleton, inputs: { lines: 3 } },
+  PlDivider: { component: K.PlDivider, inputs: { label: 'or' } },
+  PlAccordionItem: {
+    component: K.PlAccordionItem,
     inputs: { heading: 'What is included?', open: true },
     text: 'Lifting, blocking and a wash.',
   },
-  KlTimeline: {
-    component: K.KlTimeline,
+  PlTimeline: {
+    component: K.PlTimeline,
     inputs: {
       events: [
         { title: 'Launched', at: '14 March', tone: 'success', icon: 'check' },
@@ -378,9 +378,9 @@ export const PLAY: Record<string, Play> = {
       ],
     },
   },
-  KlCalendar: { component: K.KlCalendar, inputs: { value: '2026-03-09' } },
-  KlTreeView: {
-    component: K.KlTreeView,
+  PlCalendar: { component: K.PlCalendar, inputs: { value: '2026-03-09' } },
+  PlTreeView: {
+    component: K.PlTreeView,
     inputs: {
       label: 'Parts',
       expanded: ['a'],
@@ -397,8 +397,8 @@ export const PLAY: Record<string, Play> = {
       ],
     },
   },
-  KlStat: {
-    component: K.KlStat,
+  PlStat: {
+    component: K.PlStat,
     inputs: {
       label: 'Turnaround',
       value: '6.2',
@@ -408,18 +408,18 @@ export const PLAY: Record<string, Play> = {
       tone: 'success',
     },
   },
-  KlEmptyState: {
-    component: K.KlEmptyState,
+  PlEmptyState: {
+    component: K.PlEmptyState,
     inputs: { heading: 'No orders yet', message: 'Create one to plan the work.' },
   },
-  KlAlert: {
-    component: K.KlAlert,
+  PlAlert: {
+    component: K.PlAlert,
     inputs: { tone: 'warning', heading: 'Gale warning' },
     text: 'Check mooring lines before 18:00.',
   },
-  KlLoading: { component: K.KlLoading, inputs: { label: 'Loading tides', showLabel: true } },
-  KlProgressSteps: {
-    component: K.KlProgressSteps,
+  PlLoading: { component: K.PlLoading, inputs: { label: 'Loading tides', showLabel: true } },
+  PlProgressSteps: {
+    component: K.PlProgressSteps,
     inputs: {
       steps: [
         { label: 'Upload', state: 'done' },
@@ -428,46 +428,46 @@ export const PLAY: Record<string, Play> = {
       ],
     },
   },
-  KlSidePanel: {
-    component: K.KlSidePanel,
+  PlSidePanel: {
+    component: K.PlSidePanel,
     inputs: { heading: 'Notes' },
     text: 'Bring the spare anodes.',
   },
-  KlNotificationCenter: {
-    component: K.KlNotificationCenter,
+  PlNotificationCenter: {
+    component: K.PlNotificationCenter,
     inputs: { items: [{ id: '1', title: 'Dock 2 is free', at: '2026-03-14T10:24:00' }] },
   },
-  KlRichTextEditor: {
-    component: K.KlRichTextEditor,
+  PlRichTextEditor: {
+    component: K.PlRichTextEditor,
     inputs: { label: 'Report', value: '<p>Plating is <strong>sound</strong>.</p>' },
   },
-  KlCodeEditor: {
-    component: K.KlCodeEditor,
+  PlCodeEditor: {
+    component: K.PlCodeEditor,
     inputs: { label: 'Settings', value: "export const dock = 'Dock 2';\n" },
   },
-  KlCodeBlock: {
-    component: K.KlCodeBlock,
+  PlCodeBlock: {
+    component: K.PlCodeBlock,
     inputs: { code: "export const dock = 'Dock 2';", language: 'typescript' },
   },
-  KlLineChart: {
-    component: K.KlLineChart,
+  PlLineChart: {
+    component: K.PlLineChart,
     inputs: { label: 'Hours by month', categories: months, series },
   },
-  KlBarChart: {
-    component: K.KlBarChart,
+  PlBarChart: {
+    component: K.PlBarChart,
     inputs: { label: 'Hours by month', categories: months, series },
   },
-  KlChartContainer: {
-    component: K.KlChartContainer,
+  PlChartContainer: {
+    component: K.PlChartContainer,
     inputs: { heading: 'Yard hours', categories: months, series, table: true },
   },
-  KlDashboardWidget: {
-    component: K.KlDashboardWidget,
+  PlDashboardWidget: {
+    component: K.PlDashboardWidget,
     inputs: { heading: 'Crane log' },
     text: 'No open faults.',
   },
-  KlKanbanBoard: {
-    component: K.KlKanbanBoard,
+  PlKanbanBoard: {
+    component: K.PlKanbanBoard,
     inputs: {
       columns: [
         { id: 'a', title: 'To do', cards: [{ id: '1', title: 'Replace anodes', tag: 'Hull' }] },
@@ -475,8 +475,8 @@ export const PLAY: Record<string, Play> = {
       ],
     },
   },
-  KlSortableList: {
-    component: K.KlSortableList,
+  PlSortableList: {
+    component: K.PlSortableList,
     inputs: {
       label: 'Checklist',
       items: ['Open the gate', 'Start the pumps'],
@@ -484,51 +484,51 @@ export const PLAY: Record<string, Play> = {
       itemLabel: String,
     },
   },
-  KlFileExplorer: { component: K.KlFileExplorer, inputs: { root: files } },
-  KlFilterBuilder: {
-    component: K.KlFilterBuilder,
+  PlFileExplorer: { component: K.PlFileExplorer, inputs: { root: files } },
+  PlFilterBuilder: {
+    component: K.PlFilterBuilder,
     inputs: {
       fields,
       value: { match: 'all', rules: [{ field: 'length', operator: 'gt', value: '30' }] },
     },
   },
-  KlQueryBuilder: {
-    component: K.KlQueryBuilder,
+  PlQueryBuilder: {
+    component: K.PlQueryBuilder,
     inputs: {
       fields,
       value: { match: 'all', rules: [{ field: 'length', operator: 'gt', value: '30' }] },
     },
   },
-  KlBox: {
+  PlBox: {
     component: PlayBox,
     tag: 'div',
     inputs: { padding: '5', surface: 'default', border: true },
     text: 'Content',
   },
-  KlStack: { component: PlayStack, tag: 'div' },
-  KlFlex: { component: PlayFlex, tag: 'div' },
-  KlCluster: { component: PlayCluster, tag: 'div' },
-  KlGrid: { component: PlayGrid, tag: 'div', inputs: { columns: 3 } },
-  KlPage: {
-    component: K.KlPage,
+  PlStack: { component: PlayStack, tag: 'div' },
+  PlFlex: { component: PlayFlex, tag: 'div' },
+  PlCluster: { component: PlayCluster, tag: 'div' },
+  PlGrid: { component: PlayGrid, tag: 'div', inputs: { columns: 3 } },
+  PlPage: {
+    component: K.PlPage,
     inputs: { heading: 'Vessels', description: 'In service or under repair.', width: 'full' },
     text: 'Page content',
   },
-  KlPasswordField: {
-    component: K.KlPasswordField,
+  PlPasswordField: {
+    component: K.PlPasswordField,
     inputs: { label: 'New password', create: true, value: 'harbour-lantern' },
   },
-  KlAsyncState: {
-    component: K.KlAsyncState,
+  PlAsyncState: {
+    component: K.PlAsyncState,
     inputs: { state: 'empty', emptyHeading: 'No orders yet' },
     text: 'Loaded content',
   },
-  KlTabs: { component: PlayTabs },
-  KlTable: { component: PlayTable, tag: 'table' },
-  KlTooltip: {
+  PlTabs: { component: PlayTabs },
+  PlTable: { component: PlayTable, tag: 'table' },
+  PlTooltip: {
     component: PlayTooltip,
     tag: 'button',
-    inputs: { klTooltip: 'Checks for new readings' },
+    inputs: { plTooltip: 'Checks for new readings' },
   },
-  KlIcon: { component: K.KlIcon, inputs: { name: 'calendar', size: 'lg' } },
+  PlIcon: { component: K.PlIcon, inputs: { name: 'calendar', size: 'lg' } },
 };

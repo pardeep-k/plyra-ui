@@ -1,38 +1,38 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
-  KL_THEMES,
-  KlAction,
-  KlAlert,
-  KlBadge,
-  KlBrandColors,
-  KlButton,
-  KlCard,
-  KlCheckbox,
-  KlCodeBlock,
-  KlDensity,
-  KlField,
-  KlInput,
-  KlPage,
-  KlProgressBar,
-  KlSlider,
-  KlSplitLayout,
-  KlStack,
-  KlSwitch,
-  KlTab,
-  KlTabs,
-  KlTheme,
-  KlToasts,
-  KlToggle,
+  PL_THEMES,
+  PlAction,
+  PlAlert,
+  PlBadge,
+  PlBrandColors,
+  PlButton,
+  PlCard,
+  PlCheckbox,
+  PlCodeBlock,
+  PlDensity,
+  PlField,
+  PlInput,
+  PlPage,
+  PlProgressBar,
+  PlSlider,
+  PlSplitLayout,
+  PlStack,
+  PlSwitch,
+  PlTab,
+  PlTabs,
+  PlTheme,
+  PlToasts,
+  PlToggle,
   contrastRatio,
   createBrand,
   createScale,
   isHexColor,
-} from '@keel/ui';
+} from '@plyra/ui';
 
 interface Preset {
   name: string;
-  colors: KlBrandColors;
-  action: KlAction;
+  colors: PlBrandColors;
+  action: PlAction;
 }
 const DEFAULTS = { primary: '#5236e0', secondary: '#595959', tertiary: '#703362', neutral: '' };
 const PRESETS: Preset[] = [
@@ -51,40 +51,40 @@ const PRESETS: Preset[] = [
 @Component({
   selector: 'docs-theme-builder',
   imports: [
-    KlPage,
-    KlSplitLayout,
-    KlStack,
-    KlField,
-    KlInput,
-    KlSlider,
-    KlToggle,
-    KlCard,
-    KlButton,
-    KlBadge,
-    KlAlert,
-    KlCheckbox,
-    KlSwitch,
-    KlTabs,
-    KlTab,
-    KlProgressBar,
-    KlCodeBlock,
+    PlPage,
+    PlSplitLayout,
+    PlStack,
+    PlField,
+    PlInput,
+    PlSlider,
+    PlToggle,
+    PlCard,
+    PlButton,
+    PlBadge,
+    PlAlert,
+    PlCheckbox,
+    PlSwitch,
+    PlTabs,
+    PlTab,
+    PlProgressBar,
+    PlCodeBlock,
   ],
-  template: `<kl-page
+  template: `<pl-page
     heading="Theme builder"
     description="Start from a palette or your own colours, see them on real components, then copy the settings."
     width="wide"
   >
     <div class="docs-presets" role="group" aria-label="Palettes">
       @for (p of presets; track p.name) {
-        <button klButton [attr.aria-pressed]="chosen(p)" (click)="apply(p)">
+        <button plButton [attr.aria-pressed]="chosen(p)" (click)="apply(p)">
           <span class="docs-preset-dots" aria-hidden="true" [style]="dots(p)"></span>{{ p.name }}
         </button>
       }
     </div>
-    <kl-split-layout asideWidth="18rem">
-      <div klAside klStack gap="4">
+    <pl-split-layout asideWidth="18rem">
+      <div plAside plStack gap="4">
         @for (c of intents; track c) {
-          <kl-field
+          <pl-field
             [label]="
               c === 'neutral' ? 'Tint of the greys' : c[0].toUpperCase() + c.slice(1) + ' colour'
             "
@@ -92,7 +92,7 @@ const PRESETS: Preset[] = [
             [error]="valid(c) ? '' : 'Enter six digits, like #5236e0'"
             ><div class="docs-color">
               <input
-                klInput
+                plInput
                 [value]="colors()[c]"
                 (input)="set(c, $event)"
                 spellcheck="false"
@@ -102,102 +102,102 @@ const PRESETS: Preset[] = [
                 (input)="set(c, $event)"
                 [attr.aria-label]="'Pick the ' + c + ' colour'"
               /></div
-          ></kl-field>
+          ></pl-field>
         }
-        <kl-field label="Main button"
-          ><kl-toggle size="sm" [options]="actions" [(value)]="action"
-        /></kl-field>
-        <kl-field label="Corner radius, px"
-          ><kl-slider [min]="0" [max]="24" [(value)]="radius"
-        /></kl-field>
-        <kl-field label="Font"
-          ><select klInput [value]="font()" (change)="font.set($any($event.target).value)">
+        <pl-field label="Main button"
+          ><pl-toggle size="sm" [options]="actions" [(value)]="action"
+        /></pl-field>
+        <pl-field label="Corner radius, px"
+          ><pl-slider [min]="0" [max]="24" [(value)]="radius"
+        /></pl-field>
+        <pl-field label="Font"
+          ><select plInput [value]="font()" (change)="font.set($any($event.target).value)">
             @for (f of fonts; track f[1]) {
               <option [value]="f[1]">{{ f[0] }}</option>
             }
-          </select></kl-field
+          </select></pl-field
         >
-        <kl-field label="Density"
-          ><kl-toggle size="sm" [options]="densities" [(value)]="density"
-        /></kl-field>
-        <kl-field label="Theme"
-          ><kl-toggle size="sm" [options]="modes" [(value)]="mode"
-        /></kl-field>
+        <pl-field label="Density"
+          ><pl-toggle size="sm" [options]="densities" [(value)]="density"
+        /></pl-field>
+        <pl-field label="Theme"
+          ><pl-toggle size="sm" [options]="modes" [(value)]="mode"
+        /></pl-field>
       </div>
       <div
         class="docs-canvas"
-        [attr.data-kl-theme]="mode()"
-        data-kl-contrast="standard"
-        [attr.data-kl-density]="density()"
+        [attr.data-pl-theme]="mode()"
+        data-pl-contrast="standard"
+        [attr.data-pl-density]="density()"
         [style]="style()"
       >
-        <div klStack gap="5">
+        <div plStack gap="5">
           <div class="docs-row">
-            <button klButton variant="solid" tone="primary">Save changes</button
-            ><button klButton variant="soft" tone="primary">Preview</button
-            ><button klButton>Cancel</button><span klBadge="primary">New</span
-            ><span klBadge="success">Paid</span>
+            <button plButton variant="solid" tone="primary">Save changes</button
+            ><button plButton variant="soft" tone="primary">Preview</button
+            ><button plButton>Cancel</button><span plBadge="primary">New</span
+            ><span plBadge="success">Paid</span>
           </div>
-          <kl-tabs label="Theme preview"
-            ><kl-tab label="Order"
-              ><kl-field label="Vessel name" hint="As painted on the hull"
-                ><input klInput value="Calypso" /></kl-field></kl-tab
-            ><kl-tab label="Crew">Two people are assigned.</kl-tab></kl-tabs
+          <pl-tabs label="Theme preview"
+            ><pl-tab label="Order"
+              ><pl-field label="Vessel name" hint="As painted on the hull"
+                ><input plInput value="Calypso" /></pl-field></pl-tab
+            ><pl-tab label="Crew">Two people are assigned.</pl-tab></pl-tabs
           >
-          <kl-card heading="Dock 1" description="Free from Tuesday"
-            ><div klStack gap="3">
-              <kl-checkbox [value]="true">Hull checked</kl-checkbox
-              ><kl-switch [value]="true">Wind alerts</kl-switch
-              ><kl-progress-bar label="Pumping out" [value]="64" /></div
-          ></kl-card>
-          <kl-alert tone="info" heading="High water at 09:30"
-            >The gate opens an hour earlier.</kl-alert
+          <pl-card heading="Dock 1" description="Free from Tuesday"
+            ><div plStack gap="3">
+              <pl-checkbox [value]="true">Hull checked</pl-checkbox
+              ><pl-switch [value]="true">Wind alerts</pl-switch
+              ><pl-progress-bar label="Pumping out" [value]="64" /></div
+          ></pl-card>
+          <pl-alert tone="info" heading="High water at 09:30"
+            >The gate opens an hour earlier.</pl-alert
           >
         </div>
       </div>
-    </kl-split-layout>
+    </pl-split-layout>
     <section class="docs-section">
-      <h2 class="kl-h3">Contrast</h2>
+      <h2 class="pl-h3">Contrast</h2>
       <p role="status">
-        Text on your primary colour has a contrast of {{ ratio() }}:1. It needs at least 4.5:1. Keel
-        keeps your exact colour when it is easy to see on the page, picks white or dark text for it,
-        and builds the other shades itself.
+        Text on your primary colour has a contrast of {{ ratio() }}:1. It needs at least 4.5:1.
+        Plyra keeps your exact colour when it is easy to see on the page, picks white or dark text
+        for it, and builds the other shades itself.
       </p>
       <div class="docs-scale">
         @for (s of scale(); track s[0]) {
           <div>
             <span class="docs-swatch" [style.background]="s[1]"></span
-            ><span class="kl-caption">{{ s[0] }}</span>
+            ><span class="pl-caption">{{ s[0] }}</span>
           </div>
         }
       </div>
     </section>
     <section class="docs-section">
-      <h2 class="kl-h3">Your settings</h2>
-      <kl-code-block [code]="code()" language="typescript" label="Theme settings" />
+      <h2 class="pl-h3">Your settings</h2>
+      <pl-code-block [code]="code()" language="typescript" label="Theme settings" />
       <div class="docs-row">
-        <button klButton variant="solid" tone="primary" (click)="useHere()">
+        <button plButton variant="solid" tone="primary" (click)="useHere()">
           Use on this whole site</button
-        ><button klButton (click)="clearHere()">Put the site back</button>
+        ><button plButton (click)="clearHere()">Put the site back</button>
       </div>
     </section>
-  </kl-page>`,
+  </pl-page>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeBuilder {
   protected readonly intents = ['primary', 'neutral', 'secondary', 'tertiary'] as const;
   protected readonly colors = signal<Record<string, string>>(DEFAULTS);
   protected readonly presets = PRESETS;
-  protected readonly action = signal<KlAction>('ink');
+  protected readonly action = signal<PlAction>('ink');
   protected readonly actions = [
     { value: 'ink' as const, label: 'Near black' },
     { value: 'brand' as const, label: 'Primary colour' },
   ];
-  private readonly theme = inject(KlTheme);
-  private readonly toasts = inject(KlToasts);
+  private readonly theme = inject(PlTheme);
+  private readonly toasts = inject(PlToasts);
   protected readonly radius = signal(10);
   protected readonly font = signal('');
-  protected readonly density = signal<KlDensity>('comfortable');
+  protected readonly density = signal<PlDensity>('comfortable');
   protected readonly mode = signal<'light' | 'dark'>('light');
   protected readonly fonts = [
     ['Archivo (default)', ''],
@@ -229,20 +229,20 @@ export class ThemeBuilder {
   }
   protected dots(p: Preset): Record<string, string> {
     const v = this.look(p.colors, p.action, false);
-    return { '--a': v['--kl-bg'], '--b': v['--kl-action'], '--c': v['--kl-primary'] };
+    return { '--a': v['--pl-bg'], '--b': v['--pl-action'], '--c': v['--pl-primary'] };
   }
   /** Every colour is stated, so the preview does not pick up the palette of the site around it. */
-  private look(colors: KlBrandColors, action: KlAction, dark: boolean): Record<string, string> {
+  private look(colors: PlBrandColors, action: PlAction, dark: boolean): Record<string, string> {
     const vars: Record<string, string> = {
       ...Object.fromEntries(
-        Object.entries(KL_THEMES[dark ? 'dark' : 'light']).map(([k, v]) => [`--kl-${k}`, v]),
+        Object.entries(PL_THEMES[dark ? 'dark' : 'light']).map(([k, v]) => [`--pl-${k}`, v]),
       ),
       ...createBrand(colors, { dark }),
     };
     if (action === 'brand')
       for (const end of ['', '-hover', '-active'])
-        vars[`--kl-action${end}`] = vars[`--kl-primary${end}`];
-    if (action === 'brand') vars['--kl-on-action'] = vars['--kl-on-primary'];
+        vars[`--pl-action${end}`] = vars[`--pl-primary${end}`];
+    if (action === 'brand') vars['--pl-on-action'] = vars['--pl-on-primary'];
     return vars;
   }
   protected useHere(): void {
@@ -280,11 +280,11 @@ export class ThemeBuilder {
     this.look(Object.fromEntries(this.changed()), this.action(), this.mode() === 'dark'),
   );
   protected readonly ratio = computed(() =>
-    contrastRatio(this.vars()['--kl-on-primary'], this.vars()['--kl-primary']).toFixed(1),
+    contrastRatio(this.vars()['--pl-on-primary'], this.vars()['--pl-primary']).toFixed(1),
   );
   protected readonly style = computed(() => ({
     ...this.vars(),
-    ...Object.fromEntries(Object.entries(this.tokens()).map(([n, v]) => [`--kl-${n}`, v])),
+    ...Object.fromEntries(Object.entries(this.tokens()).map(([n, v]) => [`--pl-${n}`, v])),
     ...(this.font() ? { 'font-family': this.font() } : {}),
   }));
   protected readonly code = computed(() => {
@@ -295,6 +295,6 @@ export class ThemeBuilder {
     if (this.action() === 'brand') parts.push(`action: 'brand'`);
     if (Object.keys(this.tokens()).length)
       parts.push(`tokens: ${line(Object.entries(this.tokens()))}`);
-    return `import { provideKeel } from '@keel/ui';\n\nprovideKeel({\n${parts.map((p) => `  ${p},`).join('\n')}\n});`;
+    return `import { providePlyra } from '@plyra/ui';\n\nprovidePlyra({\n${parts.map((p) => `  ${p},`).join('\n')}\n});`;
   });
 }

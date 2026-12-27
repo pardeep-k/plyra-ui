@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { KL_THEMES } from '../../projects/keel/src/lib/core/tokens';
+import { PL_THEMES } from '../../projects/plyra/src/lib/core/tokens';
 
 const CASES = [
   { theme: 'light', contrast: 'standard', key: 'light' },
@@ -20,11 +20,11 @@ for (const { theme, contrast, key } of CASES)
         });
       const [mode, level] = from === 'device' ? ['system', 'system'] : [theme, contrast];
       await page.addInitScript(
-        ([m, c]) => localStorage.setItem('kl-theme', JSON.stringify({ mode: m, contrast: c })),
+        ([m, c]) => localStorage.setItem('pl-theme', JSON.stringify({ mode: m, contrast: c })),
         [mode, level],
       );
       await page.goto('/icons');
-      const expected = KL_THEMES[key];
+      const expected = PL_THEMES[key];
       const wrong = await page.evaluate((roles) => {
         const probe = document.body.appendChild(document.createElement('i'));
         const color = (value: string) => {
@@ -33,8 +33,8 @@ for (const { theme, contrast, key } of CASES)
           return getComputedStyle(probe).color;
         };
         return Object.entries(roles)
-          .filter(([role, value]) => color(`var(--kl-${role})`) !== color(value))
-          .map(([role, value]) => `${role}: ${color(`var(--kl-${role})`)} instead of ${value}`);
+          .filter(([role, value]) => color(`var(--pl-${role})`) !== color(value))
+          .map(([role, value]) => `${role}: ${color(`var(--pl-${role})`)} instead of ${value}`);
       }, expected);
       expect(wrong).toEqual([]);
     });

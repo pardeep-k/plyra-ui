@@ -1,53 +1,53 @@
 import { Component, inject, signal } from '@angular/core';
 import { DialogRef } from '@angular/cdk/dialog';
 import {
-  KlAlert,
-  KlButton,
-  KlCluster,
-  KlContextMenu,
-  KlDescriptionList,
-  KlDialog,
-  KlDialogs,
-  KlDrawer,
-  KlField,
-  KlInput,
-  KlLoading,
-  KlMenu,
-  KlMenuItem,
-  KlMenuTrigger,
-  KlNotification,
-  KlNotificationCenter,
-  KlProgressSteps,
-  KlSidePanel,
-  KlStack,
-  KlTaskStep,
-  KlToasts,
-} from '@keel/ui';
+  PlAlert,
+  PlButton,
+  PlCluster,
+  PlContextMenu,
+  PlDescriptionList,
+  PlDialog,
+  PlDialogs,
+  PlDrawer,
+  PlField,
+  PlInput,
+  PlLoading,
+  PlMenu,
+  PlMenuItem,
+  PlMenuTrigger,
+  PlNotification,
+  PlNotificationCenter,
+  PlProgressSteps,
+  PlSidePanel,
+  PlStack,
+  PlTaskStep,
+  PlToasts,
+} from '@plyra/ui';
 
 @Component({
   selector: 'ex-alert',
-  imports: [KlAlert, KlButton, KlStack],
-  template: `<div klStack gap="3">
-    <kl-alert tone="warning" heading="Gale warning for tonight"
-      >Check mooring lines before 18:00.<button klAlertActions klButton size="sm">
+  imports: [PlAlert, PlButton, PlStack],
+  template: `<div plStack gap="3">
+    <pl-alert tone="warning" heading="Gale warning for tonight"
+      >Check mooring lines before 18:00.<button plAlertActions plButton size="sm">
         See forecast
-      </button></kl-alert
+      </button></pl-alert
     >
-    <kl-alert tone="success" dismissible>Survey report sent.</kl-alert>
-    <kl-alert tone="error">The crane log could not be saved.</kl-alert>
+    <pl-alert tone="success" dismissible>Survey report sent.</pl-alert>
+    <pl-alert tone="error">The crane log could not be saved.</pl-alert>
   </div>`,
 })
 export class ExAlert {}
 
 @Component({
   selector: 'ex-toast',
-  imports: [KlButton, KlCluster],
-  template: `<div klCluster>
-    <button klButton (click)="toasts.show({ message: 'Work order saved.', tone: 'success' })">
+  imports: [PlButton, PlCluster],
+  template: `<div plCluster>
+    <button plButton (click)="toasts.show({ message: 'Work order saved.', tone: 'success' })">
       Save
     </button>
     <button
-      klButton
+      plButton
       (click)="
         toasts.show({
           heading: 'Upload failed',
@@ -61,17 +61,17 @@ export class ExAlert {}
   </div>`,
 })
 export class ExToast {
-  toasts = inject(KlToasts);
+  toasts = inject(PlToasts);
 }
 
 @Component({
   selector: 'ex-snackbar',
-  imports: [KlButton],
-  template: `<button klButton (click)="archive()">Archive order</button>
+  imports: [PlButton],
+  template: `<button plButton (click)="archive()">Archive order</button>
     <p role="status">{{ archived() ? 'Archived' : 'Active' }}</p>`,
 })
 export class ExSnackbar {
-  toasts = inject(KlToasts);
+  toasts = inject(PlToasts);
   archived = signal(false);
   archive() {
     this.archived.set(true);
@@ -84,19 +84,19 @@ export class ExSnackbar {
 
 @Component({
   selector: 'ex-dialog',
-  imports: [KlButton, KlDialog, KlField, KlInput],
-  template: `<button klButton (click)="open.set(true)">Assign crew</button>
-    <kl-dialog
+  imports: [PlButton, PlDialog, PlField, PlInput],
+  template: `<button plButton (click)="open.set(true)">Assign crew</button>
+    <pl-dialog
       heading="Assign crew"
       description="They will see this order on their next shift."
       [(open)]="open"
     >
-      <kl-field label="Crew lead"><input klInput /></kl-field>
-      <ng-container klDialogFooter>
-        <button klButton (click)="open.set(false)">Cancel</button>
-        <button klButton variant="solid" tone="primary" (click)="open.set(false)">Assign</button>
+      <pl-field label="Crew lead"><input plInput /></pl-field>
+      <ng-container plDialogFooter>
+        <button plButton (click)="open.set(false)">Cancel</button>
+        <button plButton variant="solid" tone="primary" (click)="open.set(false)">Assign</button>
       </ng-container>
-    </kl-dialog>`,
+    </pl-dialog>`,
 })
 export class ExDialog {
   open = signal(false);
@@ -104,11 +104,11 @@ export class ExDialog {
 
 @Component({
   selector: 'ex-modal-body',
-  imports: [KlButton],
-  template: `<div class="kl-dialog-body" style="padding-block-start: 1.25rem">
-    <h2 class="kl-dialog-title">Keyboard shortcuts</h2>
+  imports: [PlButton],
+  template: `<div class="pl-dialog-body" style="padding-block-start: 1.25rem">
+    <h2 class="pl-dialog-title">Keyboard shortcuts</h2>
     <p>Ctrl+K opens the command palette.</p>
-    <button klButton (click)="ref.close()">Close</button>
+    <button plButton (click)="ref.close()">Close</button>
   </div>`,
 })
 export class ExModalBody {
@@ -116,26 +116,26 @@ export class ExModalBody {
 }
 @Component({
   selector: 'ex-modal',
-  imports: [KlButton],
-  template: `<button klButton (click)="show()">Show shortcuts</button>`,
+  imports: [PlButton],
+  template: `<button plButton (click)="show()">Show shortcuts</button>`,
 })
 export class ExModal {
-  dialogs = inject(KlDialogs);
+  dialogs = inject(PlDialogs);
   show = () => this.dialogs.open(ExModalBody, { label: 'Keyboard shortcuts', size: 'sm' });
 }
 
 @Component({
   selector: 'ex-drawer',
-  imports: [KlButton, KlDrawer, KlDescriptionList],
-  template: `<button klButton (click)="open.set(true)">Open order</button>
-    <kl-drawer heading="WO-1184" [(open)]="open"
-      ><kl-description-list [items]="items" /><button
-        klDialogFooter
-        klButton
+  imports: [PlButton, PlDrawer, PlDescriptionList],
+  template: `<button plButton (click)="open.set(true)">Open order</button>
+    <pl-drawer heading="WO-1184" [(open)]="open"
+      ><pl-description-list [items]="items" /><button
+        plDialogFooter
+        plButton
         (click)="open.set(false)"
       >
         Close
-      </button></kl-drawer
+      </button></pl-drawer
     >`,
 })
 export class ExDrawer {
@@ -149,14 +149,14 @@ export class ExDrawer {
 
 @Component({
   selector: 'ex-side-panel',
-  imports: [KlButton, KlSidePanel],
+  imports: [PlButton, PlSidePanel],
   template: `<div style="display: flex; block-size: 14rem">
     <div style="flex: 1; padding: 1rem">
-      <button klButton (click)="open.set(!open())">Notes</button>
+      <button plButton (click)="open.set(!open())">Notes</button>
       <p>The page stays usable.</p>
     </div>
-    <kl-side-panel heading="Notes" [(open)]="open"
-      >Bring the spare anodes from Bay 3.</kl-side-panel
+    <pl-side-panel heading="Notes" [(open)]="open"
+      >Bring the spare anodes from Bay 3.</pl-side-panel
     >
   </div>`,
 })
@@ -166,12 +166,12 @@ export class ExSidePanel {
 
 @Component({
   selector: 'ex-confirm',
-  imports: [KlButton],
-  template: `<button klButton tone="danger" (click)="remove()">Delete vessel</button>
+  imports: [PlButton],
+  template: `<button plButton tone="danger" (click)="remove()">Delete vessel</button>
     <p role="status">{{ result() }}</p>`,
 })
 export class ExConfirm {
-  dialogs = inject(KlDialogs);
+  dialogs = inject(PlDialogs);
   result = signal('');
   async remove() {
     const sure = await this.dialogs.confirm({
@@ -187,25 +187,25 @@ export class ExConfirm {
 
 @Component({
   selector: 'ex-loading',
-  imports: [KlLoading, KlCluster],
-  template: `<div klCluster gap="5">
-    <kl-loading label="Loading tides" showLabel /><kl-loading label="Loading" size="lg" />
+  imports: [PlLoading, PlCluster],
+  template: `<div plCluster gap="5">
+    <pl-loading label="Loading tides" showLabel /><pl-loading label="Loading" size="lg" />
   </div>`,
 })
 export class ExLoading {}
 
 @Component({
   selector: 'ex-progress-steps',
-  imports: [KlProgressSteps, KlButton, KlStack],
-  template: `<div klStack>
-    <kl-progress-steps label="Import" [steps]="steps()" />
-    <div><button klButton size="sm" (click)="next()">Next step</button></div>
+  imports: [PlProgressSteps, PlButton, PlStack],
+  template: `<div plStack>
+    <pl-progress-steps label="Import" [steps]="steps()" />
+    <div><button plButton size="sm" (click)="next()">Next step</button></div>
   </div>`,
 })
 export class ExProgressSteps {
   at = signal(1);
   labels = ['Upload the file', 'Check 1,204 rows', 'Create work orders'];
-  steps = (): KlTaskStep[] =>
+  steps = (): PlTaskStep[] =>
     this.labels.map((label, i) => ({
       label,
       state: i < this.at() ? 'done' : i === this.at() ? 'running' : 'waiting',
@@ -213,7 +213,7 @@ export class ExProgressSteps {
   next = () => this.at.update((at) => (at + 1) % 4);
 }
 
-const NOTES: KlNotification[] = [
+const NOTES: PlNotification[] = [
   {
     id: '1',
     title: 'Dock 2 is free',
@@ -226,23 +226,23 @@ const NOTES: KlNotification[] = [
 ];
 @Component({
   selector: 'ex-notification-center',
-  imports: [KlNotificationCenter],
-  template: `<kl-notification-center [(items)]="items" />`,
+  imports: [PlNotificationCenter],
+  template: `<pl-notification-center [(items)]="items" />`,
 })
 export class ExNotificationCenter {
   items = signal(NOTES);
 }
 
-const CONTEXT: KlMenuItem[] = [
+const CONTEXT: PlMenuItem[] = [
   { id: 'open', label: 'Open' },
   { id: 'copy', label: 'Copy link', icon: 'link' },
   { id: 'delete', label: 'Delete', icon: 'delete', danger: true, separator: true },
 ];
 @Component({
   selector: 'ex-context-menu',
-  imports: [KlMenu, KlContextMenu],
-  template: `<kl-menu #menu [items]="items" (selected)="last.set($event.label)" />
-    <button class="kl-button" [klContextMenuFor]="menu">
+  imports: [PlMenu, PlContextMenu],
+  template: `<pl-menu #menu [items]="items" (selected)="last.set($event.label)" />
+    <button class="pl-button" [plContextMenuFor]="menu">
       Right-click here, or press Shift+F10
     </button>
     <p role="status">{{ last() }}</p>`,
@@ -254,18 +254,18 @@ export class ExContextMenu {
 
 @Component({
   selector: 'ex-dropdown-menu',
-  imports: [KlMenu, KlMenuTrigger, KlButton],
-  template: `<kl-menu
+  imports: [PlMenu, PlMenuTrigger, PlButton],
+  template: `<pl-menu
       #account
       label="Account"
       [items]="items"
       (selected)="last.set($event.label)"
     />
-    <button klButton variant="ghost" [klMenuFor]="account">Noor Haddad</button>
+    <button plButton variant="ghost" [plMenuFor]="account">Noor Haddad</button>
     <p role="status">{{ last() }}</p>`,
 })
 export class ExDropdownMenu {
-  items: KlMenuItem[] = [
+  items: PlMenuItem[] = [
     { id: 'profile', label: 'Your profile', icon: 'user' },
     { id: 'settings', label: 'Settings', icon: 'settings' },
     { id: 'out', label: 'Sign out', icon: 'logout', separator: true },

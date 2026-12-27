@@ -16,15 +16,15 @@ export interface ApiEntry {
   types: string[];
 }
 export const API = {
-  KlButton: {
-    name: 'KlButton',
-    selector: 'button[klButton], a[klButton]',
+  PlButton: {
+    name: 'PlButton',
+    selector: 'button[plButton], a[plButton]',
     doc: 'A button, or a link that looks like one.',
     members: [
       {
         name: 'variant',
         kind: 'input',
-        type: 'KlButtonVariant',
+        type: 'PlButtonVariant',
         required: false,
         default: "'outline'",
         doc: '',
@@ -33,7 +33,7 @@ export const API = {
       {
         name: 'tone',
         kind: 'input',
-        type: 'KlButtonTone',
+        type: 'PlButtonTone',
         required: false,
         default: "'neutral'",
         doc: '',
@@ -42,7 +42,7 @@ export const API = {
       {
         name: 'size',
         kind: 'input',
-        type: 'KlSize',
+        type: 'PlSize',
         required: false,
         default: "'md'",
         doc: '',
@@ -67,15 +67,15 @@ export const API = {
     ],
     types: [],
   },
-  KlIconButton: {
-    name: 'KlIconButton',
-    selector: 'button[klIconButton], a[klIconButton]',
+  PlIconButton: {
+    name: 'PlIconButton',
+    selector: 'button[plIconButton], a[plIconButton]',
     doc: 'A square button with an icon and a required accessible name.',
     members: [
       {
         name: 'icon',
         kind: 'input',
-        type: 'KlIconName',
+        type: 'PlIconName',
         required: true,
         doc: '',
       },
@@ -89,7 +89,7 @@ export const API = {
       {
         name: 'variant',
         kind: 'input',
-        type: 'KlButtonVariant',
+        type: 'PlButtonVariant',
         required: false,
         default: "'ghost'",
         doc: '',
@@ -98,7 +98,7 @@ export const API = {
       {
         name: 'tone',
         kind: 'input',
-        type: 'KlButtonTone',
+        type: 'PlButtonTone',
         required: false,
         default: "'neutral'",
         doc: '',
@@ -107,7 +107,7 @@ export const API = {
       {
         name: 'size',
         kind: 'input',
-        type: 'KlSize',
+        type: 'PlSize',
         required: false,
         default: "'md'",
         doc: '',
@@ -116,13 +116,13 @@ export const API = {
     ],
     types: [],
   },
-  KlButtonGroup: {
-    name: 'KlButtonGroup',
-    selector: '[klButtonGroup]',
+  PlButtonGroup: {
+    name: 'PlButtonGroup',
+    selector: '[plButtonGroup]',
     doc: 'Joins related buttons into one control.',
     members: [
       {
-        name: 'klButtonGroup',
+        name: 'plButtonGroup',
         kind: 'input',
         type: 'string',
         required: true,
@@ -140,15 +140,15 @@ export const API = {
     ],
     types: [],
   },
-  KlFab: {
-    name: 'KlFab',
-    selector: 'button[klFab], a[klFab]',
+  PlFab: {
+    name: 'PlFab',
+    selector: 'button[plFab], a[plFab]',
     doc: "The page's single main action, fixed to a corner.",
     members: [
       {
         name: 'icon',
         kind: 'input',
-        type: 'KlIconName',
+        type: 'PlIconName',
         required: true,
         doc: '',
       },
@@ -179,9 +179,9 @@ export const API = {
     ],
     types: [],
   },
-  KlToggleButton: {
-    name: 'KlToggleButton',
-    selector: 'button[klToggleButton]',
+  PlToggleButton: {
+    name: 'PlToggleButton',
+    selector: 'button[plToggleButton]',
     doc: 'A button that stays on or off.',
     members: [
       {
@@ -195,7 +195,7 @@ export const API = {
       {
         name: 'size',
         kind: 'input',
-        type: 'KlSize',
+        type: 'PlSize',
         required: false,
         default: "'md'",
         doc: '',
@@ -204,9 +204,9 @@ export const API = {
     ],
     types: [],
   },
-  KlLink: {
-    name: 'KlLink',
-    selector: 'a[klLink]',
+  PlLink: {
+    name: 'PlLink',
+    selector: 'a[plLink]',
     doc: 'Inline or standalone text link.',
     members: [
       {
@@ -221,9 +221,9 @@ export const API = {
     ],
     types: [],
   },
-  KlMenuButton: {
-    name: 'KlMenuButton',
-    selector: 'kl-menu-button',
+  PlMenuButton: {
+    name: 'PlMenuButton',
+    selector: 'pl-menu-button',
     doc: 'A button that opens a menu of actions.',
     members: [
       {
@@ -236,14 +236,14 @@ export const API = {
       {
         name: 'items',
         kind: 'input',
-        type: 'KlMenuItem[]',
+        type: 'PlMenuItem[]',
         required: true,
         doc: '',
       },
       {
         name: 'icon',
         kind: 'input',
-        type: 'KlIconName',
+        type: 'PlIconName',
         required: false,
         default: "''",
         doc: '',
@@ -251,7 +251,7 @@ export const API = {
       {
         name: 'variant',
         kind: 'input',
-        type: 'KlButtonVariant',
+        type: 'PlButtonVariant',
         required: false,
         default: "'outline'",
         doc: '',
@@ -260,7 +260,7 @@ export const API = {
       {
         name: 'tone',
         kind: 'input',
-        type: 'KlButtonTone',
+        type: 'PlButtonTone',
         required: false,
         default: "'neutral'",
         doc: '',
@@ -269,7 +269,7 @@ export const API = {
       {
         name: 'size',
         kind: 'input',
-        type: 'KlSize',
+        type: 'PlSize',
         required: false,
         default: "'md'",
         doc: '',
@@ -286,18 +286,18 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlMenuItem',
+        type: 'PlMenuItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlMenuItem {\n  id: string;\n  label: string;\n  icon?: KlIconName;\n  /** Shown at the end of the row. The app must handle the key itself. */\n  shortcut?: string;\n  disabled?: boolean;\n  /** Marks a destructive action. */\n  danger?: boolean;\n  /** Set to make this a checkbox item. */\n  checked?: boolean;\n  /** Draws a line above this item. */\n  separator?: boolean;\n  children?: KlMenuItem[];\n}',
+      'interface PlMenuItem {\n  id: string;\n  label: string;\n  icon?: PlIconName;\n  /** Shown at the end of the row. The app must handle the key itself. */\n  shortcut?: string;\n  disabled?: boolean;\n  /** Marks a destructive action. */\n  danger?: boolean;\n  /** Set to make this a checkbox item. */\n  checked?: boolean;\n  /** Draws a line above this item. */\n  separator?: boolean;\n  children?: PlMenuItem[];\n}',
     ],
   },
-  KlSplitButton: {
-    name: 'KlSplitButton',
-    selector: 'kl-split-button',
+  PlSplitButton: {
+    name: 'PlSplitButton',
+    selector: 'pl-split-button',
     doc: 'A main action with related alternatives in a menu.',
     members: [
       {
@@ -310,7 +310,7 @@ export const API = {
       {
         name: 'items',
         kind: 'input',
-        type: 'KlMenuItem[]',
+        type: 'PlMenuItem[]',
         required: true,
         doc: '',
       },
@@ -325,7 +325,7 @@ export const API = {
       {
         name: 'variant',
         kind: 'input',
-        type: 'KlButtonVariant',
+        type: 'PlButtonVariant',
         required: false,
         default: "'solid'",
         doc: '',
@@ -334,7 +334,7 @@ export const API = {
       {
         name: 'tone',
         kind: 'input',
-        type: 'KlButtonTone',
+        type: 'PlButtonTone',
         required: false,
         default: "'primary'",
         doc: '',
@@ -343,7 +343,7 @@ export const API = {
       {
         name: 'size',
         kind: 'input',
-        type: 'KlSize',
+        type: 'PlSize',
         required: false,
         default: "'md'",
         doc: '',
@@ -367,18 +367,18 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlMenuItem',
+        type: 'PlMenuItem',
         required: false,
         doc: 'An item in the menu was chosen.',
       },
     ],
     types: [
-      'interface KlMenuItem {\n  id: string;\n  label: string;\n  icon?: KlIconName;\n  /** Shown at the end of the row. The app must handle the key itself. */\n  shortcut?: string;\n  disabled?: boolean;\n  /** Marks a destructive action. */\n  danger?: boolean;\n  /** Set to make this a checkbox item. */\n  checked?: boolean;\n  /** Draws a line above this item. */\n  separator?: boolean;\n  children?: KlMenuItem[];\n}',
+      'interface PlMenuItem {\n  id: string;\n  label: string;\n  icon?: PlIconName;\n  /** Shown at the end of the row. The app must handle the key itself. */\n  shortcut?: string;\n  disabled?: boolean;\n  /** Marks a destructive action. */\n  danger?: boolean;\n  /** Set to make this a checkbox item. */\n  checked?: boolean;\n  /** Draws a line above this item. */\n  separator?: boolean;\n  children?: PlMenuItem[];\n}',
     ],
   },
-  KlChartContainer: {
-    name: 'KlChartContainer',
-    selector: 'kl-chart-container',
+  PlChartContainer: {
+    name: 'PlChartContainer',
+    selector: 'pl-chart-container',
     doc: 'Title, legend and a table view around any chart.',
     members: [
       {
@@ -415,7 +415,7 @@ export const API = {
       {
         name: 'series',
         kind: 'input',
-        type: 'KlSeries[]',
+        type: 'PlSeries[]',
         required: false,
         default: '[]',
         doc: '',
@@ -437,11 +437,11 @@ export const API = {
         doc: 'Whether the table is showing instead of the chart.',
       },
     ],
-    types: ['interface KlSeries {\n  name: string;\n  values: (number | null)[];\n}'],
+    types: ['interface PlSeries {\n  name: string;\n  values: (number | null)[];\n}'],
   },
-  KlLineChart: {
-    name: 'KlLineChart',
-    selector: 'kl-line-chart',
+  PlLineChart: {
+    name: 'PlLineChart',
+    selector: 'pl-line-chart',
     doc: 'Change over time for one or more series.',
     members: [
       {
@@ -454,7 +454,7 @@ export const API = {
       {
         name: 'series',
         kind: 'input',
-        type: 'KlSeries[]',
+        type: 'PlSeries[]',
         required: true,
         doc: 'Up to six series. Colours follow the order here, so keep it fixed.',
       },
@@ -490,11 +490,11 @@ export const API = {
         doc: '',
       },
     ],
-    types: ['interface KlSeries {\n  name: string;\n  values: (number | null)[];\n}'],
+    types: ['interface PlSeries {\n  name: string;\n  values: (number | null)[];\n}'],
   },
-  KlBarChart: {
-    name: 'KlBarChart',
-    selector: 'kl-bar-chart',
+  PlBarChart: {
+    name: 'PlBarChart',
+    selector: 'pl-bar-chart',
     doc: 'Compares amounts between categories, side by side or stacked.',
     members: [
       {
@@ -507,7 +507,7 @@ export const API = {
       {
         name: 'series',
         kind: 'input',
-        type: 'KlSeries[]',
+        type: 'PlSeries[]',
         required: true,
         doc: 'Up to six series. Colours follow the order here, so keep it fixed.',
       },
@@ -543,11 +543,11 @@ export const API = {
         doc: '',
       },
     ],
-    types: ['interface KlSeries {\n  name: string;\n  values: (number | null)[];\n}'],
+    types: ['interface PlSeries {\n  name: string;\n  values: (number | null)[];\n}'],
   },
-  KlDonutChart: {
-    name: 'KlDonutChart',
-    selector: 'kl-donut-chart',
+  PlDonutChart: {
+    name: 'PlDonutChart',
+    selector: 'pl-donut-chart',
     doc: 'Parts of a whole, for two to six parts.',
     members: [
       {
@@ -583,9 +583,9 @@ export const API = {
     ],
     types: [],
   },
-  KlSparkline: {
-    name: 'KlSparkline',
-    selector: 'kl-sparkline',
+  PlSparkline: {
+    name: 'PlSparkline',
+    selector: 'pl-sparkline',
     doc: 'A small trend beside a number.',
     members: [
       {
@@ -605,9 +605,9 @@ export const API = {
     ],
     types: [],
   },
-  KlDashboardWidget: {
-    name: 'KlDashboardWidget',
-    selector: 'kl-dashboard-widget',
+  PlDashboardWidget: {
+    name: 'PlDashboardWidget',
+    selector: 'pl-dashboard-widget',
     doc: 'A titled tile for a dashboard, with its own loading and error states.',
     members: [
       {
@@ -645,9 +645,9 @@ export const API = {
     ],
     types: [],
   },
-  KlRichTextEditor: {
-    name: 'KlRichTextEditor',
-    selector: 'kl-rich-text-editor',
+  PlRichTextEditor: {
+    name: 'PlRichTextEditor',
+    selector: 'pl-rich-text-editor',
     doc: 'Formatted text with headings, lists, quotes and links. The value is sanitised HTML. It covers notes and descriptions; use a document editor library for tables or collaboration.',
     members: [
       {
@@ -680,14 +680,14 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
     types: [],
   },
-  KlCodeBlock: {
-    name: 'KlCodeBlock',
-    selector: 'kl-code-block',
+  PlCodeBlock: {
+    name: 'PlCodeBlock',
+    selector: 'pl-code-block',
     doc: 'Read-only code with colours and a copy button.',
     members: [
       {
@@ -700,7 +700,7 @@ export const API = {
       {
         name: 'language',
         kind: 'input',
-        type: 'KlCodeLanguage',
+        type: 'PlCodeLanguage',
         required: false,
         default: "'text'",
         doc: '',
@@ -717,15 +717,15 @@ export const API = {
     ],
     types: [],
   },
-  KlCodeEditor: {
-    name: 'KlCodeEditor',
-    selector: 'kl-code-editor',
+  PlCodeEditor: {
+    name: 'PlCodeEditor',
+    selector: 'pl-code-editor',
     doc: 'Code entry with line numbers, colours and indentation. Tab indents; press Escape then Tab to leave. It is for snippets and configuration, not a full development environment.',
     members: [
       {
         name: 'language',
         kind: 'input',
-        type: 'KlCodeLanguage',
+        type: 'PlCodeLanguage',
         required: false,
         default: "'typescript'",
         doc: '',
@@ -769,18 +769,18 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
     types: [],
   },
-  KlPanel: {
-    name: 'KlPanel',
-    selector: 'ng-template[klPanel]',
-    doc: 'Marks one panel of `kl-resizable-panels`.',
+  PlPanel: {
+    name: 'PlPanel',
+    selector: 'ng-template[plPanel]',
+    doc: 'Marks one panel of `pl-resizable-panels`.',
     members: [
       {
-        name: 'klPanel',
+        name: 'plPanel',
         kind: 'input',
         type: 'string',
         required: true,
@@ -789,9 +789,9 @@ export const API = {
     ],
     types: [],
   },
-  KlSplitPane: {
-    name: 'KlSplitPane',
-    selector: 'kl-split-pane',
+  PlSplitPane: {
+    name: 'PlSplitPane',
+    selector: 'pl-split-pane',
     doc: 'Two panes with a handle between them. Drag it, or use the arrow keys, Home and End.',
     members: [
       {
@@ -838,9 +838,9 @@ export const API = {
     ],
     types: [],
   },
-  KlResizablePanels: {
-    name: 'KlResizablePanels',
-    selector: 'kl-resizable-panels',
+  PlResizablePanels: {
+    name: 'PlResizablePanels',
+    selector: 'pl-resizable-panels',
     doc: 'Any number of panels in a row or column, each boundary resizable.',
     members: [
       {
@@ -878,9 +878,9 @@ export const API = {
     ],
     types: [],
   },
-  KlVirtualScroll: {
-    name: 'KlVirtualScroll',
-    selector: 'kl-virtual-scroll',
+  PlVirtualScroll: {
+    name: 'PlVirtualScroll',
+    selector: 'pl-virtual-scroll',
     doc: 'A long list that keeps only visible rows in the page.',
     members: [
       {
@@ -916,9 +916,9 @@ export const API = {
     ],
     types: [],
   },
-  KlInfiniteScroll: {
-    name: 'KlInfiniteScroll',
-    selector: 'kl-infinite-scroll',
+  PlInfiniteScroll: {
+    name: 'PlInfiniteScroll',
+    selector: 'pl-infinite-scroll',
     doc: 'Loads more as the end comes near. It keeps a button, so keyboard users can reach what follows.',
     members: [
       {
@@ -971,22 +971,22 @@ export const API = {
     ],
     types: [],
   },
-  KlRuleRow: {
-    name: 'KlRuleRow',
-    selector: 'kl-rule-row',
+  PlRuleRow: {
+    name: 'PlRuleRow',
+    selector: 'pl-rule-row',
     doc: 'One condition: field, comparison and value.',
     members: [
       {
         name: 'fields',
         kind: 'input',
-        type: 'KlQueryField[]',
+        type: 'PlQueryField[]',
         required: true,
         doc: '',
       },
       {
         name: 'rule',
         kind: 'model',
-        type: 'KlRule',
+        type: 'PlRule',
         required: true,
         doc: 'Set to null when the person removes it.',
       },
@@ -1000,52 +1000,52 @@ export const API = {
       },
     ],
     types: [
-      "interface KlQueryField {\n  key: string;\n  label: string;\n  type: 'text' | 'number' | 'date' | 'choice' | 'boolean';\n  options?: KlOption[];\n}",
-      'interface KlRule {\n  field: string;\n  operator: KlOperator;\n  value: string;\n}',
+      "interface PlQueryField {\n  key: string;\n  label: string;\n  type: 'text' | 'number' | 'date' | 'choice' | 'boolean';\n  options?: PlOption[];\n}",
+      'interface PlRule {\n  field: string;\n  operator: PlOperator;\n  value: string;\n}',
     ],
   },
-  KlFilterBuilder: {
-    name: 'KlFilterBuilder',
-    selector: 'kl-filter-builder',
+  PlFilterBuilder: {
+    name: 'PlFilterBuilder',
+    selector: 'pl-filter-builder',
     doc: 'A flat list of conditions that must all, or any, be true.',
     members: [
       {
         name: 'fields',
         kind: 'input',
-        type: 'KlQueryField[]',
+        type: 'PlQueryField[]',
         required: true,
         doc: '',
       },
       {
         name: 'value',
         kind: 'model',
-        type: 'KlRuleGroup',
+        type: 'PlRuleGroup',
         required: false,
         default: "{ match: 'all', rules: [] }",
         doc: '',
       },
     ],
     types: [
-      "interface KlQueryField {\n  key: string;\n  label: string;\n  type: 'text' | 'number' | 'date' | 'choice' | 'boolean';\n  options?: KlOption[];\n}",
-      "interface KlRuleGroup {\n  match: 'all' | 'any';\n  rules: (KlRule | KlRuleGroup)[];\n}",
+      "interface PlQueryField {\n  key: string;\n  label: string;\n  type: 'text' | 'number' | 'date' | 'choice' | 'boolean';\n  options?: PlOption[];\n}",
+      "interface PlRuleGroup {\n  match: 'all' | 'any';\n  rules: (PlRule | PlRuleGroup)[];\n}",
     ],
   },
-  KlQueryBuilder: {
-    name: 'KlQueryBuilder',
-    selector: 'kl-query-builder',
+  PlQueryBuilder: {
+    name: 'PlQueryBuilder',
+    selector: 'pl-query-builder',
     doc: 'Conditions in nested groups, for people who need "this and (that or that)".',
     members: [
       {
         name: 'fields',
         kind: 'input',
-        type: 'KlQueryField[]',
+        type: 'PlQueryField[]',
         required: true,
         doc: '',
       },
       {
         name: 'value',
         kind: 'model',
-        type: 'KlRuleGroup',
+        type: 'PlRuleGroup',
         required: false,
         default: "{ match: 'all', rules: [] }",
         doc: '',
@@ -1068,19 +1068,19 @@ export const API = {
       },
     ],
     types: [
-      "interface KlQueryField {\n  key: string;\n  label: string;\n  type: 'text' | 'number' | 'date' | 'choice' | 'boolean';\n  options?: KlOption[];\n}",
-      "interface KlRuleGroup {\n  match: 'all' | 'any';\n  rules: (KlRule | KlRuleGroup)[];\n}",
+      "interface PlQueryField {\n  key: string;\n  label: string;\n  type: 'text' | 'number' | 'date' | 'choice' | 'boolean';\n  options?: PlOption[];\n}",
+      "interface PlRuleGroup {\n  match: 'all' | 'any';\n  rules: (PlRule | PlRuleGroup)[];\n}",
     ],
   },
-  KlCommandPalette: {
-    name: 'KlCommandPalette',
-    selector: 'kl-command-palette',
+  PlCommandPalette: {
+    name: 'PlCommandPalette',
+    selector: 'pl-command-palette',
     doc: 'Search every action from one box. Opens with Ctrl+K, or Command+K on a Mac.',
     members: [
       {
         name: 'commands',
         kind: 'input',
-        type: 'KlCommand[]',
+        type: 'PlCommand[]',
         required: true,
         doc: '',
       },
@@ -1142,7 +1142,7 @@ export const API = {
       {
         name: 'ran',
         kind: 'output',
-        type: 'KlCommand',
+        type: 'PlCommand',
         required: false,
         doc: '',
       },
@@ -1155,18 +1155,18 @@ export const API = {
       },
     ],
     types: [
-      'interface KlCommand {\n  id: string;\n  label: string;\n  group?: string;\n  icon?: KlIconName;\n  shortcut?: string;\n  /** Other words that should find this command. */\n  keywords?: string;\n}',
+      'interface PlCommand {\n  id: string;\n  label: string;\n  group?: string;\n  icon?: PlIconName;\n  shortcut?: string;\n  /** Other words that should find this command. */\n  keywords?: string;\n}',
     ],
   },
-  KlFileExplorer: {
-    name: 'KlFileExplorer',
-    selector: 'kl-file-explorer',
+  PlFileExplorer: {
+    name: 'PlFileExplorer',
+    selector: 'pl-file-explorer',
     doc: 'Folders beside the contents of the open folder.',
     members: [
       {
         name: 'root',
         kind: 'input',
-        type: 'KlFileNode',
+        type: 'PlFileNode',
         required: true,
         doc: '',
       },
@@ -1189,18 +1189,18 @@ export const API = {
       {
         name: 'fileOpened',
         kind: 'output',
-        type: 'KlFileNode',
+        type: 'PlFileNode',
         required: false,
         doc: '',
       },
     ],
     types: [
-      "interface KlFileNode {\n  id: string;\n  name: string;\n  kind: 'folder' | 'file';\n  size?: number;\n  modified?: Date | string;\n  children?: KlFileNode[];\n}",
+      "interface PlFileNode {\n  id: string;\n  name: string;\n  kind: 'folder' | 'file';\n  size?: number;\n  modified?: Date | string;\n  children?: PlFileNode[];\n}",
     ],
   },
-  KlSortableList: {
-    name: 'KlSortableList',
-    selector: 'kl-sortable-list',
+  PlSortableList: {
+    name: 'PlSortableList',
+    selector: 'pl-sortable-list',
     doc: 'A list people reorder by dragging, or by keyboard: Space to lift, arrows to move, Space to drop.',
     members: [
       {
@@ -1234,15 +1234,15 @@ export const API = {
     ],
     types: [],
   },
-  KlKanbanBoard: {
-    name: 'KlKanbanBoard',
-    selector: 'kl-kanban-board',
+  PlKanbanBoard: {
+    name: 'PlKanbanBoard',
+    selector: 'pl-kanban-board',
     doc: 'Work in columns by stage. Drag a card, or focus it and hold Alt with the arrow keys.',
     members: [
       {
         name: 'columns',
         kind: 'model',
-        type: 'KlKanbanColumn[]',
+        type: 'PlKanbanColumn[]',
         required: true,
         doc: '',
       },
@@ -1257,30 +1257,30 @@ export const API = {
       {
         name: 'moved',
         kind: 'output',
-        type: 'KlKanbanMove',
+        type: 'PlKanbanMove',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlKanbanColumn {\n  id: string;\n  title: string;\n  cards: KlKanbanCard[];\n  /** Warns when the column holds more than this. */\n  limit?: number;\n}',
-      'interface KlKanbanMove {\n  card: KlKanbanCard;\n  from: string;\n  to: string;\n  index: number;\n}',
+      'interface PlKanbanColumn {\n  id: string;\n  title: string;\n  cards: PlKanbanCard[];\n  /** Warns when the column holds more than this. */\n  limit?: number;\n}',
+      'interface PlKanbanMove {\n  card: PlKanbanCard;\n  from: string;\n  to: string;\n  index: number;\n}',
     ],
   },
-  KlAutofocus: {
-    name: 'KlAutofocus',
-    selector: '[klAutofocus]',
+  PlAutofocus: {
+    name: 'PlAutofocus',
+    selector: '[plAutofocus]',
     doc: 'Focuses the element once it is on screen.',
     members: [],
     types: [],
   },
-  KlRovingFocus: {
-    name: 'KlRovingFocus',
-    selector: '[klRovingFocus]',
-    doc: 'Roving tabindex for toolbars, tabs and segmented controls: one Tab stop, arrow keys inside. Mark each item with `data-kl-item`. The item with `data-kl-current` is the Tab stop.',
+  PlRovingFocus: {
+    name: 'PlRovingFocus',
+    selector: '[plRovingFocus]',
+    doc: 'Roving tabindex for toolbars, tabs and segmented controls: one Tab stop, arrow keys inside. Mark each item with `data-pl-item`. The item with `data-pl-current` is the Tab stop.',
     members: [
       {
-        name: 'klRovingFocus',
+        name: 'plRovingFocus',
         kind: 'input',
         type: 'Orientation',
         required: false,
@@ -1291,16 +1291,16 @@ export const API = {
     ],
     types: [],
   },
-  KlVisuallyHidden: {
-    name: 'KlVisuallyHidden',
-    selector: '[klVisuallyHidden]',
+  PlVisuallyHidden: {
+    name: 'PlVisuallyHidden',
+    selector: '[plVisuallyHidden]',
     doc: 'Text for screen readers only.',
     members: [],
     types: [],
   },
-  KlSkipLink: {
-    name: 'KlSkipLink',
-    selector: 'kl-skip-link',
+  PlSkipLink: {
+    name: 'PlSkipLink',
+    selector: 'pl-skip-link',
     doc: 'Lets keyboard users jump past navigation. Put it first in the page.',
     members: [
       {
@@ -1314,17 +1314,17 @@ export const API = {
     ],
     types: [],
   },
-  KlIcon: {
-    name: 'KlIcon',
-    selector: 'kl-icon',
+  PlIcon: {
+    name: 'PlIcon',
+    selector: 'pl-icon',
     doc: 'A decorative icon, or a meaningful one when `label` is set.',
     members: [
       {
         name: 'name',
         kind: 'input',
-        type: 'KlIconName',
+        type: 'PlIconName',
         required: true,
-        doc: 'A built-in name or one added with `provideKlIcons`.',
+        doc: 'A built-in name or one added with `providePlIcons`.',
       },
       {
         name: 'size',
@@ -1346,9 +1346,9 @@ export const API = {
     ],
     types: [],
   },
-  KlCard: {
-    name: 'KlCard',
-    selector: 'kl-card',
+  PlCard: {
+    name: 'PlCard',
+    selector: 'pl-card',
     doc: 'A group of related content with an optional header and footer.',
     members: [
       {
@@ -1382,7 +1382,7 @@ export const API = {
         type: 'boolean',
         required: false,
         default: 'false',
-        doc: 'Hover styles for a card whose title holds a link with the `kl-card-link` class.',
+        doc: 'Hover styles for a card whose title holds a link with the `pl-card-link` class.',
       },
       {
         name: 'selected',
@@ -1403,9 +1403,9 @@ export const API = {
     ],
     types: [],
   },
-  KlAvatar: {
-    name: 'KlAvatar',
-    selector: 'kl-avatar',
+  PlAvatar: {
+    name: 'PlAvatar',
+    selector: 'pl-avatar',
     doc: 'A person or team, as a photo or initials.',
     members: [
       {
@@ -1452,9 +1452,9 @@ export const API = {
     ],
     types: [],
   },
-  KlAvatarGroup: {
-    name: 'KlAvatarGroup',
-    selector: 'kl-avatar-group',
+  PlAvatarGroup: {
+    name: 'PlAvatarGroup',
+    selector: 'pl-avatar-group',
     doc: 'A few overlapping avatars and a count of the rest.',
     members: [
       {
@@ -1492,15 +1492,15 @@ export const API = {
     ],
     types: [],
   },
-  KlBadge: {
-    name: 'KlBadge',
-    selector: '[klBadge]',
+  PlBadge: {
+    name: 'PlBadge',
+    selector: '[plBadge]',
     doc: 'The status of something, always in words.',
     members: [
       {
-        name: 'klBadge',
+        name: 'plBadge',
         kind: 'input',
-        type: 'KlTone',
+        type: 'PlTone',
         required: false,
         default: "'neutral'",
         doc: '',
@@ -1518,9 +1518,9 @@ export const API = {
     ],
     types: [],
   },
-  KlCount: {
-    name: 'KlCount',
-    selector: 'kl-count',
+  PlCount: {
+    name: 'PlCount',
+    selector: 'pl-count',
     doc: 'A small count over a button or icon.',
     members: [
       {
@@ -1549,15 +1549,15 @@ export const API = {
     ],
     types: [],
   },
-  KlTag: {
-    name: 'KlTag',
-    selector: 'kl-tag',
+  PlTag: {
+    name: 'PlTag',
+    selector: 'pl-tag',
     doc: 'A category or keyword. Static, so it has no actions.',
     members: [
       {
         name: 'tone',
         kind: 'input',
-        type: 'KlTone',
+        type: 'PlTone',
         required: false,
         default: "'neutral'",
         doc: '',
@@ -1566,7 +1566,7 @@ export const API = {
       {
         name: 'icon',
         kind: 'input',
-        type: 'KlIconName',
+        type: 'PlIconName',
         required: false,
         default: "''",
         doc: '',
@@ -1574,9 +1574,9 @@ export const API = {
     ],
     types: [],
   },
-  KlChip: {
-    name: 'KlChip',
-    selector: 'kl-chip',
+  PlChip: {
+    name: 'PlChip',
+    selector: 'pl-chip',
     doc: 'An interactive token: a filter that turns on and off, or a value that can be removed.',
     members: [
       {
@@ -1589,7 +1589,7 @@ export const API = {
       {
         name: 'icon',
         kind: 'input',
-        type: 'KlIconName',
+        type: 'PlIconName',
         required: false,
         default: "''",
         doc: '',
@@ -1645,9 +1645,9 @@ export const API = {
     ],
     types: [],
   },
-  KlProgressBar: {
-    name: 'KlProgressBar',
-    selector: 'kl-progress-bar',
+  PlProgressBar: {
+    name: 'PlProgressBar',
+    selector: 'pl-progress-bar',
     doc: 'How much of a task is done. Leave `value` unset when the amount is unknown.',
     members: [
       {
@@ -1692,9 +1692,9 @@ export const API = {
     ],
     types: [],
   },
-  KlCircularProgress: {
-    name: 'KlCircularProgress',
-    selector: 'kl-circular-progress',
+  PlCircularProgress: {
+    name: 'PlCircularProgress',
+    selector: 'pl-circular-progress',
     doc: 'Progress as a ring, for small spaces.',
     members: [
       {
@@ -1723,9 +1723,9 @@ export const API = {
     ],
     types: [],
   },
-  KlSkeleton: {
-    name: 'KlSkeleton',
-    selector: 'kl-skeleton',
+  PlSkeleton: {
+    name: 'PlSkeleton',
+    selector: 'pl-skeleton',
     doc: 'The shape of content while it loads.',
     members: [
       {
@@ -1764,9 +1764,9 @@ export const API = {
     ],
     types: [],
   },
-  KlDivider: {
-    name: 'KlDivider',
-    selector: 'kl-divider',
+  PlDivider: {
+    name: 'PlDivider',
+    selector: 'pl-divider',
     doc: 'A line between groups, with an optional label.',
     members: [
       {
@@ -1789,10 +1789,10 @@ export const API = {
     ],
     types: [],
   },
-  KlAccordionItem: {
-    name: 'KlAccordionItem',
-    selector: 'kl-accordion-item',
-    doc: 'One section of `kl-accordion`.',
+  PlAccordionItem: {
+    name: 'PlAccordionItem',
+    selector: 'pl-accordion-item',
+    doc: 'One section of `pl-accordion`.',
     members: [
       {
         name: 'heading',
@@ -1828,9 +1828,9 @@ export const API = {
     ],
     types: [],
   },
-  KlAccordion: {
-    name: 'KlAccordion',
-    selector: 'kl-accordion',
+  PlAccordion: {
+    name: 'PlAccordion',
+    selector: 'pl-accordion',
     doc: 'Sections people open one at a time or together.',
     members: [
       {
@@ -1844,26 +1844,26 @@ export const API = {
     ],
     types: [],
   },
-  KlTimeline: {
-    name: 'KlTimeline',
-    selector: 'kl-timeline',
+  PlTimeline: {
+    name: 'PlTimeline',
+    selector: 'pl-timeline',
     doc: 'Events in the order they happened.',
     members: [
       {
         name: 'events',
         kind: 'input',
-        type: 'KlTimelineEvent[]',
+        type: 'PlTimelineEvent[]',
         required: true,
         doc: '',
       },
     ],
     types: [
-      'interface KlTimelineEvent {\n  title: string;\n  at: string;\n  body?: string;\n  icon?: KlIconName;\n  tone?: KlTone;\n}',
+      'interface PlTimelineEvent {\n  title: string;\n  at: string;\n  body?: string;\n  icon?: PlIconName;\n  tone?: PlTone;\n}',
     ],
   },
-  KlStat: {
-    name: 'KlStat',
-    selector: 'kl-stat',
+  PlStat: {
+    name: 'PlStat',
+    selector: 'pl-stat',
     doc: 'One headline number with its change.',
     members: [
       {
@@ -1917,9 +1917,9 @@ export const API = {
     ],
     types: [],
   },
-  KlEmptyState: {
-    name: 'KlEmptyState',
-    selector: 'kl-empty-state',
+  PlEmptyState: {
+    name: 'PlEmptyState',
+    selector: 'pl-empty-state',
     doc: 'Shown when there is nothing yet, or nothing matches.',
     members: [
       {
@@ -1940,7 +1940,7 @@ export const API = {
       {
         name: 'icon',
         kind: 'input',
-        type: 'KlIconName',
+        type: 'PlIconName',
         required: false,
         default: "'folder'",
         doc: '',
@@ -1956,9 +1956,9 @@ export const API = {
     ],
     types: [],
   },
-  KlDescriptionList: {
-    name: 'KlDescriptionList',
-    selector: 'kl-description-list',
+  PlDescriptionList: {
+    name: 'PlDescriptionList',
+    selector: 'pl-description-list',
     doc: 'Names and values, such as the details of an order.',
     members: [
       {
@@ -1980,15 +1980,15 @@ export const API = {
     ],
     types: [],
   },
-  KlList: {
-    name: 'KlList',
-    selector: 'kl-list',
+  PlList: {
+    name: 'PlList',
+    selector: 'pl-list',
     doc: 'A column of similar items, plain or selectable.',
     members: [
       {
         name: 'items',
         kind: 'input',
-        type: 'KlListItem[]',
+        type: 'PlListItem[]',
         required: true,
         doc: '',
       },
@@ -2026,12 +2026,12 @@ export const API = {
       },
     ],
     types: [
-      'interface KlListItem {\n  id: string;\n  title: string;\n  detail?: string;\n  meta?: string;\n  icon?: KlIconName;\n  disabled?: boolean;\n}',
+      'interface PlListItem {\n  id: string;\n  title: string;\n  detail?: string;\n  meta?: string;\n  icon?: PlIconName;\n  disabled?: boolean;\n}',
     ],
   },
-  KlTable: {
-    name: 'KlTable',
-    selector: 'table[klTable]',
+  PlTable: {
+    name: 'PlTable',
+    selector: 'table[plTable]',
     doc: 'Styles a native table. Use it for simple tables you write by hand.',
     members: [
       {
@@ -2053,9 +2053,9 @@ export const API = {
     ],
     types: [],
   },
-  KlTableContainer: {
-    name: 'KlTableContainer',
-    selector: 'kl-table-container',
+  PlTableContainer: {
+    name: 'PlTableContainer',
+    selector: 'pl-table-container',
     doc: 'Lets a wide table scroll sideways, by keyboard too.',
     members: [
       {
@@ -2068,13 +2068,13 @@ export const API = {
     ],
     types: [],
   },
-  KlCell: {
-    name: 'KlCell',
-    selector: 'ng-template[klCell]',
-    doc: 'Custom content for one column: `<ng-template klCell="status" let-row>`.',
+  PlCell: {
+    name: 'PlCell',
+    selector: 'ng-template[plCell]',
+    doc: 'Custom content for one column: `<ng-template plCell="status" let-row>`.',
     members: [
       {
-        name: 'klCell',
+        name: 'plCell',
         kind: 'input',
         type: 'string',
         required: true,
@@ -2083,9 +2083,9 @@ export const API = {
     ],
     types: [],
   },
-  KlDataGrid: {
-    name: 'KlDataGrid',
-    selector: 'kl-data-grid',
+  PlDataGrid: {
+    name: 'PlDataGrid',
+    selector: 'pl-data-grid',
     doc: 'A table with sorting, selection, column resizing and paging. It is one Tab stop: arrow keys move between cells, and Enter reaches the controls inside a cell.',
     members: [
       {
@@ -2098,7 +2098,7 @@ export const API = {
       {
         name: 'columns',
         kind: 'input',
-        type: 'KlColumn<T>[]',
+        type: 'PlColumn<T>[]',
         required: true,
         doc: '',
       },
@@ -2135,7 +2135,7 @@ export const API = {
       {
         name: 'sort',
         kind: 'model',
-        type: 'KlSort | null',
+        type: 'PlSort | null',
         required: false,
         default: 'null',
         doc: '',
@@ -2204,13 +2204,13 @@ export const API = {
       },
     ],
     types: [
-      "interface KlColumn<T> {\n  key: string;\n  header: string;\n  /** The text or number shown and sorted by. Defaults to `row[key]`. */\n  value?: (row: T) => string | number | null | undefined;\n  align?: 'start' | 'end' | 'center';\n  sortable?: boolean;\n  /** Width in px. Columns without one share what is left. */\n  width?: number;\n  resizable?: boolean;\n}",
-      "interface KlSort {\n  key: string;\n  direction: 'asc' | 'desc';\n}",
+      "interface PlColumn<T> {\n  key: string;\n  header: string;\n  /** The text or number shown and sorted by. Defaults to `row[key]`. */\n  value?: (row: T) => string | number | null | undefined;\n  align?: 'start' | 'end' | 'center';\n  sortable?: boolean;\n  /** Width in px. Columns without one share what is left. */\n  width?: number;\n  resizable?: boolean;\n}",
+      "interface PlSort {\n  key: string;\n  direction: 'asc' | 'desc';\n}",
     ],
   },
-  KlVirtualTable: {
-    name: 'KlVirtualTable',
-    selector: 'kl-virtual-table',
+  PlVirtualTable: {
+    name: 'PlVirtualTable',
+    selector: 'pl-virtual-table',
     doc: 'Tens of thousands of rows, with only the visible ones in the page.',
     members: [
       {
@@ -2223,7 +2223,7 @@ export const API = {
       {
         name: 'columns',
         kind: 'input',
-        type: 'KlColumn<T>[]',
+        type: 'PlColumn<T>[]',
         required: true,
         doc: '',
       },
@@ -2252,18 +2252,18 @@ export const API = {
       },
     ],
     types: [
-      "interface KlColumn<T> {\n  key: string;\n  header: string;\n  /** The text or number shown and sorted by. Defaults to `row[key]`. */\n  value?: (row: T) => string | number | null | undefined;\n  align?: 'start' | 'end' | 'center';\n  sortable?: boolean;\n  /** Width in px. Columns without one share what is left. */\n  width?: number;\n  resizable?: boolean;\n}",
+      "interface PlColumn<T> {\n  key: string;\n  header: string;\n  /** The text or number shown and sorted by. Defaults to `row[key]`. */\n  value?: (row: T) => string | number | null | undefined;\n  align?: 'start' | 'end' | 'center';\n  sortable?: boolean;\n  /** Width in px. Columns without one share what is left. */\n  width?: number;\n  resizable?: boolean;\n}",
     ],
   },
-  KlTreeView: {
-    name: 'KlTreeView',
-    selector: 'kl-tree-view',
+  PlTreeView: {
+    name: 'PlTreeView',
+    selector: 'pl-tree-view',
     doc: 'A hierarchy people expand, move through and select from.',
     members: [
       {
         name: 'nodes',
         kind: 'input',
-        type: 'KlTreeNode[]',
+        type: 'PlTreeNode[]',
         required: true,
         doc: '',
       },
@@ -2301,18 +2301,18 @@ export const API = {
       {
         name: 'activated',
         kind: 'output',
-        type: 'KlTreeNode',
+        type: 'PlTreeNode',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlTreeNode {\n  id: string;\n  label: string;\n  icon?: KlIconName;\n  children?: KlTreeNode[];\n}',
+      'interface PlTreeNode {\n  id: string;\n  label: string;\n  icon?: PlIconName;\n  children?: PlTreeNode[];\n}',
     ],
   },
-  KlCheckbox: {
-    name: 'KlCheckbox',
-    selector: 'kl-checkbox',
+  PlCheckbox: {
+    name: 'PlCheckbox',
+    selector: 'pl-checkbox',
     doc: 'A single yes or no choice, or one item of a list.',
     members: [
       {
@@ -2353,14 +2353,14 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
     types: [],
   },
-  KlSwitch: {
-    name: 'KlSwitch',
-    selector: 'kl-switch',
+  PlSwitch: {
+    name: 'PlSwitch',
+    selector: 'pl-switch',
     doc: 'An on or off setting that applies at once.',
     members: [
       {
@@ -2401,20 +2401,20 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
     types: [],
   },
-  KlRadioGroup: {
-    name: 'KlRadioGroup',
-    selector: 'kl-radio-group',
+  PlRadioGroup: {
+    name: 'PlRadioGroup',
+    selector: 'pl-radio-group',
     doc: 'One choice from a short, visible list.',
     members: [
       {
         name: 'options',
         kind: 'input',
-        type: 'KlOption<T>[]',
+        type: 'PlOption<T>[]',
         required: true,
         doc: '',
       },
@@ -2457,22 +2457,22 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
     types: [
-      'interface KlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: KlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
+      'interface PlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: PlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
     ],
   },
-  KlToggle: {
-    name: 'KlToggle',
-    selector: 'kl-toggle',
+  PlToggle: {
+    name: 'PlToggle',
+    selector: 'pl-toggle',
     doc: 'Switches between a few views or values.',
     members: [
       {
         name: 'options',
         kind: 'input',
-        type: 'KlOption<T>[]',
+        type: 'PlOption<T>[]',
         required: true,
         doc: '',
       },
@@ -2515,16 +2515,16 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
     types: [
-      'interface KlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: KlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
+      'interface PlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: PlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
     ],
   },
-  KlSlider: {
-    name: 'KlSlider',
-    selector: 'kl-slider',
+  PlSlider: {
+    name: 'PlSlider',
+    selector: 'pl-slider',
     doc: 'Picks a number from a range when the exact value matters less than the feel.',
     members: [
       {
@@ -2589,7 +2589,7 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
       {
         name: 'settled',
@@ -2601,9 +2601,9 @@ export const API = {
     ],
     types: [],
   },
-  KlRangeSlider: {
-    name: 'KlRangeSlider',
-    selector: 'kl-range-slider',
+  PlRangeSlider: {
+    name: 'PlRangeSlider',
+    selector: 'pl-range-slider',
     doc: 'Picks the lower and upper end of a range.',
     members: [
       {
@@ -2668,7 +2668,7 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
       {
         name: 'settled',
@@ -2680,9 +2680,9 @@ export const API = {
     ],
     types: [],
   },
-  KlSearchField: {
-    name: 'KlSearchField',
-    selector: 'kl-search-field',
+  PlSearchField: {
+    name: 'PlSearchField',
+    selector: 'pl-search-field',
     doc: 'A search box with a clear button.',
     members: [
       {
@@ -2724,7 +2724,7 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
       {
         name: 'searched',
@@ -2736,9 +2736,9 @@ export const API = {
     ],
     types: [],
   },
-  KlOtpInput: {
-    name: 'KlOtpInput',
-    selector: 'kl-otp-input',
+  PlOtpInput: {
+    name: 'PlOtpInput',
+    selector: 'pl-otp-input',
     doc: 'A one-time code, one box per character. Accepts paste and phone autofill.',
     members: [
       {
@@ -2779,7 +2779,7 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
       {
         name: 'completed',
@@ -2791,15 +2791,15 @@ export const API = {
     ],
     types: [],
   },
-  KlCombobox: {
-    name: 'KlCombobox',
-    selector: 'kl-combobox',
+  PlCombobox: {
+    name: 'PlCombobox',
+    selector: 'pl-combobox',
     doc: 'A searchable list for choosing one option.',
     members: [
       {
         name: 'options',
         kind: 'input',
-        type: 'KlOption[]',
+        type: 'PlOption[]',
         required: true,
         doc: '',
       },
@@ -2866,7 +2866,7 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
       {
         name: 'queryChange',
@@ -2877,18 +2877,18 @@ export const API = {
       },
     ],
     types: [
-      'interface KlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: KlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
+      'interface PlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: PlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
     ],
   },
-  KlMultiSelect: {
-    name: 'KlMultiSelect',
-    selector: 'kl-multi-select',
+  PlMultiSelect: {
+    name: 'PlMultiSelect',
+    selector: 'pl-multi-select',
     doc: 'A searchable list for choosing several options.',
     members: [
       {
         name: 'options',
         kind: 'input',
-        type: 'KlOption[]',
+        type: 'PlOption[]',
         required: true,
         doc: '',
       },
@@ -2955,7 +2955,7 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
       {
         name: 'queryChange',
@@ -2966,18 +2966,18 @@ export const API = {
       },
     ],
     types: [
-      'interface KlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: KlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
+      'interface PlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: PlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
     ],
   },
-  KlAutocomplete: {
-    name: 'KlAutocomplete',
-    selector: 'kl-autocomplete',
+  PlAutocomplete: {
+    name: 'PlAutocomplete',
+    selector: 'pl-autocomplete',
     doc: 'A text box with suggestions. Any text is allowed.',
     members: [
       {
         name: 'options',
         kind: 'input',
-        type: 'KlOption[]',
+        type: 'PlOption[]',
         required: true,
         doc: '',
       },
@@ -3044,7 +3044,7 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
       {
         name: 'queryChange',
@@ -3055,18 +3055,18 @@ export const API = {
       },
     ],
     types: [
-      'interface KlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: KlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
+      'interface PlOption<T = string> {\n  value: T;\n  label: string;\n  hint?: string;\n  icon?: PlIconName;\n  disabled?: boolean;\n  /** Options with the same group are listed under one heading. */\n  group?: string;\n}',
     ],
   },
-  KlCalendar: {
-    name: 'KlCalendar',
-    selector: 'kl-calendar',
+  PlCalendar: {
+    name: 'PlCalendar',
+    selector: 'pl-calendar',
     doc: 'A month of days. Arrow keys move by day and week, Page Up and Page Down by month, with Shift by year.',
     members: [
       {
         name: 'value',
         kind: 'model',
-        type: 'KlDate | null',
+        type: 'PlDate | null',
         required: false,
         default: 'null',
         doc: '',
@@ -3074,28 +3074,28 @@ export const API = {
       {
         name: 'range',
         kind: 'input',
-        type: 'KlDateRange',
+        type: 'PlDateRange',
         required: false,
         doc: 'Highlights a range instead of one day. Set by the range picker.',
       },
       {
         name: 'min',
         kind: 'input',
-        type: 'KlDate',
+        type: 'PlDate',
         required: false,
         doc: '',
       },
       {
         name: 'max',
         kind: 'input',
-        type: 'KlDate',
+        type: 'PlDate',
         required: false,
         doc: '',
       },
       {
         name: 'isBlocked',
         kind: 'input',
-        type: '(date: KlDate) => boolean',
+        type: '(date: PlDate) => boolean',
         required: false,
         default: '() => false',
         doc: 'Returns true for days that cannot be chosen.',
@@ -3103,7 +3103,7 @@ export const API = {
       {
         name: 'marked',
         kind: 'input',
-        type: 'KlDate[]',
+        type: 'PlDate[]',
         required: false,
         default: '[]',
         doc: 'Days to mark with a dot.',
@@ -3119,16 +3119,16 @@ export const API = {
       {
         name: 'picked',
         kind: 'output',
-        type: 'KlDate',
+        type: 'PlDate',
         required: false,
         doc: '',
       },
     ],
-    types: ['interface KlDateRange {\n  start: KlDate | null;\n  end: KlDate | null;\n}'],
+    types: ['interface PlDateRange {\n  start: PlDate | null;\n  end: PlDate | null;\n}'],
   },
-  KlDatePicker: {
-    name: 'KlDatePicker',
-    selector: 'kl-date-picker',
+  PlDatePicker: {
+    name: 'PlDatePicker',
+    selector: 'pl-date-picker',
     doc: 'A date you can type or pick from a calendar.',
     members: [
       {
@@ -3142,21 +3142,21 @@ export const API = {
       {
         name: 'min',
         kind: 'input',
-        type: 'KlDate',
+        type: 'PlDate',
         required: false,
         doc: '',
       },
       {
         name: 'max',
         kind: 'input',
-        type: 'KlDate',
+        type: 'PlDate',
         required: false,
         doc: '',
       },
       {
         name: 'isBlocked',
         kind: 'input',
-        type: '(date: KlDate) => boolean',
+        type: '(date: PlDate) => boolean',
         required: false,
         default: '() => false',
         doc: '',
@@ -3191,14 +3191,14 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
     types: [],
   },
-  KlDateRangePicker: {
-    name: 'KlDateRangePicker',
-    selector: 'kl-date-range-picker',
+  PlDateRangePicker: {
+    name: 'PlDateRangePicker',
+    selector: 'pl-date-range-picker',
     doc: 'A start and end date, with optional shortcuts such as "Last 7 days".',
     members: [
       {
@@ -3212,7 +3212,7 @@ export const API = {
       {
         name: 'presets',
         kind: 'input',
-        type: '{ label: string; range: () => KlDateRange }[]',
+        type: '{ label: string; range: () => PlDateRange }[]',
         required: false,
         default: '[]',
         doc: '',
@@ -3220,21 +3220,21 @@ export const API = {
       {
         name: 'min',
         kind: 'input',
-        type: 'KlDate',
+        type: 'PlDate',
         required: false,
         doc: '',
       },
       {
         name: 'max',
         kind: 'input',
-        type: 'KlDate',
+        type: 'PlDate',
         required: false,
         doc: '',
       },
       {
         name: 'isBlocked',
         kind: 'input',
-        type: '(date: KlDate) => boolean',
+        type: '(date: PlDate) => boolean',
         required: false,
         default: '() => false',
         doc: '',
@@ -3269,14 +3269,14 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
-    types: ['interface KlDateRange {\n  start: KlDate | null;\n  end: KlDate | null;\n}'],
+    types: ['interface PlDateRange {\n  start: PlDate | null;\n  end: PlDate | null;\n}'],
   },
-  KlTimePicker: {
-    name: 'KlTimePicker',
-    selector: 'kl-time-picker',
+  PlTimePicker: {
+    name: 'PlTimePicker',
+    selector: 'pl-time-picker',
     doc: 'A time from a list with even steps, or typed. The value is `HH:mm`.',
     members: [
       {
@@ -3325,14 +3325,14 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
     types: [],
   },
-  KlField: {
-    name: 'KlField',
-    selector: 'kl-field',
+  PlField: {
+    name: 'PlField',
+    selector: 'pl-field',
     doc: 'Label, hint and error around any control. Reads errors from the form control inside it.',
     members: [
       {
@@ -3385,17 +3385,17 @@ export const API = {
     ],
     types: [],
   },
-  KlInput: {
-    name: 'KlInput',
-    selector: 'input[klInput], textarea[klInput], select[klInput]',
-    doc: 'Styles a native input, textarea or select and connects it to its `kl-field`.',
+  PlInput: {
+    name: 'PlInput',
+    selector: 'input[plInput], textarea[plInput], select[plInput]',
+    doc: 'Styles a native input, textarea or select and connects it to its `pl-field`.',
     members: [
       {
         name: 'id',
         kind: 'input',
         type: 'string',
         required: false,
-        default: "this.field?.controlId ?? klId('kl-input')",
+        default: "this.field?.controlId ?? plId('pl-input')",
         doc: '',
       },
       {
@@ -3413,14 +3413,14 @@ export const API = {
         type: 'boolean',
         required: false,
         default: 'false',
-        doc: 'Marks the control as wrong when it is not inside a `kl-field`.',
+        doc: 'Marks the control as wrong when it is not inside a `pl-field`.',
       },
     ],
     types: [],
   },
-  KlAutosize: {
-    name: 'KlAutosize',
-    selector: 'textarea[klAutosize]',
+  PlAutosize: {
+    name: 'PlAutosize',
+    selector: 'textarea[plAutosize]',
     doc: 'Grows a textarea with its text, up to `maxRows`.',
     members: [
       {
@@ -3434,16 +3434,16 @@ export const API = {
     ],
     types: [],
   },
-  KlInputGroup: {
-    name: 'KlInputGroup',
-    selector: 'kl-input-group',
+  PlInputGroup: {
+    name: 'PlInputGroup',
+    selector: 'pl-input-group',
     doc: 'Puts an icon, prefix or button inside the edge of an input.',
     members: [],
     types: [],
   },
-  KlErrorSummary: {
-    name: 'KlErrorSummary',
-    selector: 'kl-error-summary',
+  PlErrorSummary: {
+    name: 'PlErrorSummary',
+    selector: 'pl-error-summary',
     doc: 'A list of what is wrong, shown at the top after a failed submit. Moves focus to itself.',
     members: [
       {
@@ -3457,7 +3457,7 @@ export const API = {
       {
         name: 'errors',
         kind: 'input',
-        type: 'KlFormError[]',
+        type: 'PlFormError[]',
         required: false,
         default: '[]',
         doc: '',
@@ -3487,12 +3487,12 @@ export const API = {
       },
     ],
     types: [
-      'interface KlFormError {\n  /** Id of the control to focus, or its form control name. */\n  target: string;\n  message: string;\n}',
+      'interface PlFormError {\n  /** Id of the control to focus, or its form control name. */\n  target: string;\n  message: string;\n}',
     ],
   },
-  KlFileUpload: {
-    name: 'KlFileUpload',
-    selector: 'kl-file-upload',
+  PlFileUpload: {
+    name: 'PlFileUpload',
+    selector: 'pl-file-upload',
     doc: 'Files by dropping or browsing, with type and size checks. The value is the accepted files; you upload them.',
     members: [
       {
@@ -3549,7 +3549,7 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
       {
         name: 'rejected',
@@ -3561,13 +3561,13 @@ export const API = {
     ],
     types: [],
   },
-  KlMask: {
-    name: 'KlMask',
-    selector: 'input[klMask]',
+  PlMask: {
+    name: 'PlMask',
+    selector: 'input[plMask]',
     doc: 'Formats text as it is typed, such as `0000 0000 0000 0000`. The form value keeps the formatting.',
     members: [
       {
-        name: 'klMask',
+        name: 'plMask',
         kind: 'input',
         type: 'string',
         required: true,
@@ -3584,9 +3584,9 @@ export const API = {
     ],
     types: [],
   },
-  KlContainer: {
-    name: 'KlContainer',
-    selector: '[klContainer]',
+  PlContainer: {
+    name: 'PlContainer',
+    selector: '[plContainer]',
     doc: 'Centres content and limits its width.',
     members: [
       {
@@ -3601,15 +3601,15 @@ export const API = {
     ],
     types: [],
   },
-  KlBox: {
-    name: 'KlBox',
-    selector: '[klBox]',
+  PlBox: {
+    name: 'PlBox',
+    selector: '[plBox]',
     doc: 'A box with token padding, surface, border and radius.',
     members: [
       {
         name: 'padding',
         kind: 'input',
-        type: 'KlSpace',
+        type: 'PlSpace',
         required: false,
         doc: '',
         values: [
@@ -3660,15 +3660,15 @@ export const API = {
     ],
     types: [],
   },
-  KlStack: {
-    name: 'KlStack',
-    selector: '[klStack]',
+  PlStack: {
+    name: 'PlStack',
+    selector: '[plStack]',
     doc: 'Stacks children vertically with an even gap.',
     members: [
       {
         name: 'gap',
         kind: 'input',
-        type: 'KlSpace',
+        type: 'PlSpace',
         required: false,
         default: "'4'",
         doc: '',
@@ -3694,7 +3694,7 @@ export const API = {
       {
         name: 'align',
         kind: 'input',
-        type: 'KlAlign',
+        type: 'PlAlign',
         required: false,
         default: "'stretch'",
         doc: '',
@@ -3703,9 +3703,9 @@ export const API = {
     ],
     types: [],
   },
-  KlFlex: {
-    name: 'KlFlex',
-    selector: '[klFlex]',
+  PlFlex: {
+    name: 'PlFlex',
+    selector: '[plFlex]',
     doc: 'A flex row or column with token gaps.',
     members: [
       {
@@ -3720,7 +3720,7 @@ export const API = {
       {
         name: 'gap',
         kind: 'input',
-        type: 'KlSpace',
+        type: 'PlSpace',
         required: false,
         default: "'3'",
         doc: '',
@@ -3746,7 +3746,7 @@ export const API = {
       {
         name: 'align',
         kind: 'input',
-        type: 'KlAlign',
+        type: 'PlAlign',
         required: false,
         default: "'center'",
         doc: '',
@@ -3755,7 +3755,7 @@ export const API = {
       {
         name: 'justify',
         kind: 'input',
-        type: 'KlJustify',
+        type: 'PlJustify',
         required: false,
         default: "'start'",
         doc: '',
@@ -3772,15 +3772,15 @@ export const API = {
     ],
     types: [],
   },
-  KlCluster: {
-    name: 'KlCluster',
-    selector: '[klCluster]',
+  PlCluster: {
+    name: 'PlCluster',
+    selector: '[plCluster]',
     doc: 'Wrapping row for tags, filters and buttons of mixed width.',
     members: [
       {
         name: 'gap',
         kind: 'input',
-        type: 'KlSpace',
+        type: 'PlSpace',
         required: false,
         default: "'2'",
         doc: '',
@@ -3806,7 +3806,7 @@ export const API = {
       {
         name: 'justify',
         kind: 'input',
-        type: 'KlJustify',
+        type: 'PlJustify',
         required: false,
         default: "'start'",
         doc: '',
@@ -3815,9 +3815,9 @@ export const API = {
     ],
     types: [],
   },
-  KlCenter: {
-    name: 'KlCenter',
-    selector: '[klCenter]',
+  PlCenter: {
+    name: 'PlCenter',
+    selector: '[plCenter]',
     doc: 'Centres its content in both directions.',
     members: [
       {
@@ -3831,15 +3831,15 @@ export const API = {
     ],
     types: [],
   },
-  KlSpacer: {
-    name: 'KlSpacer',
-    selector: 'kl-spacer',
+  PlSpacer: {
+    name: 'PlSpacer',
+    selector: 'pl-spacer',
     doc: 'Empty space: a fixed step, or everything left over in a flex row.',
     members: [
       {
         name: 'size',
         kind: 'input',
-        type: 'KlSpace',
+        type: 'PlSpace',
         required: false,
         doc: '',
         values: [
@@ -3864,9 +3864,9 @@ export const API = {
     ],
     types: [],
   },
-  KlGrid: {
-    name: 'KlGrid',
-    selector: '[klGrid]',
+  PlGrid: {
+    name: 'PlGrid',
+    selector: '[plGrid]',
     doc: 'Twelve-column grid, or equal columns that wrap when `minColumn` is set.',
     members: [
       {
@@ -3888,7 +3888,7 @@ export const API = {
       {
         name: 'gap',
         kind: 'input',
-        type: 'KlSpace',
+        type: 'PlSpace',
         required: false,
         doc: '',
         values: [
@@ -3913,13 +3913,13 @@ export const API = {
     ],
     types: [],
   },
-  KlCol: {
-    name: 'KlCol',
-    selector: '[klCol]',
-    doc: 'Column span inside `klGrid`. Unset sizes use the next smaller one; phones span everything.',
+  PlCol: {
+    name: 'PlCol',
+    selector: '[plCol]',
+    doc: 'Column span inside `plGrid`. Unset sizes use the next smaller one; phones span everything.',
     members: [
       {
-        name: 'klCol',
+        name: 'plCol',
         kind: 'input',
         type: 'number',
         required: false,
@@ -3943,16 +3943,16 @@ export const API = {
     ],
     types: [],
   },
-  KlBreakpointState: {
-    name: 'KlBreakpointState',
-    selector: '[klBreakpoint]',
+  PlBreakpointState: {
+    name: 'PlBreakpointState',
+    selector: '[plBreakpoint]',
     doc: 'Tells templates which breakpoints currently apply.',
     members: [],
     types: [],
   },
-  KlSplitLayout: {
-    name: 'KlSplitLayout',
-    selector: 'kl-split-layout',
+  PlSplitLayout: {
+    name: 'PlSplitLayout',
+    selector: 'pl-split-layout',
     doc: 'Shows its main content beside an aside, and stacks them when there is no room.',
     members: [
       {
@@ -3975,7 +3975,7 @@ export const API = {
       {
         name: 'gap',
         kind: 'input',
-        type: 'KlSpace',
+        type: 'PlSpace',
         required: false,
         default: "'6'",
         doc: '',
@@ -4001,9 +4001,9 @@ export const API = {
     ],
     types: [],
   },
-  KlPage: {
-    name: 'KlPage',
-    selector: 'kl-page',
+  PlPage: {
+    name: 'PlPage',
+    selector: 'pl-page',
     doc: 'A page with heading, actions, content and optional aside.',
     members: [
       {
@@ -4033,9 +4033,9 @@ export const API = {
     ],
     types: [],
   },
-  KlAppShell: {
-    name: 'KlAppShell',
-    selector: 'kl-app-shell',
+  PlAppShell: {
+    name: 'PlAppShell',
+    selector: 'pl-app-shell',
     doc: 'Application frame: top bar, navigation and main area. Navigation becomes a drawer on narrow screens.',
     members: [
       {
@@ -4081,9 +4081,9 @@ export const API = {
     ],
     types: [],
   },
-  KlMasterDetail: {
-    name: 'KlMasterDetail',
-    selector: 'kl-master-detail',
+  PlMasterDetail: {
+    name: 'PlMasterDetail',
+    selector: 'pl-master-detail',
     doc: 'A list beside the selected item. Narrow screens show one at a time with a back button.',
     members: [
       {
@@ -4121,15 +4121,15 @@ export const API = {
     ],
     types: [],
   },
-  KlNavLink: {
-    name: 'KlNavLink',
-    selector: 'kl-nav-link',
+  PlNavLink: {
+    name: 'PlNavLink',
+    selector: 'pl-nav-link',
     doc: 'One navigation entry as a router link, plain link or button. Used by every navigation component.',
     members: [
       {
         name: 'item',
         kind: 'input',
-        type: 'KlNavItem',
+        type: 'PlNavItem',
         required: true,
         doc: '',
       },
@@ -4145,18 +4145,18 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlNavItem',
+        type: 'PlNavItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: KlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: KlNavItem[];\n}',
+      'interface PlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: PlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: PlNavItem[];\n}',
     ],
   },
-  KlNavbar: {
-    name: 'KlNavbar',
-    selector: 'kl-navbar',
+  PlNavbar: {
+    name: 'PlNavbar',
+    selector: 'pl-navbar',
     doc: 'The bar across the top of an application: brand, links and account actions.',
     members: [
       {
@@ -4185,15 +4185,15 @@ export const API = {
     ],
     types: [],
   },
-  KlHorizontalNav: {
-    name: 'KlHorizontalNav',
-    selector: 'kl-horizontal-nav',
+  PlHorizontalNav: {
+    name: 'PlHorizontalNav',
+    selector: 'pl-horizontal-nav',
     doc: 'A row of links under or inside the top bar.',
     members: [
       {
         name: 'items',
         kind: 'input',
-        type: 'KlNavItem[]',
+        type: 'PlNavItem[]',
         required: true,
         doc: '',
       },
@@ -4208,24 +4208,24 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlNavItem',
+        type: 'PlNavItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: KlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: KlNavItem[];\n}',
+      'interface PlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: PlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: PlNavItem[];\n}',
     ],
   },
-  KlVerticalNav: {
-    name: 'KlVerticalNav',
-    selector: 'kl-vertical-nav',
+  PlVerticalNav: {
+    name: 'PlVerticalNav',
+    selector: 'pl-vertical-nav',
     doc: 'A vertical list of links, with sections that expand.',
     members: [
       {
         name: 'items',
         kind: 'input',
-        type: 'KlNavItem[]',
+        type: 'PlNavItem[]',
         required: true,
         doc: '',
       },
@@ -4248,24 +4248,24 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlNavItem',
+        type: 'PlNavItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: KlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: KlNavItem[];\n}',
+      'interface PlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: PlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: PlNavItem[];\n}',
     ],
   },
-  KlNavigationRail: {
-    name: 'KlNavigationRail',
-    selector: 'kl-navigation-rail',
+  PlNavigationRail: {
+    name: 'PlNavigationRail',
+    selector: 'pl-navigation-rail',
     doc: 'A narrow column of icons with short labels, for three to seven destinations.',
     members: [
       {
         name: 'items',
         kind: 'input',
-        type: 'KlNavItem[]',
+        type: 'PlNavItem[]',
         required: true,
         doc: '',
       },
@@ -4289,24 +4289,24 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlNavItem',
+        type: 'PlNavItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: KlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: KlNavItem[];\n}',
+      'interface PlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: PlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: PlNavItem[];\n}',
     ],
   },
-  KlSidebar: {
-    name: 'KlSidebar',
-    selector: 'kl-sidebar',
+  PlSidebar: {
+    name: 'PlSidebar',
+    selector: 'pl-sidebar',
     doc: "The application's side navigation: header, links and footer, with an icon-only collapsed form.",
     members: [
       {
         name: 'items',
         kind: 'input',
-        type: 'KlNavItem[]',
+        type: 'PlNavItem[]',
         required: true,
         doc: '',
       },
@@ -4337,24 +4337,24 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlNavItem',
+        type: 'PlNavItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: KlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: KlNavItem[];\n}',
+      'interface PlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: PlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: PlNavItem[];\n}',
     ],
   },
-  KlTreeNav: {
-    name: 'KlTreeNav',
-    selector: 'kl-tree-nav',
+  PlTreeNav: {
+    name: 'PlTreeNav',
+    selector: 'pl-tree-nav',
     doc: 'Navigation of any depth, such as documentation or categories.',
     members: [
       {
         name: 'items',
         kind: 'input',
-        type: 'KlNavItem[]',
+        type: 'PlNavItem[]',
         required: true,
         doc: '',
       },
@@ -4369,19 +4369,19 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlNavItem',
+        type: 'PlNavItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: KlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: KlNavItem[];\n}',
+      'interface PlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: PlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: PlNavItem[];\n}',
     ],
   },
-  KlTab: {
-    name: 'KlTab',
-    selector: 'kl-tab',
-    doc: 'One panel inside `kl-tabs`. Its content is created the first time it opens.',
+  PlTab: {
+    name: 'PlTab',
+    selector: 'pl-tab',
+    doc: 'One panel inside `pl-tabs`. Its content is created the first time it opens.',
     members: [
       {
         name: 'label',
@@ -4393,7 +4393,7 @@ export const API = {
       {
         name: 'icon',
         kind: 'input',
-        type: 'KlIconName',
+        type: 'PlIconName',
         required: false,
         default: "''",
         doc: '',
@@ -4416,9 +4416,9 @@ export const API = {
     ],
     types: [],
   },
-  KlTabs: {
-    name: 'KlTabs',
-    selector: 'kl-tabs',
+  PlTabs: {
+    name: 'PlTabs',
+    selector: 'pl-tabs',
     doc: 'Sections of one page that share its context.',
     members: [
       {
@@ -4467,15 +4467,15 @@ export const API = {
     ],
     types: [],
   },
-  KlBreadcrumbs: {
-    name: 'KlBreadcrumbs',
-    selector: 'kl-breadcrumbs',
+  PlBreadcrumbs: {
+    name: 'PlBreadcrumbs',
+    selector: 'pl-breadcrumbs',
     doc: 'The path from the top of the product to this page. Long paths fold their middle.',
     members: [
       {
         name: 'items',
         kind: 'input',
-        type: 'KlNavItem[]',
+        type: 'PlNavItem[]',
         required: true,
         doc: '',
       },
@@ -4490,18 +4490,18 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlNavItem',
+        type: 'PlNavItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: KlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: KlNavItem[];\n}',
+      'interface PlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: PlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: PlNavItem[];\n}',
     ],
   },
-  KlPagination: {
-    name: 'KlPagination',
-    selector: 'kl-pagination',
+  PlPagination: {
+    name: 'PlPagination',
+    selector: 'pl-pagination',
     doc: 'Moves between pages of results.',
     members: [
       {
@@ -4546,15 +4546,15 @@ export const API = {
     ],
     types: [],
   },
-  KlStepper: {
-    name: 'KlStepper',
-    selector: 'kl-stepper',
+  PlStepper: {
+    name: 'PlStepper',
+    selector: 'pl-stepper',
     doc: 'Where someone is in a task with ordered steps.',
     members: [
       {
         name: 'steps',
         kind: 'input',
-        type: 'KlStep[]',
+        type: 'PlStep[]',
         required: true,
         doc: '',
       },
@@ -4593,18 +4593,18 @@ export const API = {
       },
     ],
     types: [
-      'interface KlStep {\n  label: string;\n  description?: string;\n  optional?: boolean;\n  error?: boolean;\n}',
+      'interface PlStep {\n  label: string;\n  description?: string;\n  optional?: boolean;\n  error?: boolean;\n}',
     ],
   },
-  KlMegaMenu: {
-    name: 'KlMegaMenu',
-    selector: 'kl-mega-menu',
+  PlMegaMenu: {
+    name: 'PlMegaMenu',
+    selector: 'pl-mega-menu',
     doc: 'Top-level sections that open wide panels of grouped links. For large sites only.',
     members: [
       {
         name: 'sections',
         kind: 'input',
-        type: 'KlMegaSection[]',
+        type: 'PlMegaSection[]',
         required: true,
         doc: '',
       },
@@ -4619,19 +4619,19 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlNavItem',
+        type: 'PlNavItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: KlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: KlNavItem[];\n}',
-      'interface KlMegaSection {\n  label: string;\n  /** Columns of links shown when this section opens. */\n  groups: { heading: string; items: KlNavItem[] }[];\n}',
+      'interface PlNavItem {\n  label: string;\n  /** An Angular route. The active item is marked for you. */\n  route?: string | unknown[];\n  /** A plain link. Set `active` yourself. */\n  href?: string;\n  /** Used with neither `route` nor `href`: the item becomes a button and emits `selected`. */\n  id?: string;\n  icon?: PlIconName;\n  badge?: string | number;\n  active?: boolean;\n  disabled?: boolean;\n  /** Match the route exactly. */\n  exact?: boolean;\n  description?: string;\n  children?: PlNavItem[];\n}',
+      'interface PlMegaSection {\n  label: string;\n  /** Columns of links shown when this section opens. */\n  groups: { heading: string; items: PlNavItem[] }[];\n}',
     ],
   },
-  KlDialog: {
-    name: 'KlDialog',
-    selector: 'kl-dialog',
+  PlDialog: {
+    name: 'PlDialog',
+    selector: 'pl-dialog',
     doc: 'A modal dialog for a short task or decision.',
     members: [
       {
@@ -4692,9 +4692,9 @@ export const API = {
     ],
     types: [],
   },
-  KlDrawer: {
-    name: 'KlDrawer',
-    selector: 'kl-drawer',
+  PlDrawer: {
+    name: 'PlDrawer',
+    selector: 'pl-drawer',
     doc: 'A modal panel from the edge of the screen, for longer forms and details.',
     members: [
       {
@@ -4764,9 +4764,9 @@ export const API = {
     ],
     types: [],
   },
-  KlSidePanel: {
-    name: 'KlSidePanel',
-    selector: 'kl-side-panel',
+  PlSidePanel: {
+    name: 'PlSidePanel',
+    selector: 'pl-side-panel',
     doc: 'A panel beside the page that does not block it.',
     members: [
       {
@@ -4787,15 +4787,15 @@ export const API = {
     ],
     types: [],
   },
-  KlAlert: {
-    name: 'KlAlert',
-    selector: 'kl-alert',
+  PlAlert: {
+    name: 'PlAlert',
+    selector: 'pl-alert',
     doc: 'A message that stays in the page, near what it is about.',
     members: [
       {
         name: 'tone',
         kind: 'input',
-        type: 'KlFeedbackTone',
+        type: 'PlFeedbackTone',
         required: false,
         default: "'info'",
         doc: '',
@@ -4845,16 +4845,16 @@ export const API = {
     ],
     types: [],
   },
-  KlToastOutlet: {
-    name: 'KlToastOutlet',
-    selector: 'kl-toast-outlet',
+  PlToastOutlet: {
+    name: 'PlToastOutlet',
+    selector: 'pl-toast-outlet',
     doc: 'Where toasts and snackbars appear. Add it once, at the end of the app component.',
     members: [],
     types: [],
   },
-  KlLoading: {
-    name: 'KlLoading',
-    selector: 'kl-loading',
+  PlLoading: {
+    name: 'PlLoading',
+    selector: 'pl-loading',
     doc: 'A spinner with a text label.',
     members: [
       {
@@ -4893,15 +4893,15 @@ export const API = {
     ],
     types: [],
   },
-  KlProgressSteps: {
-    name: 'KlProgressSteps',
-    selector: 'kl-progress-steps',
+  PlProgressSteps: {
+    name: 'PlProgressSteps',
+    selector: 'pl-progress-steps',
     doc: 'Progress of a background job made of named steps.',
     members: [
       {
         name: 'steps',
         kind: 'input',
-        type: 'KlTaskStep[]',
+        type: 'PlTaskStep[]',
         required: true,
         doc: '',
       },
@@ -4915,18 +4915,18 @@ export const API = {
       },
     ],
     types: [
-      "interface KlTaskStep {\n  label: string;\n  state: 'waiting' | 'running' | 'done' | 'failed';\n  detail?: string;\n}",
+      "interface PlTaskStep {\n  label: string;\n  state: 'waiting' | 'running' | 'done' | 'failed';\n  detail?: string;\n}",
     ],
   },
-  KlNotificationCenter: {
-    name: 'KlNotificationCenter',
-    selector: 'kl-notification-center',
+  PlNotificationCenter: {
+    name: 'PlNotificationCenter',
+    selector: 'pl-notification-center',
     doc: 'A bell with an unread count and a list of recent notifications.',
     members: [
       {
         name: 'items',
         kind: 'model',
-        type: 'KlNotification[]',
+        type: 'PlNotification[]',
         required: true,
         doc: '',
       },
@@ -4941,24 +4941,24 @@ export const API = {
       {
         name: 'chosen',
         kind: 'output',
-        type: 'KlNotification',
+        type: 'PlNotification',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlNotification {\n  id: string;\n  title: string;\n  body?: string;\n  at: Date | string;\n  read?: boolean;\n  tone?: KlFeedbackTone;\n}',
+      'interface PlNotification {\n  id: string;\n  title: string;\n  body?: string;\n  at: Date | string;\n  read?: boolean;\n  tone?: PlFeedbackTone;\n}',
     ],
   },
-  KlMenu: {
-    name: 'KlMenu',
-    selector: 'kl-menu',
-    doc: 'A menu of actions with submenus and type-ahead. Open it with `[klMenuFor]` or `[klContextMenuFor]`.',
+  PlMenu: {
+    name: 'PlMenu',
+    selector: 'pl-menu',
+    doc: 'A menu of actions with submenus and type-ahead. Open it with `[plMenuFor]` or `[plContextMenuFor]`.',
     members: [
       {
         name: 'items',
         kind: 'input',
-        type: 'KlMenuItem[]',
+        type: 'PlMenuItem[]',
         required: true,
         doc: '',
       },
@@ -4973,52 +4973,52 @@ export const API = {
       {
         name: 'selected',
         kind: 'output',
-        type: 'KlMenuItem',
+        type: 'PlMenuItem',
         required: false,
         doc: '',
       },
     ],
     types: [
-      'interface KlMenuItem {\n  id: string;\n  label: string;\n  icon?: KlIconName;\n  /** Shown at the end of the row. The app must handle the key itself. */\n  shortcut?: string;\n  disabled?: boolean;\n  /** Marks a destructive action. */\n  danger?: boolean;\n  /** Set to make this a checkbox item. */\n  checked?: boolean;\n  /** Draws a line above this item. */\n  separator?: boolean;\n  children?: KlMenuItem[];\n}',
+      'interface PlMenuItem {\n  id: string;\n  label: string;\n  icon?: PlIconName;\n  /** Shown at the end of the row. The app must handle the key itself. */\n  shortcut?: string;\n  disabled?: boolean;\n  /** Marks a destructive action. */\n  danger?: boolean;\n  /** Set to make this a checkbox item. */\n  checked?: boolean;\n  /** Draws a line above this item. */\n  separator?: boolean;\n  children?: PlMenuItem[];\n}',
     ],
   },
-  KlMenuTrigger: {
-    name: 'KlMenuTrigger',
-    selector: '[klMenuFor]',
-    doc: 'Opens a `kl-menu` from any button.',
+  PlMenuTrigger: {
+    name: 'PlMenuTrigger',
+    selector: '[plMenuFor]',
+    doc: 'Opens a `pl-menu` from any button.',
     members: [
       {
-        name: 'klMenuFor',
+        name: 'plMenuFor',
         kind: 'input',
-        type: 'KlMenu',
+        type: 'PlMenu',
         required: true,
         doc: '',
       },
     ],
     types: [],
   },
-  KlContextMenu: {
-    name: 'KlContextMenu',
-    selector: '[klContextMenuFor]',
-    doc: 'Opens a `kl-menu` on right click, or with Shift+F10 and the Menu key.',
+  PlContextMenu: {
+    name: 'PlContextMenu',
+    selector: '[plContextMenuFor]',
+    doc: 'Opens a `pl-menu` on right click, or with Shift+F10 and the Menu key.',
     members: [
       {
-        name: 'klContextMenuFor',
+        name: 'plContextMenuFor',
         kind: 'input',
-        type: 'KlMenu',
+        type: 'PlMenu',
         required: true,
         doc: '',
       },
     ],
     types: [],
   },
-  KlTooltip: {
-    name: 'KlTooltip',
-    selector: '[klTooltip]',
+  PlTooltip: {
+    name: 'PlTooltip',
+    selector: '[plTooltip]',
     doc: 'A short hint on hover and focus. Never the only place for something people need.',
     members: [
       {
-        name: 'klTooltip',
+        name: 'plTooltip',
         kind: 'input',
         type: 'string',
         required: true,
@@ -5027,7 +5027,7 @@ export const API = {
       {
         name: 'placement',
         kind: 'input',
-        type: 'KlPlacement',
+        type: 'PlPlacement',
         required: false,
         default: "'top'",
         doc: '',
@@ -5036,9 +5036,9 @@ export const API = {
     ],
     types: [],
   },
-  KlPopover: {
-    name: 'KlPopover',
-    selector: 'kl-popover',
+  PlPopover: {
+    name: 'PlPopover',
+    selector: 'pl-popover',
     doc: 'Interactive content anchored to a button.',
     members: [
       {
@@ -5059,7 +5059,7 @@ export const API = {
       {
         name: 'placement',
         kind: 'input',
-        type: 'KlPlacement',
+        type: 'PlPlacement',
         required: false,
         default: "'bottom'",
         doc: '',
@@ -5076,16 +5076,16 @@ export const API = {
     ],
     types: [],
   },
-  KlPopoverTrigger: {
-    name: 'KlPopoverTrigger',
-    selector: '[klPopoverTrigger]',
-    doc: 'Marks the button that opens a `kl-popover`.',
+  PlPopoverTrigger: {
+    name: 'PlPopoverTrigger',
+    selector: '[plPopoverTrigger]',
+    doc: 'Marks the button that opens a `pl-popover`.',
     members: [],
     types: [],
   },
-  KlAuthLayout: {
-    name: 'KlAuthLayout',
-    selector: 'kl-auth-layout',
+  PlAuthLayout: {
+    name: 'PlAuthLayout',
+    selector: 'pl-auth-layout',
     doc: 'The frame for sign-in, registration and recovery screens.',
     members: [
       {
@@ -5106,9 +5106,9 @@ export const API = {
     ],
     types: [],
   },
-  KlPasswordField: {
-    name: 'KlPasswordField',
-    selector: 'kl-password-field',
+  PlPasswordField: {
+    name: 'PlPasswordField',
+    selector: 'pl-password-field',
     doc: 'A password with a show button and, for new passwords, a length meter.',
     members: [
       {
@@ -5141,14 +5141,14 @@ export const API = {
         type: 'string',
         required: false,
         default: "''",
-        doc: 'Accessible name, when there is no `kl-field` label.',
+        doc: 'Accessible name, when there is no `pl-field` label.',
       },
     ],
     types: [],
   },
-  KlSignInForm: {
-    name: 'KlSignInForm',
-    selector: 'kl-sign-in-form',
+  PlSignInForm: {
+    name: 'PlSignInForm',
+    selector: 'pl-sign-in-form',
     doc: 'Email and password sign-in. Emits the values; your app sends them.',
     members: [
       {
@@ -5185,9 +5185,9 @@ export const API = {
     ],
     types: [],
   },
-  KlRegisterForm: {
-    name: 'KlRegisterForm',
-    selector: 'kl-register-form',
+  PlRegisterForm: {
+    name: 'PlRegisterForm',
+    selector: 'pl-register-form',
     doc: 'Creates an account, with an error summary after a failed submit.',
     members: [
       {
@@ -5216,9 +5216,9 @@ export const API = {
     ],
     types: [],
   },
-  KlRecoveryForm: {
-    name: 'KlRecoveryForm',
-    selector: 'kl-recovery-form',
+  PlRecoveryForm: {
+    name: 'PlRecoveryForm',
+    selector: 'pl-recovery-form',
     doc: 'Password recovery in three steps: ask for a code, enter it, choose a new password.',
     members: [
       {
@@ -5263,9 +5263,9 @@ export const API = {
     ],
     types: [],
   },
-  KlAsyncState: {
-    name: 'KlAsyncState',
-    selector: 'kl-async-state',
+  PlAsyncState: {
+    name: 'PlAsyncState',
+    selector: 'pl-async-state',
     doc: 'Loading, empty, error and ready in one place, so no state is forgotten.',
     members: [
       {
@@ -5319,7 +5319,7 @@ export const API = {
       {
         name: 'emptyIcon',
         kind: 'input',
-        type: 'KlIconName',
+        type: 'PlIconName',
         required: false,
         default: "'folder'",
         doc: '',
@@ -5334,9 +5334,9 @@ export const API = {
     ],
     types: [],
   },
-  KlFilterBar: {
-    name: 'KlFilterBar',
-    selector: 'kl-filter-bar',
+  PlFilterBar: {
+    name: 'PlFilterBar',
+    selector: 'pl-filter-bar',
     doc: 'Search, filter controls, the filters in use and the number of results.',
     members: [
       {
@@ -5365,7 +5365,7 @@ export const API = {
       {
         name: 'active',
         kind: 'input',
-        type: 'KlActiveFilter[]',
+        type: 'PlActiveFilter[]',
         required: false,
         default: '[]',
         doc: '',
@@ -5385,11 +5385,11 @@ export const API = {
         doc: '',
       },
     ],
-    types: ['interface KlActiveFilter {\n  key: string;\n  label: string;\n}'],
+    types: ['interface PlActiveFilter {\n  key: string;\n  label: string;\n}'],
   },
-  KlBulkActions: {
-    name: 'KlBulkActions',
-    selector: 'kl-bulk-actions',
+  PlBulkActions: {
+    name: 'PlBulkActions',
+    selector: 'pl-bulk-actions',
     doc: 'Actions for the selected rows. Appears once something is selected.',
     members: [
       {
@@ -5409,13 +5409,13 @@ export const API = {
     ],
     types: [],
   },
-  KlWizardStep: {
-    name: 'KlWizardStep',
-    selector: 'ng-template[klWizardStep]',
-    doc: 'One step of `kl-wizard`: `<ng-template klWizardStep="Details" [control]="form.controls.details">`.',
+  PlWizardStep: {
+    name: 'PlWizardStep',
+    selector: 'ng-template[plWizardStep]',
+    doc: 'One step of `pl-wizard`: `<ng-template plWizardStep="Details" [control]="form.controls.details">`.',
     members: [
       {
-        name: 'klWizardStep',
+        name: 'plWizardStep',
         kind: 'input',
         type: 'string',
         required: true,
@@ -5446,9 +5446,9 @@ export const API = {
     ],
     types: [],
   },
-  KlWizard: {
-    name: 'KlWizard',
-    selector: 'kl-wizard',
+  PlWizard: {
+    name: 'PlWizard',
+    selector: 'pl-wizard',
     doc: 'A long task split into steps, with validation at each one.',
     members: [
       {
@@ -5500,9 +5500,9 @@ export const API = {
     ],
     types: [],
   },
-  KlSettingsSection: {
-    name: 'KlSettingsSection',
-    selector: 'kl-settings-section',
+  PlSettingsSection: {
+    name: 'PlSettingsSection',
+    selector: 'pl-settings-section',
     doc: 'A titled group of settings with its own save bar.',
     members: [
       {
@@ -5553,15 +5553,15 @@ export const API = {
     ],
     types: [],
   },
-  KlProfileForm: {
-    name: 'KlProfileForm',
-    selector: 'kl-profile-form',
+  PlProfileForm: {
+    name: 'PlProfileForm',
+    selector: 'pl-profile-form',
     doc: "Views and edits a person's own details.",
     members: [
       {
         name: 'profile',
         kind: 'input',
-        type: 'KlProfile',
+        type: 'PlProfile',
         required: true,
         doc: '',
       },
@@ -5576,23 +5576,23 @@ export const API = {
       {
         name: 'saved',
         kind: 'output',
-        type: 'KlProfile',
+        type: 'PlProfile',
         required: false,
         doc: '',
       },
     ],
-    types: ['interface KlProfile {\n  name: string;\n  email: string;\n  title: string;\n}'],
+    types: ['interface PlProfile {\n  name: string;\n  email: string;\n  title: string;\n}'],
   },
-  KlCrudForm: {
-    name: 'KlCrudForm',
-    selector: 'ng-template[klCrudForm]',
-    doc: 'Content of the edit drawer in `kl-crud`: `<ng-template klCrudForm let-row>`.',
+  PlCrudForm: {
+    name: 'PlCrudForm',
+    selector: 'ng-template[plCrudForm]',
+    doc: 'Content of the edit drawer in `pl-crud`: `<ng-template plCrudForm let-row>`.',
     members: [],
     types: [],
   },
-  KlCrud: {
-    name: 'KlCrud',
-    selector: 'kl-crud',
+  PlCrud: {
+    name: 'PlCrud',
+    selector: 'pl-crud',
     doc: 'List, search, create, edit and delete for one kind of record. You own the data and the form.',
     members: [
       {
@@ -5605,7 +5605,7 @@ export const API = {
       {
         name: 'columns',
         kind: 'input',
-        type: 'KlColumn<T>[]',
+        type: 'PlColumn<T>[]',
         required: true,
         doc: '',
       },
@@ -5684,18 +5684,18 @@ export const API = {
       },
     ],
     types: [
-      "interface KlColumn<T> {\n  key: string;\n  header: string;\n  /** The text or number shown and sorted by. Defaults to `row[key]`. */\n  value?: (row: T) => string | number | null | undefined;\n  align?: 'start' | 'end' | 'center';\n  sortable?: boolean;\n  /** Width in px. Columns without one share what is left. */\n  width?: number;\n  resizable?: boolean;\n}",
+      "interface PlColumn<T> {\n  key: string;\n  header: string;\n  /** The text or number shown and sorted by. Defaults to `row[key]`. */\n  value?: (row: T) => string | number | null | undefined;\n  align?: 'start' | 'end' | 'center';\n  sortable?: boolean;\n  /** Width in px. Columns without one share what is left. */\n  width?: number;\n  resizable?: boolean;\n}",
     ],
   },
-  KlFileManager: {
-    name: 'KlFileManager',
-    selector: 'kl-file-manager',
+  PlFileManager: {
+    name: 'PlFileManager',
+    selector: 'pl-file-manager',
     doc: 'Browse folders and add files to the open one.',
     members: [
       {
         name: 'root',
         kind: 'input',
-        type: 'KlFileNode',
+        type: 'PlFileNode',
         required: true,
         doc: '',
       },
@@ -5726,7 +5726,7 @@ export const API = {
       {
         name: 'fileOpened',
         kind: 'output',
-        type: 'KlFileNode',
+        type: 'PlFileNode',
         required: false,
         doc: '',
       },
@@ -5739,7 +5739,7 @@ export const API = {
       },
     ],
     types: [
-      "interface KlFileNode {\n  id: string;\n  name: string;\n  kind: 'folder' | 'file';\n  size?: number;\n  modified?: Date | string;\n  children?: KlFileNode[];\n}",
+      "interface PlFileNode {\n  id: string;\n  name: string;\n  kind: 'folder' | 'file';\n  size?: number;\n  modified?: Date | string;\n  children?: PlFileNode[];\n}",
     ],
   },
 } as unknown as Record<string, ApiEntry>;

@@ -1,55 +1,55 @@
 import { Component, inject, signal } from '@angular/core';
 import {
-  KlAppShell,
-  KlBadge,
-  KlBox,
-  KlBreakpointState,
-  KlButton,
-  KlCenter,
-  KlCluster,
-  KlCol,
-  KlContainer,
-  KlDescriptionList,
-  KlFlex,
-  KlGrid,
-  KlList,
-  KlListItem,
-  KlMasterDetail,
-  KlNavItem,
-  KlNavbar,
-  KlPage,
-  KlSidebar,
-  KlSpacer,
-  KlSplitLayout,
-  KlStack,
-  KlTag,
-} from '@keel/ui';
+  PlAppShell,
+  PlBadge,
+  PlBox,
+  PlBreakpointState,
+  PlButton,
+  PlCenter,
+  PlCluster,
+  PlCol,
+  PlContainer,
+  PlDescriptionList,
+  PlFlex,
+  PlGrid,
+  PlList,
+  PlListItem,
+  PlMasterDetail,
+  PlNavItem,
+  PlNavbar,
+  PlPage,
+  PlSidebar,
+  PlSpacer,
+  PlSplitLayout,
+  PlStack,
+  PlTag,
+} from '@plyra/ui';
 
 @Component({
   selector: 'ex-container',
-  imports: [KlContainer, KlBox],
-  template: `<div klContainer size="sm">
-    <div klBox padding="4" surface="sunken">Centred, and never wider than 40rem.</div>
+  imports: [PlContainer, PlBox],
+  template: `<div plContainer size="sm">
+    <div plBox padding="4" surface="sunken">Centred, and never wider than 40rem.</div>
   </div>`,
 })
 export class ExContainer {}
 
 @Component({
   selector: 'ex-grid',
-  imports: [KlGrid, KlCol, KlBox],
-  template: `<div klGrid>
-    <div [klCol]="12" [md]="8"><div klBox padding="4" surface="sunken">Main, 8 of 12</div></div>
-    <div [klCol]="12" [md]="4"><div klBox padding="4" surface="sunken">Aside, 4 of 12</div></div>
+  imports: [PlGrid, PlCol, PlBox],
+  template: `<div plGrid>
+    <div [plCol]="12" [md]="8"><div plBox padding="4" surface="sunken">Main, 8 of 12</div></div>
+    <div [plCol]="12" [md]="4"><div plBox padding="4" surface="sunken">Aside, 4 of 12</div></div>
   </div>`,
 })
 export class ExGrid {}
 
 @Component({
   selector: 'ex-grid-auto',
-  imports: [KlGrid, KlBox],
-  template: `<div klGrid minColumn="10rem">
+  imports: [PlGrid, PlBox],
+  template: `<div plGrid minColumn="10rem">
     @for (name of ['North', 'East', 'South', 'West']; track name) {
-      <div klBox padding="4" surface="sunken">{{ name }}</div>
+      <div plBox padding="4" surface="sunken">{{ name }}</div>
     }
   </div>`,
 })
@@ -57,28 +57,28 @@ export class ExGridAuto {}
 
 @Component({
   selector: 'ex-stack',
-  imports: [KlStack, KlBox],
-  template: `<div klStack gap="2">
-    <div klBox padding="3" surface="sunken">First</div>
-    <div klBox padding="3" surface="sunken">Second</div>
+  imports: [PlStack, PlBox],
+  template: `<div plStack gap="2">
+    <div plBox padding="3" surface="sunken">First</div>
+    <div plBox padding="3" surface="sunken">Second</div>
   </div>`,
 })
 export class ExStack {}
 
 @Component({
   selector: 'ex-flex',
-  imports: [KlFlex, KlButton, KlTag],
-  template: `<div klFlex justify="between" gap="4" wrap>
-    <kl-tag>Draft</kl-tag>
-    <button klButton>Publish</button>
+  imports: [PlFlex, PlButton, PlTag],
+  template: `<div plFlex justify="between" gap="4" wrap>
+    <pl-tag>Draft</pl-tag>
+    <button plButton>Publish</button>
   </div>`,
 })
 export class ExFlex {}
 
 @Component({
   selector: 'ex-box',
-  imports: [KlBox],
-  template: `<div klBox padding="5" surface="default" border radius="lg">
+  imports: [PlBox],
+  template: `<div plBox padding="5" surface="default" border radius="lg">
     Padding, border and radius from tokens.
   </div>`,
 })
@@ -86,29 +86,29 @@ export class ExBox {}
 
 @Component({
   selector: 'ex-spacer',
-  imports: [KlFlex, KlSpacer, KlButton],
-  template: `<div klFlex>
-    <button klButton variant="ghost">Cancel</button>
-    <kl-spacer />
-    <button klButton>Back</button>
-    <button klButton variant="solid" tone="primary">Continue</button>
+  imports: [PlFlex, PlSpacer, PlButton],
+  template: `<div plFlex>
+    <button plButton variant="ghost">Cancel</button>
+    <pl-spacer />
+    <button plButton>Back</button>
+    <button plButton variant="solid" tone="primary">Continue</button>
   </div>`,
 })
 export class ExSpacer {}
 
 @Component({
   selector: 'ex-center',
-  imports: [KlCenter],
-  template: `<div klCenter minHeight="8rem">In the middle, both ways.</div>`,
+  imports: [PlCenter],
+  template: `<div plCenter minHeight="8rem">In the middle, both ways.</div>`,
 })
 export class ExCenter {}
 
 @Component({
   selector: 'ex-cluster',
-  imports: [KlCluster, KlTag],
-  template: `<div klCluster>
+  imports: [PlCluster, PlTag],
+  template: `<div plCluster>
     @for (tag of tags; track tag) {
-      <kl-tag>{{ tag }}</kl-tag>
+      <pl-tag>{{ tag }}</pl-tag>
     }
   </div>`,
 })
@@ -118,21 +118,21 @@ export class ExCluster {
 
 @Component({
   selector: 'ex-page',
-  imports: [KlPage, KlButton, KlBox],
-  template: `<kl-page
+  imports: [PlPage, PlButton, PlBox],
+  template: `<pl-page
     heading="Vessels"
     description="Everything in service or under repair."
     width="full"
   >
-    <ng-container klPageActions
-      ><button klButton variant="solid" tone="primary">Add vessel</button></ng-container
+    <ng-container plPageActions
+      ><button plButton variant="solid" tone="primary">Add vessel</button></ng-container
     >
-    <div klBox padding="5" surface="sunken">Page content</div>
-  </kl-page>`,
+    <div plBox padding="5" surface="sunken">Page content</div>
+  </pl-page>`,
 })
 export class ExPage {}
 
-const NAV: KlNavItem[] = [
+const NAV: PlNavItem[] = [
   { id: 'overview', label: 'Overview', icon: 'dashboard', active: true },
   { id: 'jobs', label: 'Jobs', icon: 'list', badge: 12 },
   { id: 'people', label: 'People', icon: 'users' },
@@ -140,30 +140,30 @@ const NAV: KlNavItem[] = [
 ];
 @Component({
   selector: 'ex-app-shell',
-  imports: [KlAppShell, KlNavbar, KlSidebar, KlPage, KlButton],
+  imports: [PlAppShell, PlNavbar, PlSidebar, PlPage, PlButton],
   template: `<div style="block-size: 24rem">
-    <kl-app-shell #shell framed mainId="demo-main" [forceNarrow]="narrow()">
-      <kl-navbar
-        klShellTop
+    <pl-app-shell #shell framed mainId="demo-main" [forceNarrow]="narrow()">
+      <pl-navbar
+        plShellTop
         [menuButton]="shell.narrow()"
         [menuOpen]="shell.navOpen()"
         (menuToggle)="shell.toggleNav()"
-        ><span klBrand>Drydock</span></kl-navbar
+        ><span plBrand>Drydock</span></pl-navbar
       >
-      <kl-sidebar klShellNav [items]="nav()" collapsible (selected)="open($event)" />
-      <kl-page [heading]="heading()" width="full">
-        <button klButton (click)="narrow.set(!narrow())">
+      <pl-sidebar plShellNav [items]="nav()" collapsible (selected)="open($event)" />
+      <pl-page [heading]="heading()" width="full">
+        <button plButton (click)="narrow.set(!narrow())">
           {{ narrow() ? 'Show wide layout' : 'Show narrow layout' }}
         </button>
-      </kl-page>
-    </kl-app-shell>
+      </pl-page>
+    </pl-app-shell>
   </div>`,
 })
 export class ExAppShell {
   narrow = signal(false);
   nav = signal(NAV);
   heading = signal('Overview');
-  open(item: KlNavItem) {
+  open(item: PlNavItem) {
     this.heading.set(item.label);
     this.nav.update((all) => all.map((x) => ({ ...x, active: x.id === item.id })));
   }
@@ -171,52 +171,52 @@ export class ExAppShell {
 
 @Component({
   selector: 'ex-responsive',
-  imports: [KlBadge],
-  hostDirectives: [KlBreakpointState],
+  imports: [PlBadge],
+  hostDirectives: [PlBreakpointState],
   template: `<p>
     This window is
     @if (screen.up('lg')) {
-      <span klBadge="primary">wide</span>
+      <span plBadge="primary">wide</span>
     } @else if (screen.up('md')) {
-      <span klBadge="info">medium</span>
+      <span plBadge="info">medium</span>
     } @else {
-      <span klBadge="warning">narrow</span>
+      <span plBadge="warning">narrow</span>
     }
   </p>`,
 })
 export class ExResponsive {
-  screen = inject(KlBreakpointState);
+  screen = inject(PlBreakpointState);
 }
 
 @Component({
   selector: 'ex-split-layout',
-  imports: [KlSplitLayout, KlBox],
-  template: `<kl-split-layout asideWidth="12rem">
-    <div klAside klBox padding="4" surface="sunken">Filters</div>
-    <div klBox padding="4" surface="sunken">Results. Below about 30rem the two stack.</div>
-  </kl-split-layout>`,
+  imports: [PlSplitLayout, PlBox],
+  template: `<pl-split-layout asideWidth="12rem">
+    <div plAside plBox padding="4" surface="sunken">Filters</div>
+    <div plBox padding="4" surface="sunken">Results. Below about 30rem the two stack.</div>
+  </pl-split-layout>`,
 })
 export class ExSplitLayout {}
 
-const CREW: KlListItem[] = [
+const CREW: PlListItem[] = [
   { id: 'a', title: 'Noor Haddad', detail: 'Welding lead' },
   { id: 'b', title: 'Ines Calvo', detail: 'Naval architect' },
   { id: 'c', title: 'Tomasz Wilk', detail: 'Rigging' },
 ];
 @Component({
   selector: 'ex-master-detail',
-  imports: [KlMasterDetail, KlList, KlDescriptionList],
-  template: `<kl-master-detail [(detailOpen)]="open" masterLabel="Crew" backLabel="All crew">
-    <kl-list
-      klMaster
+  imports: [PlMasterDetail, PlList, PlDescriptionList],
+  template: `<pl-master-detail [(detailOpen)]="open" masterLabel="Crew" backLabel="All crew">
+    <pl-list
+      plMaster
       selectable
       label="Crew"
       [items]="crew"
       [(selected)]="selected"
       (selectedChange)="open.set(true)"
     />
-    <kl-description-list klDetail [items]="details()" />
-  </kl-master-detail>`,
+    <pl-description-list plDetail [items]="details()" />
+  </pl-master-detail>`,
 })
 export class ExMasterDetail {
   crew = CREW;

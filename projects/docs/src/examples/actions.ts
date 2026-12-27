@@ -1,27 +1,27 @@
 import { Component, signal } from '@angular/core';
 import {
-  KlButton,
-  KlButtonGroup,
-  KlCluster,
-  KlFab,
-  KlIcon,
-  KlIconButton,
-  KlLink,
-  KlMenuButton,
-  KlMenuItem,
-  KlSplitButton,
-  KlToggleButton,
-} from '@keel/ui';
+  PlButton,
+  PlButtonGroup,
+  PlCluster,
+  PlFab,
+  PlIcon,
+  PlIconButton,
+  PlLink,
+  PlMenuButton,
+  PlMenuItem,
+  PlSplitButton,
+  PlToggleButton,
+} from '@plyra/ui';
 
 @Component({
   selector: 'ex-button',
-  imports: [KlButton, KlIcon, KlCluster],
-  template: `<div klCluster>
-    <button klButton variant="solid" tone="primary" [loading]="saving()" (click)="save()">
+  imports: [PlButton, PlIcon, PlCluster],
+  template: `<div plCluster>
+    <button plButton variant="solid" tone="primary" [loading]="saving()" (click)="save()">
       Save changes
     </button>
-    <button klButton><kl-icon name="download" />Export</button>
-    <button klButton tone="danger">Delete</button>
+    <button plButton><pl-icon name="download" />Export</button>
+    <button plButton tone="danger">Delete</button>
   </div>`,
 })
 export class ExButton {
@@ -34,21 +34,21 @@ export class ExButton {
 
 @Component({
   selector: 'ex-icon-button',
-  imports: [KlIconButton, KlCluster],
-  template: `<div klCluster>
-    <button klIconButton icon="edit" label="Edit row"></button>
-    <button klIconButton icon="refresh" label="Refresh" variant="outline"></button>
+  imports: [PlIconButton, PlCluster],
+  template: `<div plCluster>
+    <button plIconButton icon="edit" label="Edit row"></button>
+    <button plIconButton icon="refresh" label="Refresh" variant="outline"></button>
   </div>`,
 })
 export class ExIconButton {}
 
 @Component({
   selector: 'ex-button-group',
-  imports: [KlButton, KlButtonGroup],
-  template: `<div klButtonGroup="Zoom">
-    <button klButton (click)="zoom.set(zoom() - 10)">Out</button>
-    <button klButton (click)="zoom.set(100)">{{ zoom() }}%</button>
-    <button klButton (click)="zoom.set(zoom() + 10)">In</button>
+  imports: [PlButton, PlButtonGroup],
+  template: `<div plButtonGroup="Zoom">
+    <button plButton (click)="zoom.set(zoom() - 10)">Out</button>
+    <button plButton (click)="zoom.set(100)">{{ zoom() }}%</button>
+    <button plButton (click)="zoom.set(zoom() + 10)">In</button>
   </div>`,
 })
 export class ExButtonGroup {
@@ -57,22 +57,22 @@ export class ExButtonGroup {
 
 @Component({
   selector: 'ex-fab',
-  imports: [KlFab, KlCluster],
-  template: `<div klCluster>
-    <button klFab icon="add" label="New job" position="inline"></button>
-    <button klFab icon="add" label="New job" position="inline" extended></button>
+  imports: [PlFab, PlCluster],
+  template: `<div plCluster>
+    <button plFab icon="add" label="New job" position="inline"></button>
+    <button plFab icon="add" label="New job" position="inline" extended></button>
   </div>`,
 })
 export class ExFab {}
 
-const PUBLISH: KlMenuItem[] = [
+const PUBLISH: PlMenuItem[] = [
   { id: 'schedule', label: 'Schedule for later', icon: 'clock' },
   { id: 'draft', label: 'Save as draft', icon: 'file' },
 ];
 @Component({
   selector: 'ex-split-button',
-  imports: [KlSplitButton],
-  template: `<kl-split-button
+  imports: [PlSplitButton],
+  template: `<pl-split-button
       label="Publish"
       menuLabel="More ways to publish"
       [items]="items"
@@ -88,8 +88,8 @@ export class ExSplitButton {
 
 @Component({
   selector: 'ex-toggle-button',
-  imports: [KlToggleButton, KlIcon],
-  template: `<button klToggleButton [(pressed)]="starred"><kl-icon name="star" />Star</button>`,
+  imports: [PlToggleButton, PlIcon],
+  template: `<button plToggleButton [(pressed)]="starred"><pl-icon name="star" />Star</button>`,
 })
 export class ExToggleButton {
   starred = signal(false);
@@ -97,20 +97,20 @@ export class ExToggleButton {
 
 @Component({
   selector: 'ex-link',
-  imports: [KlLink],
-  template: `<p>Read the <a klLink href="#guide">survey guide</a> before you book a slip.</p>`,
+  imports: [PlLink],
+  template: `<p>Read the <a plLink href="#guide">survey guide</a> before you book a slip.</p>`,
 })
 export class ExLink {}
 
-const ROW_ACTIONS: KlMenuItem[] = [
+const ROW_ACTIONS: PlMenuItem[] = [
   { id: 'rename', label: 'Rename', icon: 'edit' },
   { id: 'copy', label: 'Make a copy', icon: 'copy' },
   { id: 'delete', label: 'Delete', icon: 'delete', danger: true, separator: true },
 ];
 @Component({
   selector: 'ex-menu-button',
-  imports: [KlMenuButton],
-  template: `<kl-menu-button label="Actions" [items]="items" (selected)="last.set($event.label)" />
+  imports: [PlMenuButton],
+  template: `<pl-menu-button label="Actions" [items]="items" (selected)="last.set($event.label)" />
     <p role="status">{{ last() }}</p>`,
 })
 export class ExMenuButton {

@@ -1,48 +1,48 @@
 import { Component, computed, signal } from '@angular/core';
 import {
-  KlAccordion,
-  KlAccordionItem,
-  KlAvatar,
-  KlAvatarGroup,
-  KlBadge,
-  KlBulkActions,
-  KlButton,
-  KlCalendar,
-  KlCard,
-  KlCell,
-  KlChip,
-  KlCircularProgress,
-  KlCluster,
-  KlColumn,
-  KlCount,
-  KlDataGrid,
-  KlDescriptionList,
-  KlDivider,
-  KlEmptyState,
-  KlFilterBar,
-  KlGrid,
-  KlIcon,
-  KlIconButton,
-  KlInput,
-  KlList,
-  KlPopover,
-  KlPopoverTrigger,
-  KlProgressBar,
-  KlSkeleton,
-  KlSort,
-  KlStack,
-  KlStat,
-  KlTable,
-  KlTableContainer,
-  KlTag,
-  KlTimeline,
-  KlTimelineEvent,
-  KlTooltip,
-  KlTreeNode,
-  KlTreeView,
-  KlVirtualTable,
-  klDate,
-} from '@keel/ui';
+  PlAccordion,
+  PlAccordionItem,
+  PlAvatar,
+  PlAvatarGroup,
+  PlBadge,
+  PlBulkActions,
+  PlButton,
+  PlCalendar,
+  PlCard,
+  PlCell,
+  PlChip,
+  PlCircularProgress,
+  PlCluster,
+  PlColumn,
+  PlCount,
+  PlDataGrid,
+  PlDescriptionList,
+  PlDivider,
+  PlEmptyState,
+  PlFilterBar,
+  PlGrid,
+  PlIcon,
+  PlIconButton,
+  PlInput,
+  PlList,
+  PlPopover,
+  PlPopoverTrigger,
+  PlProgressBar,
+  PlSkeleton,
+  PlSort,
+  PlStack,
+  PlStat,
+  PlTable,
+  PlTableContainer,
+  PlTag,
+  PlTimeline,
+  PlTimelineEvent,
+  PlTooltip,
+  PlTreeNode,
+  PlTreeView,
+  PlVirtualTable,
+  plDate,
+} from '@plyra/ui';
 
 interface Job {
   id: string;
@@ -72,9 +72,9 @@ const JOBS: Job[] = Array.from({ length: 36 }, (_, i) => ({
   dock: 'Dock ' + ((i % 3) + 1),
   status: (['Planned', 'In dock', 'Done'] as const)[(i * 7) % 3],
   hours: 40 + ((i * 53) % 260),
-  due: klDate.addDays('2026-03-02', (i * 11) % 90),
+  due: plDate.addDays('2026-03-02', (i * 11) % 90),
 }));
-const COLUMNS: KlColumn<Job>[] = [
+const COLUMNS: PlColumn<Job>[] = [
   { key: 'vessel', header: 'Vessel', sortable: true, resizable: true, width: 160 },
   { key: 'id', header: 'Order' },
   { key: 'dock', header: 'Dock', sortable: true },
@@ -85,9 +85,9 @@ const TONES = { Planned: 'neutral', 'In dock': 'primary', Done: 'success' } as c
 
 @Component({
   selector: 'ex-table',
-  imports: [KlTable, KlTableContainer],
-  template: `<kl-table-container label="Tides">
-    <table klTable>
+  imports: [PlTable, PlTableContainer],
+  template: `<pl-table-container label="Tides">
+    <table plTable>
       <thead>
         <tr>
           <th scope="col">Tide</th>
@@ -113,14 +113,14 @@ const TONES = { Planned: 'neutral', 'In dock': 'primary', Done: 'success' } as c
         </tr>
       </tbody>
     </table>
-  </kl-table-container>`,
+  </pl-table-container>`,
 })
 export class ExTable {}
 
 @Component({
   selector: 'ex-data-grid',
-  imports: [KlDataGrid, KlCell, KlBadge],
-  template: `<kl-data-grid
+  imports: [PlDataGrid, PlCell, PlBadge],
+  template: `<pl-data-grid
     label="Work orders"
     [rows]="rows"
     [columns]="columns"
@@ -131,10 +131,10 @@ export class ExTable {}
     [pageSize]="8"
     [pageSizes]="[8, 16]"
   >
-    <ng-template klCell="status" let-row
-      ><span [klBadge]="tone[$any(row).status]">{{ $any(row).status }}</span></ng-template
+    <ng-template plCell="status" let-row
+      ><span [plBadge]="tone[$any(row).status]">{{ $any(row).status }}</span></ng-template
     >
-  </kl-data-grid>`,
+  </pl-data-grid>`,
 })
 export class ExDataGrid {
   rows = JOBS;
@@ -142,13 +142,13 @@ export class ExDataGrid {
   tone: Record<string, 'neutral' | 'primary' | 'success'> = TONES;
   id = (row: Job) => row.id;
   selection = signal<string[]>([]);
-  sort = signal<KlSort | null>({ key: 'vessel', direction: 'asc' });
+  sort = signal<PlSort | null>({ key: 'vessel', direction: 'asc' });
 }
 
 @Component({
   selector: 'ex-virtual-table',
-  imports: [KlVirtualTable],
-  template: `<kl-virtual-table
+  imports: [PlVirtualTable],
+  template: `<pl-virtual-table
     label="Sensor readings"
     [rows]="rows"
     [columns]="columns"
@@ -161,7 +161,7 @@ export class ExVirtualTable {
     sensor: 'Strain gauge ' + ((i % 24) + 1),
     value: ((i * 37) % 900) / 10,
   }));
-  columns: KlColumn<{ id: number; sensor: string; value: number }>[] = [
+  columns: PlColumn<{ id: number; sensor: string; value: number }>[] = [
     { key: 'id', header: 'Reading', width: 120 },
     { key: 'sensor', header: 'Sensor' },
     { key: 'value', header: 'MPa', align: 'end' },
@@ -170,8 +170,8 @@ export class ExVirtualTable {
 
 @Component({
   selector: 'ex-list',
-  imports: [KlList],
-  template: `<kl-list label="Tools" selectable [items]="items" [(selected)]="selected" />`,
+  imports: [PlList],
+  template: `<pl-list label="Tools" selectable [items]="items" [(selected)]="selected" />`,
 })
 export class ExList {
   items = [
@@ -184,8 +184,8 @@ export class ExList {
 
 @Component({
   selector: 'ex-description-list',
-  imports: [KlDescriptionList],
-  template: `<kl-description-list [items]="items" />`,
+  imports: [PlDescriptionList],
+  template: `<pl-description-list [items]="items" />`,
 })
 export class ExDescriptionList {
   items = [
@@ -197,16 +197,16 @@ export class ExDescriptionList {
 
 @Component({
   selector: 'ex-card',
-  imports: [KlCard, KlGrid, KlButton, KlIconButton],
-  template: `<div klGrid minColumn="14rem">
-    <kl-card heading="Dock 1" description="Free from Tuesday"
-      ><button klCardActions klIconButton icon="more" label="Dock 1 actions" size="sm"></button>
+  imports: [PlCard, PlGrid, PlButton, PlIconButton],
+  template: `<div plGrid minColumn="14rem">
+    <pl-card heading="Dock 1" description="Free from Tuesday"
+      ><button plCardActions plIconButton icon="more" label="Dock 1 actions" size="sm"></button>
       <p>Takes vessels up to 60 m.</p>
-      <button klButton size="sm">Reserve</button></kl-card
+      <button plButton size="sm">Reserve</button></pl-card
     >
-    <kl-card interactive
-      ><h3 class="kl-card-title"><a class="kl-card-link" href="#dock-2">Dock 2</a></h3>
-      <p>The whole card opens the dock.</p></kl-card
+    <pl-card interactive
+      ><h3 class="pl-card-title"><a class="pl-card-link" href="#dock-2">Dock 2</a></h3>
+      <p>The whole card opens the dock.</p></pl-card
     >
   </div>`,
 })
@@ -214,20 +214,20 @@ export class ExCard {}
 
 @Component({
   selector: 'ex-avatar',
-  imports: [KlAvatar, KlCluster],
-  template: `<div klCluster gap="3">
-    <kl-avatar name="Noor Haddad" status="online" /><kl-avatar
+  imports: [PlAvatar, PlCluster],
+  template: `<div plCluster gap="3">
+    <pl-avatar name="Noor Haddad" status="online" /><pl-avatar
       name="Ines Calvo"
       size="lg"
-    /><kl-avatar name="Yard Four" square />
+    /><pl-avatar name="Yard Four" square />
   </div>`,
 })
 export class ExAvatar {}
 
 @Component({
   selector: 'ex-avatar-group',
-  imports: [KlAvatarGroup],
-  template: `<kl-avatar-group label="On shift" [names]="names" [max]="3" />`,
+  imports: [PlAvatarGroup],
+  template: `<pl-avatar-group label="On shift" [names]="names" [max]="3" />`,
 })
 export class ExAvatarGroup {
   names = ['Noor Haddad', 'Ines Calvo', 'Tomasz Wilk', 'Mei Tan', 'Ola Berg'];
@@ -235,23 +235,23 @@ export class ExAvatarGroup {
 
 @Component({
   selector: 'ex-badge',
-  imports: [KlBadge, KlCluster, KlCount],
-  template: `<div klCluster>
-    <span klBadge="success">Paid</span><span klBadge="warning">Due soon</span
-    ><span klBadge="error" variant="solid">Overdue</span
-    ><span klBadge="info" variant="dot">Syncing</span
-    ><span>Messages <kl-count [value]="7" label="unread messages" /></span>
+  imports: [PlBadge, PlCluster, PlCount],
+  template: `<div plCluster>
+    <span plBadge="success">Paid</span><span plBadge="warning">Due soon</span
+    ><span plBadge="error" variant="solid">Overdue</span
+    ><span plBadge="info" variant="dot">Syncing</span
+    ><span>Messages <pl-count [value]="7" label="unread messages" /></span>
   </div>`,
 })
 export class ExBadge {}
 
 @Component({
   selector: 'ex-chip',
-  imports: [KlChip, KlCluster],
-  template: `<div klCluster>
-    <kl-chip label="Overdue" selectable [(selected)]="overdue" />
+  imports: [PlChip, PlCluster],
+  template: `<div plCluster>
+    <pl-chip label="Overdue" selectable [(selected)]="overdue" />
     @for (name of people(); track name) {
-      <kl-chip [label]="name" removable (removed)="remove(name)" />
+      <pl-chip [label]="name" removable (removed)="remove(name)" />
     }
   </div>`,
 })
@@ -263,22 +263,22 @@ export class ExChip {
 
 @Component({
   selector: 'ex-tag',
-  imports: [KlTag, KlCluster],
-  template: `<div klCluster>
-    <kl-tag>Steel</kl-tag><kl-tag tone="primary" icon="tag">Class A</kl-tag
-    ><kl-tag tone="tertiary">Refit</kl-tag>
+  imports: [PlTag, PlCluster],
+  template: `<div plCluster>
+    <pl-tag>Steel</pl-tag><pl-tag tone="primary" icon="tag">Class A</pl-tag
+    ><pl-tag tone="tertiary">Refit</pl-tag>
   </div>`,
 })
 export class ExTag {}
 
 @Component({
   selector: 'ex-tooltip',
-  imports: [KlTooltip, KlIconButton],
+  imports: [PlTooltip, PlIconButton],
   template: `<button
-    klIconButton
+    plIconButton
     icon="refresh"
     label="Refresh"
-    klTooltip="Checks for new readings"
+    plTooltip="Checks for new readings"
     placement="end"
   ></button>`,
 })
@@ -286,18 +286,18 @@ export class ExTooltip {}
 
 @Component({
   selector: 'ex-popover',
-  imports: [KlPopover, KlPopoverTrigger, KlButton, KlInput],
-  template: `<kl-popover label="Rename dock" [(open)]="open">
-      <button klPopoverTrigger klButton>Rename</button>
-      <label class="kl-label"
-        >Dock name<input klInput [value]="name()" (input)="name.set($any($event.target).value)"
+  imports: [PlPopover, PlPopoverTrigger, PlButton, PlInput],
+  template: `<pl-popover label="Rename dock" [(open)]="open">
+      <button plPopoverTrigger plButton>Rename</button>
+      <label class="pl-label"
+        >Dock name<input plInput [value]="name()" (input)="name.set($any($event.target).value)"
       /></label>
       <p>
-        <button klButton size="sm" variant="solid" tone="primary" (click)="open.set(false)">
+        <button plButton size="sm" variant="solid" tone="primary" (click)="open.set(false)">
           Done
         </button>
       </p>
-    </kl-popover>
+    </pl-popover>
     {{ name() }}`,
 })
 export class ExPopover {
@@ -307,9 +307,9 @@ export class ExPopover {
 
 @Component({
   selector: 'ex-progress-bar',
-  imports: [KlProgressBar, KlStack],
-  template: `<div klStack>
-    <kl-progress-bar label="Pumping out" [value]="64" /><kl-progress-bar
+  imports: [PlProgressBar, PlStack],
+  template: `<div plStack>
+    <pl-progress-bar label="Pumping out" [value]="64" /><pl-progress-bar
       label="Contacting the pump"
     />
   </div>`,
@@ -318,9 +318,9 @@ export class ExProgressBar {}
 
 @Component({
   selector: 'ex-circular-progress',
-  imports: [KlCircularProgress, KlCluster],
-  template: `<div klCluster gap="4">
-    <kl-circular-progress label="Paint cured" [value]="72" size="lg" /><kl-circular-progress
+  imports: [PlCircularProgress, PlCluster],
+  template: `<div plCluster gap="4">
+    <pl-circular-progress label="Paint cured" [value]="72" size="lg" /><pl-circular-progress
       label="Loading"
     />
   </div>`,
@@ -329,17 +329,17 @@ export class ExCircularProgress {}
 
 @Component({
   selector: 'ex-skeleton',
-  imports: [KlSkeleton, KlStack],
-  template: `<div klStack gap="2"><kl-skeleton shape="circle" /><kl-skeleton [lines]="3" /></div>`,
+  imports: [PlSkeleton, PlStack],
+  template: `<div plStack gap="2"><pl-skeleton shape="circle" /><pl-skeleton [lines]="3" /></div>`,
 })
 export class ExSkeleton {}
 
 @Component({
   selector: 'ex-divider',
-  imports: [KlDivider, KlStack],
-  template: `<div klStack>
+  imports: [PlDivider, PlStack],
+  template: `<div plStack>
     <p>Sign in with your badge</p>
-    <kl-divider label="or" />
+    <pl-divider label="or" />
     <p>Use your email</p>
   </div>`,
 })
@@ -347,22 +347,22 @@ export class ExDivider {}
 
 @Component({
   selector: 'ex-accordion',
-  imports: [KlAccordion, KlAccordionItem],
-  template: `<kl-accordion single>
-    <kl-accordion-item heading="What does haul-out include?" [open]="true"
-      >Lifting, blocking and a pressure wash.</kl-accordion-item
+  imports: [PlAccordion, PlAccordionItem],
+  template: `<pl-accordion single>
+    <pl-accordion-item heading="What does haul-out include?" [open]="true"
+      >Lifting, blocking and a pressure wash.</pl-accordion-item
     >
-    <kl-accordion-item heading="Can I work on my own boat?" summary="Yes, with a permit"
-      >Ask the yard office for a hot-work permit first.</kl-accordion-item
+    <pl-accordion-item heading="Can I work on my own boat?" summary="Yes, with a permit"
+      >Ask the yard office for a hot-work permit first.</pl-accordion-item
     >
-    <kl-accordion-item heading="How long can I stay?"
-      >Up to 28 days, then storage rates apply.</kl-accordion-item
+    <pl-accordion-item heading="How long can I stay?"
+      >Up to 28 days, then storage rates apply.</pl-accordion-item
     >
-  </kl-accordion>`,
+  </pl-accordion>`,
 })
 export class ExAccordion {}
 
-const EVENTS: KlTimelineEvent[] = [
+const EVENTS: PlTimelineEvent[] = [
   { title: 'Launched', at: '14 March, 10:20', icon: 'check', tone: 'success' },
   {
     title: 'Coating failed inspection',
@@ -375,8 +375,8 @@ const EVENTS: KlTimelineEvent[] = [
 ];
 @Component({
   selector: 'ex-timeline',
-  imports: [KlTimeline],
-  template: `<kl-timeline [events]="events" />`,
+  imports: [PlTimeline],
+  template: `<pl-timeline [events]="events" />`,
 })
 export class ExTimeline {
   events = EVENTS;
@@ -384,16 +384,16 @@ export class ExTimeline {
 
 @Component({
   selector: 'ex-calendar',
-  imports: [KlCalendar],
-  template: `<kl-calendar [(value)]="date" [marked]="marked" />
+  imports: [PlCalendar],
+  template: `<pl-calendar [(value)]="date" [marked]="marked" />
     <p role="status">{{ date() ?? 'No date chosen' }}</p>`,
 })
 export class ExCalendar {
   date = signal<string | null>(null);
-  marked = [klDate.addDays(klDate.today(), 2), klDate.addDays(klDate.today(), 5)];
+  marked = [plDate.addDays(plDate.today(), 2), plDate.addDays(plDate.today(), 5)];
 }
 
-const PARTS: KlTreeNode[] = [
+const PARTS: PlTreeNode[] = [
   {
     id: 'hull',
     label: 'Hull',
@@ -415,8 +415,8 @@ const PARTS: KlTreeNode[] = [
 ];
 @Component({
   selector: 'ex-tree-view',
-  imports: [KlTreeView],
-  template: `<kl-tree-view
+  imports: [PlTreeView],
+  template: `<pl-tree-view
     label="Parts"
     [nodes]="nodes"
     [(expanded)]="expanded"
@@ -431,9 +431,9 @@ export class ExTreeView {
 
 @Component({
   selector: 'ex-stat',
-  imports: [KlStat, KlGrid],
-  template: `<div klGrid minColumn="10rem">
-    <kl-stat label="Docks in use" [value]="5" unit="of 6" /><kl-stat
+  imports: [PlStat, PlGrid],
+  template: `<div plGrid minColumn="10rem">
+    <pl-stat label="Docks in use" [value]="5" unit="of 6" /><pl-stat
       label="Turnaround"
       value="6.2"
       unit="days"
@@ -447,20 +447,20 @@ export class ExStat {}
 
 @Component({
   selector: 'ex-empty-state',
-  imports: [KlEmptyState, KlButton],
-  template: `<kl-empty-state
+  imports: [PlEmptyState, PlButton],
+  template: `<pl-empty-state
     heading="No work orders yet"
     message="Create one to plan hours, parts and people for a vessel."
-    ><button klButton variant="solid" tone="primary">New work order</button></kl-empty-state
+    ><button plButton variant="solid" tone="primary">New work order</button></pl-empty-state
   >`,
 })
 export class ExEmptyState {}
 
 @Component({
   selector: 'ex-advanced-table',
-  imports: [KlFilterBar, KlInput, KlDataGrid, KlCell, KlBadge, KlBulkActions, KlButton, KlStack],
-  template: `<div klStack gap="3">
-    <kl-filter-bar
+  imports: [PlFilterBar, PlInput, PlDataGrid, PlCell, PlBadge, PlBulkActions, PlButton, PlStack],
+  template: `<div plStack gap="3">
+    <pl-filter-bar
       searchLabel="Search work orders"
       [(query)]="query"
       [count]="rows().length"
@@ -469,7 +469,7 @@ export class ExEmptyState {}
       (cleared)="status.set('')"
     >
       <select
-        klInput
+        plInput
         style="inline-size: auto"
         aria-label="Status"
         [value]="status()"
@@ -480,11 +480,11 @@ export class ExEmptyState {}
         <option>In dock</option>
         <option>Done</option>
       </select>
-    </kl-filter-bar>
-    <kl-bulk-actions [count]="selection().length" (cleared)="selection.set([])"
-      ><button klButton size="sm" (click)="finish()">Mark as done</button></kl-bulk-actions
+    </pl-filter-bar>
+    <pl-bulk-actions [count]="selection().length" (cleared)="selection.set([])"
+      ><button plButton size="sm" (click)="finish()">Mark as done</button></pl-bulk-actions
     >
-    <kl-data-grid
+    <pl-data-grid
       label="Work orders"
       [rows]="rows()"
       [columns]="columns"
@@ -494,10 +494,10 @@ export class ExEmptyState {}
       [pageSize]="6"
       emptyText="No work orders match"
     >
-      <ng-template klCell="status" let-row
-        ><span [klBadge]="tone[$any(row).status]">{{ $any(row).status }}</span></ng-template
+      <ng-template plCell="status" let-row
+        ><span [plBadge]="tone[$any(row).status]">{{ $any(row).status }}</span></ng-template
       >
-    </kl-data-grid>
+    </pl-data-grid>
   </div>`,
 })
 export class ExAdvancedTable {
@@ -530,9 +530,9 @@ export class ExAdvancedTable {
 
 @Component({
   selector: 'ex-icon',
-  imports: [KlIcon, KlCluster],
-  template: `<div klCluster gap="4">
-    <kl-icon name="calendar" size="lg" /><kl-icon name="warning" size="lg" label="Warning" />
+  imports: [PlIcon, PlCluster],
+  template: `<div plCluster gap="4">
+    <pl-icon name="calendar" size="lg" /><pl-icon name="warning" size="lg" label="Warning" />
   </div>`,
 })
 export class ExIcon {}

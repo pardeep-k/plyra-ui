@@ -19,25 +19,25 @@ Layouts arrange other components. Pick from the outside in.
 ## A typical page
 
 ```html
-<kl-app-shell>
-  <kl-navbar klShellTop>…</kl-navbar>
-  <kl-sidebar klShellNav [items]="nav" />
-  <kl-page heading="Vessels">
-    <button klPageActions klButton variant="solid" tone="primary">Add vessel</button>
-    <kl-split-layout>
-      <div klAside>Filters</div>
-      <kl-data-grid label="Vessels" [rows]="rows()" [columns]="columns" />
-    </kl-split-layout>
-  </kl-page>
-</kl-app-shell>
+<pl-app-shell>
+  <pl-navbar plShellTop>…</pl-navbar>
+  <pl-sidebar plShellNav [items]="nav" />
+  <pl-page heading="Vessels">
+    <button plPageActions plButton variant="solid" tone="primary">Add vessel</button>
+    <pl-split-layout>
+      <div plAside>Filters</div>
+      <pl-data-grid label="Vessels" [rows]="rows()" [columns]="columns" />
+    </pl-split-layout>
+  </pl-page>
+</pl-app-shell>
 ```
 
 ## Narrow screens
 
 - The app shell turns its navigation into a drawer below 1024px.
 - Split and master-detail layouts stack.
-- `klGrid minColumn` wraps by itself and needs no breakpoints.
-- Use `KlBreakpointState` only to swap one component for another, not to change sizes.
+- `plGrid minColumn` wraps by itself and needs no breakpoints.
+- Use `PlBreakpointState` only to swap one component for another, not to change sizes.
 
 ## Direction
 

@@ -1,35 +1,35 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  KlAutocomplete,
-  KlAutosize,
-  KlButton,
-  KlCheckbox,
-  KlCombobox,
-  KlDatePicker,
-  KlDateRange,
-  KlDateRangePicker,
-  KlErrorSummary,
-  KlField,
-  KlFileUpload,
-  KlInput,
-  KlInputGroup,
-  KlMask,
-  KlMultiSelect,
-  KlOption,
-  KlOtpInput,
-  KlRadioGroup,
-  KlRangeSlider,
-  KlSearchField,
-  KlSlider,
-  KlStack,
-  KlSwitch,
-  KlTimePicker,
-  KlToggle,
-  klDate,
-} from '@keel/ui';
+  PlAutocomplete,
+  PlAutosize,
+  PlButton,
+  PlCheckbox,
+  PlCombobox,
+  PlDatePicker,
+  PlDateRange,
+  PlDateRangePicker,
+  PlErrorSummary,
+  PlField,
+  PlFileUpload,
+  PlInput,
+  PlInputGroup,
+  PlMask,
+  PlMultiSelect,
+  PlOption,
+  PlOtpInput,
+  PlRadioGroup,
+  PlRangeSlider,
+  PlSearchField,
+  PlSlider,
+  PlStack,
+  PlSwitch,
+  PlTimePicker,
+  PlToggle,
+  plDate,
+} from '@plyra/ui';
 
-const PORTS: KlOption[] = [
+const PORTS: PlOption[] = [
   { value: 'rtm', label: 'Rotterdam', group: 'Europe' },
   { value: 'ham', label: 'Hamburg', group: 'Europe' },
   {
@@ -46,44 +46,44 @@ const PORTS: KlOption[] = [
 
 @Component({
   selector: 'ex-input',
-  imports: [KlField, KlInput, KlInputGroup, KlStack],
-  template: `<div klStack>
-    <kl-field label="Vessel name" hint="As painted on the hull"><input klInput /></kl-field>
-    <kl-field label="Day rate"
-      ><kl-input-group><span klPrefix>€</span><input klInput inputmode="decimal" /></kl-input-group
-    ></kl-field>
+  imports: [PlField, PlInput, PlInputGroup, PlStack],
+  template: `<div plStack>
+    <pl-field label="Vessel name" hint="As painted on the hull"><input plInput /></pl-field>
+    <pl-field label="Day rate"
+      ><pl-input-group><span plPrefix>€</span><input plInput inputmode="decimal" /></pl-input-group
+    ></pl-field>
   </div>`,
 })
 export class ExInput {}
 
 @Component({
   selector: 'ex-textarea',
-  imports: [KlField, KlInput, KlAutosize],
-  template: `<kl-field label="Survey notes">
-    <textarea klInput klAutosize [maxRows]="8" rows="3"></textarea>
-  </kl-field>`,
+  imports: [PlField, PlInput, PlAutosize],
+  template: `<pl-field label="Survey notes">
+    <textarea plInput plAutosize [maxRows]="8" rows="3"></textarea>
+  </pl-field>`,
 })
 export class ExTextarea {}
 
 @Component({
   selector: 'ex-select',
-  imports: [KlField, KlInput],
-  template: `<kl-field label="Berth"
-    ><select klInput>
+  imports: [PlField, PlInput],
+  template: `<pl-field label="Berth"
+    ><select plInput>
       <option>Dock 1</option>
       <option>Dock 2</option>
       <option>Slipway</option>
-    </select></kl-field
+    </select></pl-field
   >`,
 })
 export class ExSelect {}
 
 @Component({
   selector: 'ex-multi-select',
-  imports: [KlField, KlMultiSelect],
-  template: `<kl-field label="Ports of call"
-    ><kl-multi-select [options]="ports" [(value)]="chosen" placeholder="Add a port" clearable
-  /></kl-field>`,
+  imports: [PlField, PlMultiSelect],
+  template: `<pl-field label="Ports of call"
+    ><pl-multi-select [options]="ports" [(value)]="chosen" placeholder="Add a port" clearable
+  /></pl-field>`,
 })
 export class ExMultiSelect {
   ports = PORTS;
@@ -92,10 +92,10 @@ export class ExMultiSelect {
 
 @Component({
   selector: 'ex-combobox',
-  imports: [KlField, KlCombobox],
-  template: `<kl-field label="Home port"
-    ><kl-combobox [options]="ports" [(value)]="port" placeholder="Choose a port" clearable
-  /></kl-field>`,
+  imports: [PlField, PlCombobox],
+  template: `<pl-field label="Home port"
+    ><pl-combobox [options]="ports" [(value)]="port" placeholder="Choose a port" clearable
+  /></pl-field>`,
 })
 export class ExCombobox {
   ports = PORTS;
@@ -104,13 +104,13 @@ export class ExCombobox {
 
 @Component({
   selector: 'ex-autocomplete',
-  imports: [KlField, KlAutocomplete],
-  template: `<kl-field label="Supplier" hint="Pick a known one or type a new name"
-    ><kl-autocomplete [options]="suppliers" [(value)]="supplier"
-  /></kl-field>`,
+  imports: [PlField, PlAutocomplete],
+  template: `<pl-field label="Supplier" hint="Pick a known one or type a new name"
+    ><pl-autocomplete [options]="suppliers" [(value)]="supplier"
+  /></pl-field>`,
 })
 export class ExAutocomplete {
-  suppliers: KlOption[] = [
+  suppliers: PlOption[] = [
     'Atlas Marine',
     'Baltic Steel',
     'Corda Rope Works',
@@ -121,15 +121,15 @@ export class ExAutocomplete {
 
 @Component({
   selector: 'ex-checkbox',
-  imports: [KlCheckbox, KlStack],
-  template: `<div klStack gap="1">
-    <kl-checkbox [value]="all()" [indeterminate]="some()" (valueChange)="setAll($event)"
-      >All checks</kl-checkbox
+  imports: [PlCheckbox, PlStack],
+  template: `<div plStack gap="1">
+    <pl-checkbox [value]="all()" [indeterminate]="some()" (valueChange)="setAll($event)"
+      >All checks</pl-checkbox
     >
     @for (check of checks(); track check.name; let i = $index) {
-      <kl-checkbox [value]="check.done" (valueChange)="set(i, $event)">{{
+      <pl-checkbox [value]="check.done" (valueChange)="set(i, $event)">{{
         check.name
-      }}</kl-checkbox>
+      }}</pl-checkbox>
     }
   </div>`,
 })
@@ -151,13 +151,13 @@ export class ExCheckbox {
 
 @Component({
   selector: 'ex-radio',
-  imports: [KlField, KlRadioGroup],
-  template: `<kl-field label="Haul-out method"
-    ><kl-radio-group [options]="methods" [(value)]="method" cards orientation="horizontal"
-  /></kl-field>`,
+  imports: [PlField, PlRadioGroup],
+  template: `<pl-field label="Haul-out method"
+    ><pl-radio-group [options]="methods" [(value)]="method" cards orientation="horizontal"
+  /></pl-field>`,
 })
 export class ExRadio {
-  methods: KlOption[] = [
+  methods: PlOption[] = [
     { value: 'lift', label: 'Travel lift', hint: 'Up to 75 tonnes' },
     { value: 'rail', label: 'Marine railway', hint: 'Up to 400 tonnes' },
   ];
@@ -166,9 +166,9 @@ export class ExRadio {
 
 @Component({
   selector: 'ex-switch',
-  imports: [KlSwitch],
-  template: `<kl-switch [(value)]="on" reverse hint="Sends a message when wind passes 25 knots"
-    >Wind alerts</kl-switch
+  imports: [PlSwitch],
+  template: `<pl-switch [(value)]="on" reverse hint="Sends a message when wind passes 25 knots"
+    >Wind alerts</pl-switch
   >`,
 })
 export class ExSwitch {
@@ -177,11 +177,11 @@ export class ExSwitch {
 
 @Component({
   selector: 'ex-toggle',
-  imports: [KlToggle],
-  template: `<kl-toggle label="View" [options]="views" [(value)]="view" />`,
+  imports: [PlToggle],
+  template: `<pl-toggle label="View" [options]="views" [(value)]="view" />`,
 })
 export class ExToggle {
-  views: KlOption[] = [
+  views: PlOption[] = [
     { value: 'list', label: 'List', icon: 'list' },
     { value: 'board', label: 'Board', icon: 'board' },
     { value: 'calendar', label: 'Calendar', icon: 'calendar' },
@@ -191,10 +191,10 @@ export class ExToggle {
 
 @Component({
   selector: 'ex-slider',
-  imports: [KlField, KlSlider],
-  template: `<kl-field label="Ballast"
-    ><kl-slider [(value)]="ballast" [step]="5" [format]="percent"
-  /></kl-field>`,
+  imports: [PlField, PlSlider],
+  template: `<pl-field label="Ballast"
+    ><pl-slider [(value)]="ballast" [step]="5" [format]="percent"
+  /></pl-field>`,
 })
 export class ExSlider {
   ballast = signal(40);
@@ -203,10 +203,10 @@ export class ExSlider {
 
 @Component({
   selector: 'ex-range-slider',
-  imports: [KlField, KlRangeSlider],
-  template: `<kl-field label="Length"
-    ><kl-range-slider [min]="5" [max]="120" [(value)]="length" [format]="metres"
-  /></kl-field>`,
+  imports: [PlField, PlRangeSlider],
+  template: `<pl-field label="Length"
+    ><pl-range-slider [min]="5" [max]="120" [(value)]="length" [format]="metres"
+  /></pl-field>`,
 })
 export class ExRangeSlider {
   length = signal<[number, number]>([20, 65]);
@@ -215,44 +215,44 @@ export class ExRangeSlider {
 
 @Component({
   selector: 'ex-date-picker',
-  imports: [KlField, KlDatePicker],
-  template: `<kl-field label="Arrival" hint="Sundays are closed"
-    ><kl-date-picker [(value)]="date" [min]="today" [isBlocked]="sunday"
-  /></kl-field>`,
+  imports: [PlField, PlDatePicker],
+  template: `<pl-field label="Arrival" hint="Sundays are closed"
+    ><pl-date-picker [(value)]="date" [min]="today" [isBlocked]="sunday"
+  /></pl-field>`,
 })
 export class ExDatePicker {
-  today = klDate.today();
+  today = plDate.today();
   date = signal<string | null>(null);
-  sunday = (day: string) => klDate.weekday(day) === 0;
+  sunday = (day: string) => plDate.weekday(day) === 0;
 }
 
 @Component({
   selector: 'ex-date-range',
-  imports: [KlField, KlDateRangePicker],
-  template: `<kl-field label="Dock period"
-    ><kl-date-range-picker [(value)]="period" [presets]="presets"
-  /></kl-field>`,
+  imports: [PlField, PlDateRangePicker],
+  template: `<pl-field label="Dock period"
+    ><pl-date-range-picker [(value)]="period" [presets]="presets"
+  /></pl-field>`,
 })
 export class ExDateRange {
-  period = signal<KlDateRange>({ start: null, end: null });
+  period = signal<PlDateRange>({ start: null, end: null });
   presets = [
     {
       label: 'Next 7 days',
-      range: () => ({ start: klDate.today(), end: klDate.addDays(klDate.today(), 6) }),
+      range: () => ({ start: plDate.today(), end: plDate.addDays(plDate.today(), 6) }),
     },
     {
       label: 'Next 30 days',
-      range: () => ({ start: klDate.today(), end: klDate.addDays(klDate.today(), 29) }),
+      range: () => ({ start: plDate.today(), end: plDate.addDays(plDate.today(), 29) }),
     },
   ];
 }
 
 @Component({
   selector: 'ex-time-picker',
-  imports: [KlField, KlTimePicker],
-  template: `<kl-field label="High water"
-    ><kl-time-picker [(value)]="time" min="06:00" max="20:00" [step]="15"
-  /></kl-field>`,
+  imports: [PlField, PlTimePicker],
+  template: `<pl-field label="High water"
+    ><pl-time-picker [(value)]="time" min="06:00" max="20:00" [step]="15"
+  /></pl-field>`,
 })
 export class ExTimePicker {
   time = signal<string | null>('09:30');
@@ -260,10 +260,10 @@ export class ExTimePicker {
 
 @Component({
   selector: 'ex-file-upload',
-  imports: [KlField, KlFileUpload],
-  template: `<kl-field label="Class certificates"
-    ><kl-file-upload multiple accept=".pdf,image/*" [maxSize]="5242880" [(value)]="files"
-  /></kl-field>`,
+  imports: [PlField, PlFileUpload],
+  template: `<pl-field label="Class certificates"
+    ><pl-file-upload multiple accept=".pdf,image/*" [maxSize]="5242880" [(value)]="files"
+  /></pl-field>`,
 })
 export class ExFileUpload {
   files = signal<File[]>([]);
@@ -271,8 +271,8 @@ export class ExFileUpload {
 
 @Component({
   selector: 'ex-search-field',
-  imports: [KlSearchField],
-  template: `<kl-search-field
+  imports: [PlSearchField],
+  template: `<pl-search-field
       label="Search parts"
       placeholder="Part name or number"
       [(value)]="query"
@@ -285,10 +285,10 @@ export class ExSearchField {
 
 @Component({
   selector: 'ex-otp',
-  imports: [KlField, KlOtpInput],
-  template: `<kl-field label="Security code" hint="Six digits, sent to your phone"
-      ><kl-otp-input (completed)="done.set($event)"
-    /></kl-field>
+  imports: [PlField, PlOtpInput],
+  template: `<pl-field label="Security code" hint="Six digits, sent to your phone"
+      ><pl-otp-input (completed)="done.set($event)"
+    /></pl-field>
     <p role="status">{{ done() ? 'Code entered' : '' }}</p>`,
 })
 export class ExOtp {
@@ -297,10 +297,10 @@ export class ExOtp {
 
 @Component({
   selector: 'ex-mask',
-  imports: [ReactiveFormsModule, KlField, KlInput, KlMask],
-  template: `<kl-field label="IMO number"
-    ><input klInput klMask="AAA 0000000" [formControl]="imo"
-  /></kl-field>`,
+  imports: [ReactiveFormsModule, PlField, PlInput, PlMask],
+  template: `<pl-field label="IMO number"
+    ><input plInput plMask="AAA 0000000" [formControl]="imo"
+  /></pl-field>`,
 })
 export class ExMask {
   imo = new FormControl('');
@@ -308,33 +308,33 @@ export class ExMask {
 
 @Component({
   selector: 'ex-field',
-  imports: [KlField, KlInput, KlStack],
-  template: `<div klStack>
-    <kl-field label="Captain" required><input klInput /></kl-field>
-    <kl-field label="Radio call sign" hint="Letters and digits" optional
-      ><input klInput
-    /></kl-field>
-    <kl-field label="Draught" error="Enter a draught below 6.5 m for this dock."
-      ><input klInput value="7.2"
-    /></kl-field>
+  imports: [PlField, PlInput, PlStack],
+  template: `<div plStack>
+    <pl-field label="Captain" required><input plInput /></pl-field>
+    <pl-field label="Radio call sign" hint="Letters and digits" optional
+      ><input plInput
+    /></pl-field>
+    <pl-field label="Draught" error="Enter a draught below 6.5 m for this dock."
+      ><input plInput value="7.2"
+    /></pl-field>
   </div>`,
 })
 export class ExField {}
 
 @Component({
   selector: 'ex-validation',
-  imports: [ReactiveFormsModule, KlErrorSummary, KlField, KlInput, KlButton],
-  template: `<form class="kl-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <kl-error-summary
+  imports: [ReactiveFormsModule, PlErrorSummary, PlField, PlInput, PlButton],
+  template: `<form class="pl-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <pl-error-summary
       [form]="form"
       [submitted]="tried()"
       [labels]="{ name: 'Vessel name', email: 'Contact email' }"
     />
-    <kl-field label="Vessel name"><input klInput formControlName="name" /></kl-field>
-    <kl-field label="Contact email"
-      ><input klInput type="email" formControlName="email"
-    /></kl-field>
-    <button klButton variant="solid" tone="primary" type="submit">Book a dock</button>
+    <pl-field label="Vessel name"><input plInput formControlName="name" /></pl-field>
+    <pl-field label="Contact email"
+      ><input plInput type="email" formControlName="email"
+    /></pl-field>
+    <button plButton variant="solid" tone="primary" type="submit">Book a dock</button>
   </form>`,
 })
 export class ExValidation {

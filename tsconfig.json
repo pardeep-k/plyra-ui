@@ -15,7 +15,7 @@
     "importHelpers": true,
     "skipLibCheck": true,
     "types": [],
-    "paths": { "@keel/ui": ["./projects/keel/src/public-api.ts"] }
+    "paths": { "@plyra/ui": ["./projects/plyra/src/public-api.ts"] }
   },
   "angularCompilerOptions": {
     "strictTemplates": true,

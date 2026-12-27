@@ -1,6 +1,6 @@
 # Contribution guidelines
 
-Thank you for improving Keel. Talk about new components before you build them: name the products that need one, and what they use today.
+Thank you for improving Plyra. Talk about new components before you build them: name the products that need one, and what they use today.
 
 ## Set up
 
@@ -14,7 +14,7 @@ The site opens on `http://localhost:4300`. You need Node 24.
 
 ## Add a component
 
-1. Write it in the matching folder of `projects/keel/src/lib`. Use signals, `OnPush` and strict types. Export it from `public-api.ts`.
+1. Write it in the matching folder of `projects/plyra/src/lib`. Use signals, `OnPush` and strict types. Export it from `public-api.ts`.
 2. Give the class and every unclear input a doc comment. The API table shows them.
 3. Style it in the family's CSS file, with tokens only.
 4. Add an `Ex…` example in `projects/docs/src/examples`.
@@ -44,7 +44,7 @@ Write short, plain sentences in sentence case. Start button labels with a verb. 
 
 ## Versions
 
-Keel follows semantic versioning.
+Plyra follows semantic versioning.
 
 - **Patch**: fixes that need no change in applications.
 - **Minor**: new components, inputs or tokens. Inner classes and exact pixels may change.

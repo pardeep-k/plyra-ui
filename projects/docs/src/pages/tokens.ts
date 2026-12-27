@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
-  KL_BREAKPOINTS,
-  KL_DENSITIES,
-  KL_FOUNDATIONS,
-  KL_ICONS,
-  KL_PALETTE,
-  KL_THEMES,
-  KlIcon,
-  KlLink,
-  KlPage,
-  KlSearchField,
-  KlTheme,
-  KlToasts,
-} from '@keel/ui';
+  PL_BREAKPOINTS,
+  PL_DENSITIES,
+  PL_FOUNDATIONS,
+  PL_ICONS,
+  PL_PALETTE,
+  PL_THEMES,
+  PlIcon,
+  PlLink,
+  PlPage,
+  PlSearchField,
+  PlTheme,
+  PlToasts,
+} from '@plyra/ui';
 import { RouterLink } from '@angular/router';
 
 const LABELS: Record<string, string> = {
@@ -31,27 +31,27 @@ const LABELS: Record<string, string> = {
 };
 type Demo = (name: string, value: string) => Record<string, string>;
 const DEMO: Record<string, Demo> = {
-  spacing: (n) => ({ width: `var(--kl-${n})`, height: '0.75rem', background: 'var(--kl-primary)' }),
+  spacing: (n) => ({ width: `var(--pl-${n})`, height: '0.75rem', background: 'var(--pl-primary)' }),
   radius: (n) => ({
     width: '2.5rem',
     height: '2.5rem',
-    border: '2px solid var(--kl-primary)',
-    'border-radius': `var(--kl-${n})`,
+    border: '2px solid var(--pl-primary)',
+    'border-radius': `var(--pl-${n})`,
   }),
   elevation: (n) => ({
     width: '3.5rem',
     height: '2.5rem',
-    background: 'var(--kl-surface-raised)',
-    'box-shadow': `var(--kl-${n})`,
+    background: 'var(--pl-surface-raised)',
+    'box-shadow': `var(--pl-${n})`,
   }),
   opacity: (n) => ({
     width: '2.5rem',
     height: '1.5rem',
-    background: 'var(--kl-primary)',
-    opacity: `var(--kl-${n})`,
+    background: 'var(--pl-primary)',
+    opacity: `var(--pl-${n})`,
   }),
 };
-const copy = (toasts: KlToasts, text: string) =>
+const copy = (toasts: PlToasts, text: string) =>
   navigator.clipboard.writeText(text).then(
     () => toasts.show({ message: `Copied ${text}`, tone: 'success' }),
     () =>
@@ -63,19 +63,19 @@ const copy = (toasts: KlToasts, text: string) =>
 
 @Component({
   selector: 'docs-tokens',
-  imports: [KlPage, KlSearchField, KlLink, RouterLink],
-  template: `<kl-page
+  imports: [PlPage, PlSearchField, PlLink, RouterLink],
+  template: `<pl-page
     heading="Design tokens"
     description="Every value the components use. Choose a name to copy its CSS variable."
     width="wide"
   >
     <div class="docs-filter">
-      <kl-search-field label="Find a token" placeholder="Find a token" [(value)]="query" />
+      <pl-search-field label="Find a token" placeholder="Find a token" [(value)]="query" />
       <p role="status">{{ total() }} tokens</p>
     </div>
     @if (roles().length) {
       <section class="docs-section">
-        <h2 class="kl-h3">Colour roles</h2>
+        <h2 class="pl-h3">Colour roles</h2>
         <p>
           Values for the {{ theme.resolvedMode() }} theme. Change the theme in display settings to
           see the others.
@@ -83,10 +83,10 @@ const copy = (toasts: KlToasts, text: string) =>
         <ul class="docs-swatches">
           @for (r of roles(); track r[0]) {
             <li>
-              <button type="button" (click)="copy('var(--kl-' + r[0] + ')')">
-                <span class="docs-swatch" [style.background]="'var(--kl-' + r[0] + ')'"></span
+              <button type="button" (click)="copy('var(--pl-' + r[0] + ')')">
+                <span class="docs-swatch" [style.background]="'var(--pl-' + r[0] + ')'"></span
                 ><code>{{ r[0] }}</code
-                ><span class="kl-caption">{{ r[1] }}</span>
+                ><span class="pl-caption">{{ r[1] }}</span>
               </button>
             </li>
           }
@@ -95,9 +95,9 @@ const copy = (toasts: KlToasts, text: string) =>
     }
     @for (g of groups(); track g.name) {
       <section class="docs-section" [id]="g.name">
-        <h2 class="kl-h3">{{ g.label }}</h2>
+        <h2 class="pl-h3">{{ g.label }}</h2>
         <div class="docs-scroll" tabindex="0" role="region" [attr.aria-label]="g.label">
-          <table class="kl-table">
+          <table class="pl-table">
             <thead>
               <tr>
                 <th scope="col">Token</th>
@@ -114,9 +114,9 @@ const copy = (toasts: KlToasts, text: string) =>
                     <button
                       type="button"
                       class="docs-copy"
-                      (click)="copy('var(--kl-' + t[0] + ')')"
+                      (click)="copy('var(--pl-' + t[0] + ')')"
                     >
-                      --kl-{{ t[0] }}
+                      --pl-{{ t[0] }}
                     </button>
                   </th>
                   <td>
@@ -125,7 +125,7 @@ const copy = (toasts: KlToasts, text: string) =>
                   @if (!!g.demo) {
                     <td>
                       <span class="docs-shown" [style]="g.demo(t[0], t[1])">{{
-                        g.name === 'typography' ? 'Keel' : ''
+                        g.name === 'typography' ? 'Plyra' : ''
                       }}</span>
                     </td>
                   }
@@ -138,9 +138,9 @@ const copy = (toasts: KlToasts, text: string) =>
     }
     @if (!query()) {
       <section class="docs-section">
-        <h2 class="kl-h3">Density</h2>
+        <h2 class="pl-h3">Density</h2>
         <div class="docs-scroll" tabindex="0" role="region" aria-label="Density">
-          <table class="kl-table">
+          <table class="pl-table">
             <thead>
               <tr>
                 <th scope="col">Token</th>
@@ -153,7 +153,7 @@ const copy = (toasts: KlToasts, text: string) =>
               @for (d of density; track d[0]) {
                 <tr>
                   <th scope="row">
-                    <code>--kl-{{ d[0] }}</code>
+                    <code>--pl-{{ d[0] }}</code>
                   </th>
                   <td>{{ d[1] }}</td>
                   <td>{{ d[2] }}</td>
@@ -165,10 +165,10 @@ const copy = (toasts: KlToasts, text: string) =>
         </div>
       </section>
       <section class="docs-section">
-        <h2 class="kl-h3">Breakpoints</h2>
+        <h2 class="pl-h3">Breakpoints</h2>
         <p>
           CSS cannot read variables in media queries, so these are also exported as
-          <code class="kl-code">KL_BREAKPOINTS</code>.
+          <code class="pl-code">PL_BREAKPOINTS</code>.
         </p>
         <ul>
           @for (b of breakpoints; track b[0]) {
@@ -179,18 +179,18 @@ const copy = (toasts: KlToasts, text: string) =>
         </ul>
       </section>
       <section class="docs-section">
-        <h2 class="kl-h3">Palette</h2>
+        <h2 class="pl-h3">Palette</h2>
         <p>
           The raw colours behind the roles. Use roles in components; see
-          <a klLink routerLink="/guide/theming">Theming</a>.
+          <a plLink routerLink="/guide/theming">Theming</a>.
         </p>
         @for (p of palette; track p.name) {
-          <h3 class="kl-h5">{{ p.name }}</h3>
+          <h3 class="pl-h5">{{ p.name }}</h3>
           <div class="docs-scale">
             @for (s of p.steps; track s[0]) {
               <div>
                 <span class="docs-swatch" [style.background]="s[1]"></span
-                ><span class="kl-caption">{{ s[0] }}</span>
+                ><span class="pl-caption">{{ s[0] }}</span>
               </div>
             }
           </div>
@@ -200,29 +200,29 @@ const copy = (toasts: KlToasts, text: string) =>
     @if (!total()) {
       <p>No token matches “{{ query() }}”.</p>
     }
-  </kl-page>`,
+  </pl-page>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TokensPage {
-  private readonly toasts = inject(KlToasts);
-  protected readonly theme = inject(KlTheme);
+  private readonly toasts = inject(PlToasts);
+  protected readonly theme = inject(PlTheme);
   protected readonly query = signal<string>('');
   private readonly match = (name: string) =>
     name.includes(
       this.query()
         .trim()
         .toLowerCase()
-        .replace(/^--kl-/, ''),
+        .replace(/^--pl-/, ''),
     );
   protected readonly roles = computed(
     () =>
-      Object.entries(KL_THEMES[this.theme.resolvedMode()]).filter(([n]) => this.match(n)) as [
+      Object.entries(PL_THEMES[this.theme.resolvedMode()]).filter(([n]) => this.match(n)) as [
         string,
         string,
       ][],
   );
   protected readonly groups = computed(() =>
-    Object.entries(KL_FOUNDATIONS)
+    Object.entries(PL_FOUNDATIONS)
       .map(([name, values]) => ({
         name,
         label: LABELS[name] ?? name,
@@ -234,20 +234,20 @@ export class TokensPage {
   protected readonly total = computed(
     () => this.roles().length + this.groups().reduce((n, g) => n + g.items.length, 0),
   );
-  protected readonly density = Object.keys(KL_DENSITIES.comfortable).map((k) => [
+  protected readonly density = Object.keys(PL_DENSITIES.comfortable).map((k) => [
     k,
     ...(['compact', 'comfortable', 'spacious'] as const).map(
-      (d) => (KL_DENSITIES[d] as Record<string, string>)[k],
+      (d) => (PL_DENSITIES[d] as Record<string, string>)[k],
     ),
   ]);
-  protected readonly breakpoints = Object.entries(KL_BREAKPOINTS);
-  protected readonly palette = Object.entries(KL_PALETTE).map(([name, steps]) => ({
+  protected readonly breakpoints = Object.entries(PL_BREAKPOINTS);
+  protected readonly palette = Object.entries(PL_PALETTE).map(([name, steps]) => ({
     name,
     steps: Object.entries(steps),
   }));
   protected copy = (text: string) => copy(this.toasts, text);
   private readonly type = (n: string): Record<string, string> => {
-    const v = `var(--kl-${n})`;
+    const v = `var(--pl-${n})`;
     if (n.startsWith('font')) return { 'font-family': v };
     if (n.startsWith('weight')) return { 'font-weight': v };
     if (n.startsWith('leading')) return { 'line-height': v };
@@ -258,21 +258,21 @@ export class TokensPage {
 
 @Component({
   selector: 'docs-icons',
-  imports: [KlPage, KlSearchField, KlIcon],
-  template: `<kl-page
+  imports: [PlPage, PlSearchField, PlIcon],
+  template: `<pl-page
     heading="Icons"
     description="Square-ended line icons on a 24px grid. Choose one to copy its tag."
     width="wide"
   >
     <div class="docs-filter">
-      <kl-search-field label="Find an icon" placeholder="Find an icon" [(value)]="query" />
+      <pl-search-field label="Find an icon" placeholder="Find an icon" [(value)]="query" />
       <p role="status">{{ icons().length }} icons</p>
     </div>
     <ul class="docs-icons">
       @for (i of icons(); track i) {
         <li>
           <button type="button" (click)="copy(i)">
-            <kl-icon [name]="i" size="lg" /><span>{{ i }}</span>
+            <pl-icon [name]="i" size="lg" /><span>{{ i }}</span>
           </button>
         </li>
       }
@@ -280,14 +280,14 @@ export class TokensPage {
     @if (!icons().length) {
       <p>No icon matches “{{ query() }}”.</p>
     }
-  </kl-page>`,
+  </pl-page>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconsPage {
-  private readonly toasts = inject(KlToasts);
+  private readonly toasts = inject(PlToasts);
   protected readonly query = signal<string>('');
   protected readonly icons = computed(() =>
-    Object.keys(KL_ICONS).filter((i) => i.includes(this.query().trim().toLowerCase())),
+    Object.keys(PL_ICONS).filter((i) => i.includes(this.query().trim().toLowerCase())),
   );
-  protected copy = (name: string) => copy(this.toasts, `<kl-icon name="${name}" />`);
+  protected copy = (name: string) => copy(this.toasts, `<pl-icon name="${name}" />`);
 }

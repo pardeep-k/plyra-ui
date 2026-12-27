@@ -1,65 +1,65 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  KlAlert,
-  KlAsyncState,
-  KlAuthLayout,
-  KlBadge,
-  KlBarChart,
-  KlBulkActions,
-  KlButton,
-  KlCard,
-  KlChartContainer,
-  KlCluster,
-  KlColumn,
-  KlCrud,
-  KlCrudForm,
-  KlDashboardWidget,
-  KlDescriptionList,
-  KlDialogs,
-  KlField,
-  KlFileManager,
-  KlFileNode,
-  KlFilterBar,
-  KlGrid,
-  KlInput,
-  KlLink,
-  KlList,
-  KlNotification,
-  KlNotificationCenter,
-  KlPage,
-  KlPasswordField,
-  KlProfile,
-  KlProfileForm,
-  KlRecoveryForm,
-  KlRegisterForm,
-  KlSettingsSection,
-  KlSignInForm,
-  KlSplitLayout,
-  KlStack,
-  KlStat,
-  KlSwitch,
-  KlTimeline,
-  KlToasts,
-  KlToggle,
-  KlWizard,
-  KlWizardStep,
-  KlEmptyState,
-  KlTab,
-  KlTabs,
-} from '@keel/ui';
+  PlAlert,
+  PlAsyncState,
+  PlAuthLayout,
+  PlBadge,
+  PlBarChart,
+  PlBulkActions,
+  PlButton,
+  PlCard,
+  PlChartContainer,
+  PlCluster,
+  PlColumn,
+  PlCrud,
+  PlCrudForm,
+  PlDashboardWidget,
+  PlDescriptionList,
+  PlDialogs,
+  PlField,
+  PlFileManager,
+  PlFileNode,
+  PlFilterBar,
+  PlGrid,
+  PlInput,
+  PlLink,
+  PlList,
+  PlNotification,
+  PlNotificationCenter,
+  PlPage,
+  PlPasswordField,
+  PlProfile,
+  PlProfileForm,
+  PlRecoveryForm,
+  PlRegisterForm,
+  PlSettingsSection,
+  PlSignInForm,
+  PlSplitLayout,
+  PlStack,
+  PlStat,
+  PlSwitch,
+  PlTimeline,
+  PlToasts,
+  PlToggle,
+  PlWizard,
+  PlWizardStep,
+  PlEmptyState,
+  PlTab,
+  PlTabs,
+} from '@plyra/ui';
 
 @Component({
   selector: 'ex-authentication',
-  imports: [KlAuthLayout, KlSignInForm, KlLink],
-  template: `<div style="--kl-auth-height: auto">
-    <kl-auth-layout heading="Sign in">
-      <strong klBrand>Drydock</strong>
-      <kl-sign-in-form [busy]="busy()" [error]="error()" (submitted)="signIn()"
-        ><a klLink href="#recover">Forgot your password?</a></kl-sign-in-form
+  imports: [PlAuthLayout, PlSignInForm, PlLink],
+  template: `<div style="--pl-auth-height: auto">
+    <pl-auth-layout heading="Sign in">
+      <strong plBrand>Drydock</strong>
+      <pl-sign-in-form [busy]="busy()" [error]="error()" (submitted)="signIn()"
+        ><a plLink href="#recover">Forgot your password?</a></pl-sign-in-form
       >
-      <span klAuthFooter>New here? <a klLink href="#register">Create an account</a></span>
-    </kl-auth-layout>
+      <span plAuthFooter>New here? <a plLink href="#register">Create an account</a></span>
+    </pl-auth-layout>
   </div>`,
 })
 export class ExAuthentication {
@@ -77,17 +77,17 @@ export class ExAuthentication {
 
 @Component({
   selector: 'ex-registration',
-  imports: [KlAuthLayout, KlRegisterForm, KlAlert],
-  template: `<div style="--kl-auth-height: auto">
-    <kl-auth-layout heading="Create your account">
+  imports: [PlAuthLayout, PlRegisterForm, PlAlert],
+  template: `<div style="--pl-auth-height: auto">
+    <pl-auth-layout heading="Create your account">
       @if (name()) {
-        <kl-alert tone="success" live
-          >Welcome, {{ name() }}. Check your email to confirm it.</kl-alert
+        <pl-alert tone="success" live
+          >Welcome, {{ name() }}. Check your email to confirm it.</pl-alert
         >
       } @else {
-        <kl-register-form (submitted)="name.set($event.name)" />
+        <pl-register-form (submitted)="name.set($event.name)" />
       }
-    </kl-auth-layout>
+    </pl-auth-layout>
   </div>`,
 })
 export class ExRegistration {
@@ -96,10 +96,10 @@ export class ExRegistration {
 
 @Component({
   selector: 'ex-password-field',
-  imports: [KlField, KlPasswordField],
-  template: `<kl-field label="New password" hint="At least 12 characters"
-    ><kl-password-field create [(value)]="password"
-  /></kl-field>`,
+  imports: [PlField, PlPasswordField],
+  template: `<pl-field label="New password" hint="At least 12 characters"
+    ><pl-password-field create [(value)]="password"
+  /></pl-field>`,
 })
 export class ExPasswordField {
   password = signal('');
@@ -107,14 +107,14 @@ export class ExPasswordField {
 
 @Component({
   selector: 'ex-recovery',
-  imports: [KlAuthLayout, KlRecoveryForm],
-  template: `<div style="--kl-auth-height: auto">
-    <kl-auth-layout heading="Reset your password"
-      ><kl-recovery-form
+  imports: [PlAuthLayout, PlRecoveryForm],
+  template: `<div style="--pl-auth-height: auto">
+    <pl-auth-layout heading="Reset your password"
+      ><pl-recovery-form
         [step]="step()"
         (codeRequested)="step.set('code')"
         (submitted)="step.set('done')"
-    /></kl-auth-layout>
+    /></pl-auth-layout>
   </div>`,
 })
 export class ExRecovery {
@@ -123,18 +123,18 @@ export class ExRecovery {
 
 @Component({
   selector: 'ex-profile',
-  imports: [KlProfileForm],
-  template: `<kl-profile-form [profile]="profile()" [saving]="saving()" (saved)="save($event)" />`,
+  imports: [PlProfileForm],
+  template: `<pl-profile-form [profile]="profile()" [saving]="saving()" (saved)="save($event)" />`,
 })
 export class ExProfile {
-  profile = signal<KlProfile>({
+  profile = signal<PlProfile>({
     name: 'Noor Haddad',
     email: 'noor@drydock.example',
     title: 'Welding lead',
   });
   saving = signal(false);
-  toasts = inject(KlToasts);
-  save(next: KlProfile) {
+  toasts = inject(PlToasts);
+  save(next: PlProfile) {
     this.saving.set(true);
     setTimeout(() => {
       this.profile.set(next);
@@ -146,16 +146,16 @@ export class ExProfile {
 
 @Component({
   selector: 'ex-settings',
-  imports: [KlSettingsSection, KlSwitch],
-  template: `<kl-settings-section
+  imports: [PlSettingsSection, PlSwitch],
+  template: `<pl-settings-section
     heading="Alerts"
     description="Choose what reaches your phone."
     [dirty]="now() !== was()"
     (saved)="was.set(now())"
     (discarded)="now.set(was())"
   >
-    <kl-switch reverse [(value)]="now" hint="Wind above 25 knots">Gale warnings</kl-switch>
-  </kl-settings-section>`,
+    <pl-switch reverse [(value)]="now" hint="Wind above 25 knots">Gale warnings</pl-switch>
+  </pl-settings-section>`,
 })
 export class ExSettings {
   was = signal(true);
@@ -164,9 +164,9 @@ export class ExSettings {
 
 @Component({
   selector: 'ex-search-filter',
-  imports: [KlFilterBar, KlInput, KlList, KlStack],
-  template: `<div klStack gap="2">
-    <kl-filter-bar
+  imports: [PlFilterBar, PlInput, PlList, PlStack],
+  template: `<div plStack gap="2">
+    <pl-filter-bar
       searchLabel="Search parts"
       [(query)]="query"
       [count]="found().length"
@@ -175,7 +175,7 @@ export class ExSettings {
       (cleared)="bay.set('')"
     >
       <select
-        klInput
+        plInput
         style="inline-size: auto"
         aria-label="Bay"
         [value]="bay()"
@@ -185,8 +185,8 @@ export class ExSettings {
         <option value="1">Bay 1</option>
         <option value="2">Bay 2</option>
       </select>
-    </kl-filter-bar>
-    <kl-list label="Parts" [items]="found()" />
+    </pl-filter-bar>
+    <pl-list label="Parts" [items]="found()" />
   </div>`,
 })
 export class ExSearchFilter {
@@ -207,12 +207,12 @@ export class ExSearchFilter {
 
 @Component({
   selector: 'ex-bulk-actions',
-  imports: [KlBulkActions, KlButton, KlStack],
-  template: `<div klStack>
-    <button klButton (click)="count.set(3)">Select three rows</button
-    ><kl-bulk-actions [count]="count()" (cleared)="count.set(0)"
-      ><button klButton size="sm">Assign</button
-      ><button klButton size="sm" tone="danger">Delete</button></kl-bulk-actions
+  imports: [PlBulkActions, PlButton, PlStack],
+  template: `<div plStack>
+    <button plButton (click)="count.set(3)">Select three rows</button
+    ><pl-bulk-actions [count]="count()" (cleared)="count.set(0)"
+      ><button plButton size="sm">Assign</button
+      ><button plButton size="sm" tone="danger">Delete</button></pl-bulk-actions
     >
   </div>`,
 })
@@ -224,33 +224,33 @@ export class ExBulkActions {
   selector: 'ex-wizard',
   imports: [
     ReactiveFormsModule,
-    KlWizard,
-    KlWizardStep,
-    KlField,
-    KlInput,
-    KlDescriptionList,
-    KlAlert,
+    PlWizard,
+    PlWizardStep,
+    PlField,
+    PlInput,
+    PlDescriptionList,
+    PlAlert,
   ],
   template: `@if (done()) {
-      <kl-alert tone="success" live>Dock booked for {{ form.value.vessel }}.</kl-alert>
+      <pl-alert tone="success" live>Dock booked for {{ form.value.vessel }}.</pl-alert>
     } @else {
-      <kl-wizard label="Book a dock" finishLabel="Book dock" (finished)="done.set(true)">
-        <ng-template klWizardStep="Vessel" [control]="form.controls.vessel"
-          ><kl-field label="Vessel name"
-            ><input klInput [formControl]="form.controls.vessel" /></kl-field
+      <pl-wizard label="Book a dock" finishLabel="Book dock" (finished)="done.set(true)">
+        <ng-template plWizardStep="Vessel" [control]="form.controls.vessel"
+          ><pl-field label="Vessel name"
+            ><input plInput [formControl]="form.controls.vessel" /></pl-field
         ></ng-template>
-        <ng-template klWizardStep="Notes" optional
-          ><kl-field label="Notes for the yard" optional>
-            <textarea klInput [formControl]="form.controls.notes"></textarea></kl-field
+        <ng-template plWizardStep="Notes" optional
+          ><pl-field label="Notes for the yard" optional>
+            <textarea plInput [formControl]="form.controls.notes"></textarea></pl-field
         ></ng-template>
-        <ng-template klWizardStep="Review"
-          ><kl-description-list
+        <ng-template plWizardStep="Review"
+          ><pl-description-list
             [items]="[
               { term: 'Vessel', detail: form.value.vessel ?? '' },
               { term: 'Notes', detail: form.value.notes ?? '' },
             ]"
         /></ng-template>
-      </kl-wizard>
+      </pl-wizard>
     }`,
 })
 export class ExWizard {
@@ -263,9 +263,9 @@ export class ExWizard {
 
 @Component({
   selector: 'ex-dashboard',
-  imports: [KlDashboardWidget, KlStat, KlGrid, KlStack, KlToggle, KlBarChart, KlChartContainer],
-  template: `<div klStack>
-    <kl-toggle
+  imports: [PlDashboardWidget, PlStat, PlGrid, PlStack, PlToggle, PlBarChart, PlChartContainer],
+  template: `<div plStack>
+    <pl-toggle
       label="Period"
       [options]="[
         { value: 'week', label: 'Week' },
@@ -273,29 +273,29 @@ export class ExWizard {
       ]"
       [(value)]="period"
     />
-    <div klGrid minColumn="11rem">
-      <kl-dashboard-widget heading="Docks"
-        ><kl-stat label="In use" [value]="5" unit="of 6"
-      /></kl-dashboard-widget>
-      <kl-dashboard-widget heading="Hours"
-        ><kl-stat label="Worked" [value]="period() === 'week' ? 412 : 1684"
-      /></kl-dashboard-widget>
-      <kl-dashboard-widget heading="Late orders"
-        ><kl-stat label="Past due" [value]="2" change="1 fewer" direction="down" tone="success"
-      /></kl-dashboard-widget>
+    <div plGrid minColumn="11rem">
+      <pl-dashboard-widget heading="Docks"
+        ><pl-stat label="In use" [value]="5" unit="of 6"
+      /></pl-dashboard-widget>
+      <pl-dashboard-widget heading="Hours"
+        ><pl-stat label="Worked" [value]="period() === 'week' ? 412 : 1684"
+      /></pl-dashboard-widget>
+      <pl-dashboard-widget heading="Late orders"
+        ><pl-stat label="Past due" [value]="2" change="1 fewer" direction="down" tone="success"
+      /></pl-dashboard-widget>
     </div>
-    <kl-dashboard-widget heading="Workload"
-      ><kl-chart-container
+    <pl-dashboard-widget heading="Workload"
+      ><pl-chart-container
         heading="Hours by day"
         categoryLabel="Day"
         [categories]="days"
         [series]="series"
-        ><kl-bar-chart
+        ><pl-bar-chart
           label="Hours by day"
           [height]="180"
           [categories]="days"
-          [series]="series" /></kl-chart-container
-    ></kl-dashboard-widget>
+          [series]="series" /></pl-chart-container
+    ></pl-dashboard-widget>
   </div>`,
 })
 export class ExDashboard {
@@ -307,42 +307,42 @@ export class ExDashboard {
 @Component({
   selector: 'ex-detail-page',
   imports: [
-    KlPage,
-    KlButton,
-    KlBadge,
-    KlTabs,
-    KlTab,
-    KlSplitLayout,
-    KlDescriptionList,
-    KlTimeline,
-    KlCard,
+    PlPage,
+    PlButton,
+    PlBadge,
+    PlTabs,
+    PlTab,
+    PlSplitLayout,
+    PlDescriptionList,
+    PlTimeline,
+    PlCard,
   ],
-  template: `<kl-page heading="WO-1184" description="Calypso, Dock 2" width="full">
-    <ng-container klPageActions
-      ><button klButton>Edit</button
-      ><button klButton variant="solid" tone="primary">Complete</button></ng-container
+  template: `<pl-page heading="WO-1184" description="Calypso, Dock 2" width="full">
+    <ng-container plPageActions
+      ><button plButton>Edit</button
+      ><button plButton variant="solid" tone="primary">Complete</button></ng-container
     >
-    <kl-split-layout side="end" asideWidth="14rem">
-      <kl-card klAside heading="Details"
-        ><kl-description-list
+    <pl-split-layout side="end" asideWidth="14rem">
+      <pl-card plAside heading="Details"
+        ><pl-description-list
           layout="stacked"
           [items]="[
             { term: 'Hours', detail: '146' },
             { term: 'Lead', detail: 'Noor Haddad' },
           ]"
-        /><span klBadge="primary">In dock</span></kl-card
+        /><span plBadge="primary">In dock</span></pl-card
       >
-      <kl-tabs label="Order"
-        ><kl-tab label="Scope">Blast, prime and recoat below the waterline.</kl-tab
-        ><kl-tab label="Activity"
-          ><kl-timeline
+      <pl-tabs label="Order"
+        ><pl-tab label="Scope">Blast, prime and recoat below the waterline.</pl-tab
+        ><pl-tab label="Activity"
+          ><pl-timeline
             [events]="[
               { title: 'Priming started', at: '9 March' },
               { title: 'Hauled out', at: '2 March' },
-            ]" /></kl-tab
-      ></kl-tabs>
-    </kl-split-layout>
-  </kl-page>`,
+            ]" /></pl-tab
+      ></pl-tabs>
+    </pl-split-layout>
+  </pl-page>`,
 })
 export class ExDetailPage {}
 
@@ -353,8 +353,8 @@ interface Vessel {
 }
 @Component({
   selector: 'ex-crud',
-  imports: [ReactiveFormsModule, KlCrud, KlCrudForm, KlField, KlInput],
-  template: `<kl-crud
+  imports: [ReactiveFormsModule, PlCrud, PlCrudForm, PlField, PlInput],
+  template: `<pl-crud
     noun="vessel"
     plural="vessels"
     [rows]="rows()"
@@ -367,14 +367,14 @@ interface Vessel {
     (saved)="save($event)"
     (deleted)="remove($event)"
   >
-    <ng-template klCrudForm
-      ><form class="kl-form" [formGroup]="form">
-        <kl-field label="Name"><input klInput formControlName="name" /></kl-field
-        ><kl-field label="Length in metres"
-          ><input klInput type="number" formControlName="length"
-        /></kl-field></form
+    <ng-template plCrudForm
+      ><form class="pl-form" [formGroup]="form">
+        <pl-field label="Name"><input plInput formControlName="name" /></pl-field
+        ><pl-field label="Length in metres"
+          ><input plInput type="number" formControlName="length"
+        /></pl-field></form
     ></ng-template>
-  </kl-crud>`,
+  </pl-crud>`,
 })
 export class ExCrud {
   rows = signal<Vessel[]>(
@@ -384,7 +384,7 @@ export class ExCrud {
       length: 18 + i * 7,
     })),
   );
-  columns: KlColumn<Vessel>[] = [
+  columns: PlColumn<Vessel>[] = [
     { key: 'name', header: 'Name', sortable: true },
     { key: 'length', header: 'Length', align: 'end', sortable: true },
   ];
@@ -416,16 +416,16 @@ export class ExCrud {
 
 @Component({
   selector: 'ex-notifications',
-  imports: [KlNotificationCenter, KlButton, KlCluster],
-  template: `<div klCluster>
-    <kl-notification-center [(items)]="items" /><button klButton (click)="arrive()">
+  imports: [PlNotificationCenter, PlButton, PlCluster],
+  template: `<div plCluster>
+    <pl-notification-center [(items)]="items" /><button plButton (click)="arrive()">
       Simulate a message
     </button>
   </div>`,
 })
 export class ExNotifications {
-  toasts = inject(KlToasts);
-  items = signal<KlNotification[]>([]);
+  toasts = inject(PlToasts);
+  items = signal<PlNotification[]>([]);
   arrive() {
     this.items.update((all) => [
       { id: String(all.length), title: 'Dock 2 is free', at: new Date(), tone: 'success' },
@@ -437,13 +437,13 @@ export class ExNotifications {
 
 @Component({
   selector: 'ex-empty-states',
-  imports: [KlEmptyState, KlButton, KlGrid],
-  template: `<div klGrid minColumn="15rem">
-    <kl-empty-state heading="No vessels yet" message="Add the first one to start planning."
-      ><button klButton variant="solid" tone="primary">Add vessel</button></kl-empty-state
+  imports: [PlEmptyState, PlButton, PlGrid],
+  template: `<div plGrid minColumn="15rem">
+    <pl-empty-state heading="No vessels yet" message="Add the first one to start planning."
+      ><button plButton variant="solid" tone="primary">Add vessel</button></pl-empty-state
     >
-    <kl-empty-state icon="search" heading="No vessels match" message="Try fewer filters."
-      ><button klButton>Clear filters</button></kl-empty-state
+    <pl-empty-state icon="search" heading="No vessels match" message="Try fewer filters."
+      ><button plButton>Clear filters</button></pl-empty-state
     >
   </div>`,
 })
@@ -451,13 +451,13 @@ export class ExEmptyStates {}
 
 @Component({
   selector: 'ex-error-states',
-  imports: [KlAsyncState, KlList],
-  template: `<kl-async-state
+  imports: [PlAsyncState, PlList],
+  template: `<pl-async-state
     [state]="state()"
     errorHeading="Tides could not be loaded"
     (retry)="retry()"
-    ><kl-list label="Tides" [items]="[{ id: '1', title: 'High water 10:31' }]"
-  /></kl-async-state>`,
+    ><pl-list label="Tides" [items]="[{ id: '1', title: 'High water 10:31' }]"
+  /></pl-async-state>`,
 })
 export class ExErrorStates {
   state = signal<'error' | 'loading' | 'ready'>('error');
@@ -469,16 +469,16 @@ export class ExErrorStates {
 
 @Component({
   selector: 'ex-loading-states',
-  imports: [KlAsyncState, KlButton, KlStack, KlDescriptionList],
-  template: `<div klStack>
-    <button klButton (click)="load()">Reload</button
-    ><kl-async-state [state]="state()" loadingText="Loading vessel"
-      ><kl-description-list
+  imports: [PlAsyncState, PlButton, PlStack, PlDescriptionList],
+  template: `<div plStack>
+    <button plButton (click)="load()">Reload</button
+    ><pl-async-state [state]="state()" loadingText="Loading vessel"
+      ><pl-description-list
         [items]="[
           { term: 'Vessel', detail: 'Calypso' },
           { term: 'Dock', detail: 'Dock 2' },
         ]"
-    /></kl-async-state>
+    /></pl-async-state>
   </div>`,
 })
 export class ExLoadingStates {
@@ -491,16 +491,16 @@ export class ExLoadingStates {
 
 @Component({
   selector: 'ex-confirmation',
-  imports: [KlButton, KlCluster],
-  template: `<div klCluster>
-      <button klButton (click)="archive()">Archive</button
-      ><button klButton tone="danger" (click)="remove()">Delete</button>
+  imports: [PlButton, PlCluster],
+  template: `<div plCluster>
+      <button plButton (click)="archive()">Archive</button
+      ><button plButton tone="danger" (click)="remove()">Delete</button>
     </div>
     <p role="status">{{ result() }}</p>`,
 })
 export class ExConfirmation {
-  dialogs = inject(KlDialogs);
-  toasts = inject(KlToasts);
+  dialogs = inject(PlDialogs);
+  toasts = inject(PlToasts);
   result = signal('');
   archive() {
     this.result.set('Archived');
@@ -523,11 +523,11 @@ export class ExConfirmation {
 
 @Component({
   selector: 'ex-file-management',
-  imports: [KlFileManager],
-  template: `<kl-file-manager [root]="root()" accept=".pdf,image/*" (added)="add($event)" />`,
+  imports: [PlFileManager],
+  template: `<pl-file-manager [root]="root()" accept=".pdf,image/*" (added)="add($event)" />`,
 })
 export class ExFileManagement {
-  root = signal<KlFileNode>({
+  root = signal<PlFileNode>({
     id: 'root',
     name: 'Calypso',
     kind: 'folder',
@@ -537,7 +537,7 @@ export class ExFileManagement {
     ],
   });
   add({ folderId, files }: { folderId: string; files: File[] }) {
-    const put = (node: KlFileNode): KlFileNode => ({
+    const put = (node: PlFileNode): PlFileNode => ({
       ...node,
       children: node.children && [
         ...node.children.map(put),
@@ -558,19 +558,19 @@ export class ExFileManagement {
 
 @Component({
   selector: 'ex-multi-step',
-  imports: [ReactiveFormsModule, KlWizard, KlWizardStep, KlField, KlInput, KlAlert],
-  template: `<kl-wizard label="Register a yard" finishLabel="Register" (finished)="sent.set(true)">
-      <ng-template klWizardStep="Yard" description="Name and place" [control]="yard"
-        ><form class="kl-form" [formGroup]="yard">
-          <kl-field label="Yard name"><input klInput formControlName="name" /></kl-field
-          ><kl-field label="Town"><input klInput formControlName="town" /></kl-field></form
+  imports: [ReactiveFormsModule, PlWizard, PlWizardStep, PlField, PlInput, PlAlert],
+  template: `<pl-wizard label="Register a yard" finishLabel="Register" (finished)="sent.set(true)">
+      <ng-template plWizardStep="Yard" description="Name and place" [control]="yard"
+        ><form class="pl-form" [formGroup]="yard">
+          <pl-field label="Yard name"><input plInput formControlName="name" /></pl-field
+          ><pl-field label="Town"><input plInput formControlName="town" /></pl-field></form
       ></ng-template>
-      <ng-template klWizardStep="Contact" [control]="contact"
-        ><kl-field label="Email"><input klInput type="email" [formControl]="contact" /></kl-field
+      <ng-template plWizardStep="Contact" [control]="contact"
+        ><pl-field label="Email"><input plInput type="email" [formControl]="contact" /></pl-field
       ></ng-template>
-    </kl-wizard>
+    </pl-wizard>
     @if (sent()) {
-      <kl-alert tone="success" live>{{ yard.value.name }} is registered.</kl-alert>
+      <pl-alert tone="success" live>{{ yard.value.name }} is registered.</pl-alert>
     }`,
 })
 export class ExMultiStep {

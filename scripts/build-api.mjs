@@ -4,7 +4,7 @@ import ts from 'typescript';
 import { formatWrites } from './format.mjs';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
-const LIB = 'projects/keel/src/lib';
+const LIB = 'projects/plyra/src/lib';
 const parse = (file) =>
   ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
 const doc = (node) =>
@@ -160,7 +160,7 @@ for (const f of readdirSync(EX).filter((f) => f.endsWith('.ts') && f !== 'index.
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const inline = (s) =>
   esc(s)
-    .replace(/`([^`]+)`/g, '<code class="kl-code">$1</code>')
+    .replace(/`([^`]+)`/g, '<code class="pl-code">$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 const slug = (s) =>
@@ -201,7 +201,7 @@ function markdown(text) {
           .split(/(?<!\\)\|/)
           .map((c) => inline(c.trim().replaceAll('\\|', '|')));
       out.push(
-        `<table class="kl-table"><thead><tr>${cells(rows[0])
+        `<table class="pl-table"><thead><tr>${cells(rows[0])
           .map((c) => `<th scope="col">${c}</th>`)
           .join('')}</tr></thead><tbody>${rows
           .slice(2)

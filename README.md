@@ -1,4 +1,4 @@
-# Keel design system
+# Plyra design system
 
 An Angular 21 design system: tokens, accessible components, layouts and patterns, with a documentation site and a playground. Its only UI dependency is Angular CDK.
 
@@ -14,7 +14,7 @@ npm start            # documentation and playground on http://localhost:4300
 | Command              | Does                                                                              |
 | -------------------- | --------------------------------------------------------------------------------- |
 | `npm run generate`   | Builds tokens, API data and guides                                                |
-| `npm run build`      | Builds the library to `dist/keel` and the site to `dist/docs`                     |
+| `npm run build`      | Builds the library to `dist/plyra` and the site to `dist/docs`                    |
 | `npm run typecheck`  | Checks types and templates                                                        |
 | `npm run check:css`  | Finds raw colours and unknown tokens                                              |
 | `npm run check:docs` | Finds components without complete documentation, and updates the checklist        |

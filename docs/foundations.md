@@ -1,10 +1,10 @@
 # Foundations
 
-Foundations are the decisions behind every component. Their values are [design tokens](/tokens): CSS variables that start with `--kl-`.
+Foundations are the decisions behind every component. Their values are [design tokens](/tokens): CSS variables that start with `--pl-`.
 
 ## Colour
 
-Components use **roles**, such as `--kl-surface` or `--kl-primary`, never raw palette colours. A theme gives each role a value, which is how one component works in light, dark and high contrast.
+Components use **roles**, such as `--pl-surface` or `--pl-primary`, never raw palette colours. A theme gives each role a value, which is how one component works in light, dark and high contrast.
 
 | Group    | Roles                                                                                     | Use                                                                       |
 | -------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -16,16 +16,16 @@ Components use **roles**, such as `--kl-surface` or `--kl-primary`, never raw pa
 | States   | `state-hover`, `state-active`, `state-selected`, `state-disabled`                         | Rows, menu items and quiet buttons                                        |
 | Charts   | `chart-1` to `chart-6`                                                                    | Series, always in this order                                              |
 
-Use `--kl-on-primary` for text on `--kl-primary`, and `--kl-primary-fg` for primary coloured text on a surface.
+Use `--pl-on-primary` for text on `--pl-primary`, and `--pl-primary-fg` for primary coloured text on a surface.
 
 ## Typography
 
 Archivo at normal width sets all working text. Headings use its wider cut. Body text is 14px; form text is at least 16px on touch screens, so phones do not zoom in.
 
-- `kl-display-1` and `kl-display-2` for landing pages
-- `kl-h1` to `kl-h6` for headings; choose the element by outline, and the class by size
-- `kl-body-lg`, `kl-body`, `kl-body-sm`, `kl-caption`, `kl-overline`, `kl-code`
-- `kl-prose` around formatted text, such as an article
+- `pl-display-1` and `pl-display-2` for landing pages
+- `pl-h1` to `pl-h6` for headings; choose the element by outline, and the class by size
+- `pl-body-lg`, `pl-body`, `pl-body-sm`, `pl-caption`, `pl-overline`, `pl-code`
+- `pl-prose` around formatted text, such as an article
 
 ## Spacing
 
@@ -37,7 +37,7 @@ Controls have three heights that follow the density setting. Every target is at 
 
 ## Radius and borders
 
-Corners are soft: 10px on controls and 14px on cards. Small parts, such as checkboxes, use less. Borders are 1px. The keel line is 3px.
+Corners are soft: 10px on controls and 14px on cards. Small parts, such as checkboxes, use less. Borders are 1px. The ply line is 3px.
 
 ## Elevation
 
@@ -57,4 +57,4 @@ Motion shows where something came from. Small changes take 120ms, panels 280ms. 
 
 ## Icons
 
-[Icons](/icons) are 24px line drawings with square ends. Add your own with `provideKlIcons`.
+[Icons](/icons) are 24px line drawings with square ends. Add your own with `providePlIcons`.

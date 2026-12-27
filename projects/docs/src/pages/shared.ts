@@ -17,7 +17,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { KL_ICONS, KlButton, KlCodeBlock } from '@keel/ui';
+import { PL_ICONS, PlButton, PlCodeBlock } from '@plyra/ui';
 import { API, ApiEntry, ApiMember } from '../generated/api';
 import { SOURCES } from '../generated/sources';
 import { Play } from '../play';
@@ -26,7 +26,7 @@ export type Control = ApiMember & { control: 'select' | 'switch' | 'number' | 't
 const NAMED: [RegExp, Control['control']][] = [
   [/^boolean$/, 'switch'],
   [/^number$/, 'number'],
-  [/^(string|string \| number|KlIconName)$/, 'text'],
+  [/^(string|string \| number|PlIconName)$/, 'text'],
 ];
 /** The inputs a person can change with a simple control. */
 export function controlsOf(entry: ApiEntry | undefined, play: Play | undefined): Control[] {
@@ -37,8 +37,8 @@ export function controlsOf(entry: ApiEntry | undefined, play: Play | undefined):
   return entry.members
     .filter((m) => m.kind !== 'output' && known.has(m.name) && !['id', 'mainId'].includes(m.name))
     .flatMap((m) => {
-      if (m.type === 'KlIconName')
-        return [{ ...m, control: 'select' as const, values: Object.keys(KL_ICONS) }];
+      if (m.type === 'PlIconName')
+        return [{ ...m, control: 'select' as const, values: Object.keys(PL_ICONS) }];
       if (m.values) return [{ ...m, control: 'select' as const }];
       const found = NAMED.find(([test]) => test.test(m.type));
       return found ? [{ ...m, control: found[1] }] : [];
@@ -93,7 +93,7 @@ export function codeFor(
       ? `<${tag}\n  ${parts.join('\n  ')}\n`
       : `<${[tag, ...parts].join(' ')}`;
   const html =
-    play.text || (tag !== 'input' && !tag.startsWith('kl-'))
+    play.text || (tag !== 'input' && !tag.startsWith('pl-'))
       ? `${open}>${play.text ?? '…'}</${tag}>`
       : `${open}${open.endsWith('\n') ? '' : ' '}/>`;
   return data.length
@@ -173,11 +173,11 @@ export class Mount implements OnDestroy {
 /** A live example with its source. */
 @Component({
   selector: 'docs-example',
-  imports: [NgComponentOutlet, KlCodeBlock, KlButton],
+  imports: [NgComponentOutlet, PlCodeBlock, PlButton],
   template: `<div class="docs-stage"><ng-container [ngComponentOutlet]="example()" /></div>
     <div class="docs-example-bar">
       <button
-        klButton
+        plButton
         size="sm"
         variant="ghost"
         [attr.aria-expanded]="open()"
@@ -187,7 +187,7 @@ export class Mount implements OnDestroy {
       </button>
     </div>
     @if (open()) {
-      <kl-code-block [code]="source()" language="typescript" label="Example code" />
+      <pl-code-block [code]="source()" language="typescript" label="Example code" />
     }`,
   host: { class: 'docs-example' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -205,17 +205,17 @@ export class Example {
 /** Inputs, models and outputs of one class. */
 @Component({
   selector: 'docs-api',
-  imports: [KlCodeBlock],
+  imports: [PlCodeBlock],
   template: `@let e = entry();
-    <h3 class="kl-h4">{{ e.name }}</h3>
+    <h3 class="pl-h4">{{ e.name }}</h3>
     <p>
-      {{ e.doc }} <br /><span class="kl-caption"
-        >Selector: <code class="kl-code">{{ e.selector }}</code></span
+      {{ e.doc }} <br /><span class="pl-caption"
+        >Selector: <code class="pl-code">{{ e.selector }}</code></span
       >
     </p>
     @if (e.members.length) {
       <div class="docs-scroll" tabindex="0" role="region" [attr.aria-label]="e.name + ' API'">
-        <table class="kl-table">
+        <table class="pl-table">
           <thead>
             <tr>
               <th scope="col">Name</th>
@@ -228,7 +228,7 @@ export class Example {
             @for (m of e.members; track m.name) {
               <tr>
                 <th scope="row">
-                  <code class="kl-code">{{
+                  <code class="pl-code">{{
                     m.kind === 'output'
                       ? '(' + m.name + ')'
                       : m.kind === 'model'
@@ -243,7 +243,7 @@ export class Example {
                   @if (m.required) {
                     Required
                   } @else if (m.default && !m.default.includes('this.')) {
-                    <code class="kl-code">{{ m.default }}</code>
+                    <code class="pl-code">{{ m.default }}</code>
                   } @else {
                     –
                   }
@@ -258,7 +258,7 @@ export class Example {
       <p>It has no inputs or outputs.</p>
     }
     @for (type of e.types; track type) {
-      <kl-code-block [code]="type" language="typescript" [label]="e.name + ' types'" />
+      <pl-code-block [code]="type" language="typescript" [label]="e.name + ' types'" />
     }`,
   host: { class: 'docs-api' },
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { DomSanitizer, Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
@@ -41,6 +42,9 @@ export class GuidePage {
   readonly name = input.required<string>();
   private readonly sanitizer = inject(DomSanitizer);
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
+  /** Where the site is served from: `/`, or a folder such as `/plyra-ui/` on GitHub Pages. */
+  private readonly base = this.location.prepareExternalUrl('/');
   // The HTML is built from this repository's own Markdown, never from user input.
   protected readonly guide = computed(() => {
     const g = GUIDES[this.name()];
@@ -49,7 +53,11 @@ export class GuidePage {
         title: g.title,
         blocks: g.blocks.map((b) => ({
           ...b,
-          html: b.html && this.sanitizer.bypassSecurityTrustHtml(b.html),
+          html:
+            b.html &&
+            this.sanitizer.bypassSecurityTrustHtml(
+              b.html.replaceAll('href="/', `href="${this.base}`),
+            ),
         })),
       }
     );
@@ -60,8 +68,8 @@ export class GuidePage {
   }
   protected follow(event: MouseEvent): void {
     const href = (event.target as Element).closest('a')?.getAttribute('href');
-    if (!href?.startsWith('/') || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!href?.startsWith(this.base) || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    void this.router.navigateByUrl(href);
+    void this.router.navigateByUrl(this.location.normalize(href));
   }
 }

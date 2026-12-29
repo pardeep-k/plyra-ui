@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import {
   NavigationEnd,
   Router,
+  RouterLink,
   RouterOutlet,
   Routes,
   provideRouter,
@@ -169,6 +170,7 @@ const routes: Routes = [
 @Component({
   selector: 'docs-root',
   imports: [
+    RouterLink,
     RouterOutlet,
     PlAppShell,
     PlNavbar,
@@ -190,7 +192,7 @@ const routes: Routes = [
         [menuOpen]="shell.navOpen()"
         (menuToggle)="shell.toggleNav()"
       >
-        <a plBrand class="docs-brand" href="/" (click)="$event.preventDefault(); go('/')"
+        <a plBrand class="docs-brand" routerLink="/"
           ><svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 1l10 5-10 5L2 6zM2 9.5l10 5 10-5V12l-10 5-10-5zM2 15.5l10 5 10-5V18l-10 5-10-5z"

@@ -268,6 +268,7 @@ pl-split-layout + .docs-section {
 }
 .docs-guide {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--pl-space-4);
   max-inline-size: 48rem;
 }

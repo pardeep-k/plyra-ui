@@ -1,9 +1,10 @@
 name: CI
 
-# Runs on pull requests. The docs workflow also calls it, so main is tested before it is published.
+# Runs on pull requests and on main. Vercel publishes the docs (see vercel.json).
 on:
   pull_request:
-  workflow_call:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

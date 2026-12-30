@@ -1,9 +1,28 @@
 {
   "name": "@plyra/ui",
   "version": "1.0.0",
-  "private": true,
   "license": "MIT",
   "description": "Plyra design system for Angular.",
+  "author": "Pardeep K",
+  "homepage": "https://plyra-ui.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pardeep-k/plyra-ui.git",
+    "directory": "projects/plyra"
+  },
+  "bugs": "https://github.com/pardeep-k/plyra-ui/issues",
+  "keywords": [
+    "angular",
+    "design-system",
+    "components",
+    "ui",
+    "accessibility",
+    "design-tokens",
+    "theming"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "**/*.css"
   ],

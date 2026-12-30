@@ -2,9 +2,11 @@
 
 Changes are listed for people who upgrade. Versions follow the policy in the [contribution guidelines](/guide/contributing).
 
-## Unreleased
+## 1.0.0
 
-The design system is now called Plyra. It was called Keel. To upgrade, change these names:
+The first version on npm, as `@plyra/ui`.
+
+The design system is now called Plyra. It was called Keel. If you used a build of Keel, change these names:
 
 - The package `@keel/ui` is now `@plyra/ui`, and `styles/keel.css` is now `styles/plyra.css`.
 - `provideKeel` is now `providePlyra`.
@@ -13,9 +15,7 @@ The design system is now called Plyra. It was called Keel. To upgrade, change th
 - The token `--kl-keel-line` is now `--pl-ply-line`.
 - A saved theme choice is stored under a new key, so people choose it once more.
 
-## 1.0.0 (27 December 2026)
-
-The first version.
+It includes:
 
 - Tokens for colour, type, space, size, shape, elevation, layers, motion and density, as CSS, JSON and TypeScript.
 - A white default theme with near-black main buttons, plus dark and high contrast themes and three densities.

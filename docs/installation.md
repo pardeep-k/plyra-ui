@@ -4,21 +4,9 @@ Plyra needs Angular 21.2 or later. It uses Angular CDK for overlays and focus ha
 
 ## Get the package
 
-Plyra is not on the public npm registry. Build it from this repository, then install the packed file.
-
 ```bash
-npm ci
-npm run build:lib
-npm pack ./dist/plyra --pack-destination ./dist
+npm install @plyra/ui @angular/cdk@21
 ```
-
-In your application:
-
-```bash
-npm install /path/to/plyra/dist/plyra-ui-1.0.0.tgz @angular/cdk@21
-```
-
-To share it with a team, publish the same file to your own registry.
 
 ## Add the stylesheet
 

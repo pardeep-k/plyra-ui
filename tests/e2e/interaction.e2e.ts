@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { Locator, Page, expect, test } from '@playwright/test';
+import { settle } from './settle';
 
 /** Opens a component page and returns its first live example. */
 async function open(page: Page, slug: string): Promise<Locator> {
@@ -9,6 +10,7 @@ async function open(page: Page, slug: string): Promise<Locator> {
   return stage;
 }
 const passes = async (page: Page) => {
+  await settle(page);
   // The focus-trap anchors of Angular CDK are focusable on purpose; they only pass focus on.
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
@@ -473,16 +475,13 @@ test('crud-workflows adds, edits and deletes', async ({ page }) => {
   await expect(drawer).toHaveCount(0);
   await stage.getByRole('searchbox').fill('Abeona');
   await expect(stage.locator('tbody tr')).toHaveCount(1);
-  await stage.locator('tbody').getByRole('button').first().click();
-  const remove = page.getByRole('menuitem', { name: /delete/i });
-  if (await remove.count()) await remove.click();
-  else
-    await page.keyboard.press('Escape').then(() =>
-      stage
-        .locator('tbody')
-        .getByRole('button', { name: /delete/i })
-        .click(),
-    );
+  await stage.getByRole('button', { name: 'Edit Abeona' }).click();
+  await expect(drawer.getByLabel('Name')).toHaveValue('Abeona');
+  await drawer.getByLabel('Length in metres').fill('47');
+  await drawer.getByRole('button', { name: 'Save' }).click();
+  await expect(drawer).toHaveCount(0);
+  await expect(stage.locator('tbody tr')).toContainText('47');
+  await stage.getByRole('button', { name: 'Delete Abeona' }).click();
   await page
     .getByRole('alertdialog')
     .getByRole('button', { name: /delete/i })
@@ -554,6 +553,7 @@ test('search opens with Ctrl+K and goes to a page, and the display settings last
   await expect(page).toHaveURL(/split-button/);
   await page.getByRole('button', { name: 'Display settings' }).click();
   await page.getByRole('radio', { name: 'Dark' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-pl-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-pl-theme', 'dark');
 });

@@ -2,6 +2,10 @@
 
 Changes are listed for people who upgrade. Versions follow the policy in the [contribution guidelines](/guide/contributing).
 
+## Unreleased
+
+- A theme, contrast or density choice is now saved even when the page closes or reloads right after it.
+
 ## 1.0.0
 
 The first version on npm, as `@plyra/ui`.

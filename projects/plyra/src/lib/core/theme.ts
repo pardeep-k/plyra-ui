@@ -117,19 +117,26 @@ export class PlTheme {
     this.document.head.append(sheet);
     destroy.onDestroy(() => sheet.remove());
     effect(() => (sheet.textContent = this.brandCss()));
-    effect(() => {
+    let stored = '';
+    const save = () => {
       const value = JSON.stringify({
         mode: this.mode(),
         contrast: this.contrast(),
         density: this.density(),
       });
-      if (!this.key) return;
+      if (!this.key || value === stored) return;
+      stored = value;
       try {
         this.document.defaultView?.localStorage.setItem(this.key, value);
       } catch {
         // Storage can be blocked; the choice then lasts for this visit only.
       }
-    });
+    };
+    effect(save);
+    // An effect runs a moment after the choice. Leaving the page in that moment must not lose it.
+    const view = this.document.defaultView;
+    view?.addEventListener('pagehide', save);
+    destroy.onDestroy(() => view?.removeEventListener('pagehide', save));
   }
 
   setColor(intent: keyof PlBrandColors, hex: string | null): void {

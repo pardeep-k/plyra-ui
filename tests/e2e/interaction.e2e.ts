@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { Locator, Page, expect, test } from '@playwright/test';
+import { settle } from './settle';
 
 /** Opens a component page and returns its first live example. */
 async function open(page: Page, slug: string): Promise<Locator> {
@@ -9,6 +10,7 @@ async function open(page: Page, slug: string): Promise<Locator> {
   return stage;
 }
 const passes = async (page: Page) => {
+  await settle(page);
   // The focus-trap anchors of Angular CDK are focusable on purpose; they only pass focus on.
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])

@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
 import { PLAIN, SLUGS } from './pages';
+import { settle } from './settle';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const PAGES = [...PLAIN, ...SLUGS.map((s) => `/components/${s}`)];
@@ -12,6 +13,7 @@ function watch(page: Page): string[] {
   return errors;
 }
 async function check(page: Page, rules?: string[]): Promise<string[]> {
+  await settle(page);
   const axe = new AxeBuilder({ page });
   const { violations } = await (rules ? axe.withRules(rules) : axe.withTags(TAGS)).analyze();
   return violations.flatMap((v) =>

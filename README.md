@@ -76,6 +76,15 @@ Next, follow [Getting started](docs/getting-started.md) to frame an app, build a
 
 The [component checklist](docs/component-checklist.md) shows which components have their own tests, and which don't yet.
 
+## Known limits
+
+- Browser tests run in Chromium only. Firefox and Safari are not tested yet.
+- Plyra has not been tested by hand with NVDA, JAWS or VoiceOver. Do that before you claim conformance for a product.
+- Server-side rendering is untested.
+- The rich text editor uses `document.execCommand`, which browsers have deprecated but still support.
+- The code editor highlights and indents. It has no completion or error checking.
+- Some longer built-in strings are English only and are not in `PL_MESSAGES`.
+
 ## Work on Plyra
 
 You need Node 24.

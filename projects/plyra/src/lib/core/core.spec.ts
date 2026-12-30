@@ -121,6 +121,17 @@ describe('PlTheme', () => {
     expect(root.dataset['plDensity']).toBe('compact');
     expect(start({ mode: 'light' }).mode()).toBe('dark');
   });
+  it('saves a choice made just before the page closes', () => {
+    start({ mode: 'light' }).mode.set('dark');
+    window.dispatchEvent(new Event('pagehide'));
+    expect(localStorage.getItem('pl-theme')).toContain('"mode":"dark"');
+  });
+  it('does not undo a newer choice from another tab when it closes', () => {
+    start({ mode: 'light' });
+    localStorage.setItem('pl-theme', '{"mode":"dark"}');
+    window.dispatchEvent(new Event('pagehide'));
+    expect(localStorage.getItem('pl-theme')).toBe('{"mode":"dark"}');
+  });
   it('ignores damaged saved settings', () => {
     for (const bad of ['{', 'null', '7', '{"mode":"purple"}']) {
       localStorage.setItem('pl-theme', bad);

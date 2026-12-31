@@ -200,7 +200,8 @@ export class ThemeBuilder {
   protected readonly density = signal<PlDensity>('comfortable');
   protected readonly mode = signal<'light' | 'dark'>('light');
   protected readonly fonts = [
-    ['Archivo (default)', ''],
+    ['Poppins (default)', ''],
+    ['Archivo', "'Archivo Variable', sans-serif"],
     ['System', 'system-ui, sans-serif'],
     ['Georgia', 'Georgia, serif'],
     ['Verdana', 'Verdana, sans-serif'],

@@ -593,7 +593,8 @@
   .pl-stat-value {
     font-size: var(--pl-h1);
     font-weight: var(--pl-weight-semibold);
-    font-stretch: var(--pl-display-stretch);
+    font-family: var(--pl-font-numeric);
+    font-variant-numeric: tabular-nums;
     line-height: var(--pl-leading-snug);
     letter-spacing: var(--pl-tracking-tight);
   }
@@ -796,8 +797,12 @@
     font-weight: var(--pl-weight-medium);
   }
   .pl-table [data-align='end'] {
+    font-family: var(--pl-font-numeric);
     text-align: end;
     font-variant-numeric: tabular-nums;
+  }
+  .pl-table thead [data-align='end'] {
+    font-family: inherit;
   }
   .pl-table [data-align='center'] {
     text-align: center;
@@ -905,6 +910,7 @@
     white-space: nowrap;
   }
   .pl-virtual-row [data-align='end'] {
+    font-family: var(--pl-font-numeric);
     text-align: end;
     font-variant-numeric: tabular-nums;
   }

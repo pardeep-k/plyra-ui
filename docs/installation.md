@@ -54,15 +54,24 @@ bootstrapApplication(App, {
 
 ## Add the font
 
-Plyra is drawn for Archivo, and falls back to the system font without it. The font is optional:
+Plyra is drawn for Poppins, with Archivo for numbers in tables and statistics. Without them it falls back to the system font. Both are optional:
 
 ```bash
-npm install @fontsource-variable/archivo
+npm install @fontsource/poppins @fontsource-variable/archivo
 ```
 
 ```json
-"styles": ["node_modules/@fontsource-variable/archivo/wdth.css", "node_modules/@plyra/ui/styles/plyra.css"]
+"styles": [
+  "node_modules/@fontsource/poppins/400.css",
+  "node_modules/@fontsource/poppins/500.css",
+  "node_modules/@fontsource/poppins/600.css",
+  "node_modules/@fontsource/poppins/700.css",
+  "node_modules/@fontsource-variable/archivo/index.css",
+  "node_modules/@plyra/ui/styles/plyra.css"
+]
 ```
+
+To use another font, load it and set the `font-sans` token. See [Theming](/guide/theming).
 
 ## Check that it works
 

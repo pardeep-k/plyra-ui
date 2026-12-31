@@ -190,7 +190,7 @@ test('home: the booking plays once, and stops when someone touches it', async ({
     new ResizeObserver(() => heights.add(card.offsetHeight)).observe(card);
   });
   await expect(demo.getByText('Booked').first()).toBeVisible({ timeout: 15000 });
-  await expect(demo.getByText('not free any more')).toHaveCount(0);
+  await expect(demo.getByText('no longer free')).toHaveCount(0);
   expect(await page.evaluate(() => [...(window as any).heights].length)).toBe(1);
   await expect(demo.locator('pl-card')).toHaveJSProperty('inert', false);
   await demo.getByRole('button', { name: 'Play it' }).click();

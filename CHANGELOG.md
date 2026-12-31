@@ -2,6 +2,13 @@
 
 Changes are listed for people who upgrade. Versions follow the policy in the [contribution guidelines](/guide/contributing).
 
+## 1.2.0
+
+- The default font is now Poppins. Apps that load only Archivo keep it. Load Poppins as the installation guide shows, or set the `font-sans` token.
+- Numbers in tables and statistics use the new token `--pl-font-numeric`, so their digits line up.
+- `--pl-display-stretch` is now 100%, because Poppins has no wider cut. If you keep Archivo, set it to 112% for the wide headings.
+- The time slots say “no longer free. Choose another time.” when a choice is lost.
+
 ## 1.1.0
 
 - Dialogs, drawers, popovers, menus, lists, tooltips and toasts now leave the screen with a short animation. Focus still returns at once.

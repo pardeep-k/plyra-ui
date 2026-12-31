@@ -300,10 +300,11 @@ export const themes = { light, dark, highContrastLight, highContrastDark };
 /* Theme-independent tokens, grouped for the docs token inspector. */
 export const foundations = {
   typography: {
-    'font-sans': "'Archivo Variable', 'Archivo', system-ui, 'Segoe UI', sans-serif",
+    'font-sans': "'Poppins', 'Archivo Variable', 'Archivo', system-ui, 'Segoe UI', sans-serif",
+    'font-numeric': "'Archivo Variable', 'Archivo', system-ui, 'Segoe UI', sans-serif",
     'font-display': 'var(--pl-font-sans)',
     'font-mono': "ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace",
-    'display-stretch': '112%',
+    'display-stretch': '100%',
     'text-2xs': '0.6875rem',
     'text-xs': '0.75rem',
     'text-sm': '0.8125rem',

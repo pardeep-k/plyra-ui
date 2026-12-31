@@ -24,7 +24,7 @@ export const PL_DEFAULT_MESSAGES = {
   afternoon: 'Afternoon',
   evening: 'Evening',
   slotTaken: 'taken',
-  slotLost: 'this time is not free any more. Choose another one.',
+  slotLost: 'no longer free. Choose another time.',
   noSlots: 'No free times on this day.',
   showOptions: 'Show options',
   moreActions: 'More actions',

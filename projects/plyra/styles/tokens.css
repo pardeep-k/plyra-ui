@@ -82,10 +82,11 @@
     --pl-blue-800: #1a305d;
     --pl-blue-900: #152443;
     --pl-blue-950: #0c162a;
-    --pl-font-sans: 'Archivo Variable', 'Archivo', system-ui, 'Segoe UI', sans-serif;
+    --pl-font-sans: 'Poppins', 'Archivo Variable', 'Archivo', system-ui, 'Segoe UI', sans-serif;
+    --pl-font-numeric: 'Archivo Variable', 'Archivo', system-ui, 'Segoe UI', sans-serif;
     --pl-font-display: var(--pl-font-sans);
     --pl-font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
-    --pl-display-stretch: 112%;
+    --pl-display-stretch: 100%;
     --pl-text-2xs: 0.6875rem;
     --pl-text-xs: 0.75rem;
     --pl-text-sm: 0.8125rem;

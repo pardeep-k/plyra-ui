@@ -35,7 +35,7 @@
     display: contents;
   }
 
-  /* Typography. Display and h1 to h3 use Archivo's wider cut; everything else stays at normal width. */
+  /* Typography. `display-stretch` widens display and h1 to h3, for fonts that have a width axis. */
   .pl-display-1,
   .pl-display-2,
   .pl-h1,
@@ -294,7 +294,9 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* Poppins has digits of different widths. Numbers that must line up use a font with even ones. */
   .pl-numeric {
+    font-family: var(--pl-font-numeric);
     font-variant-numeric: tabular-nums;
   }
 }

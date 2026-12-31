@@ -257,7 +257,7 @@ test('time-slots skips taken times, and tells when the choice is lost', async ({
   await passes(page);
   await stage.getByRole('button', { name: 'Let someone else take it' }).click();
   await expect(stage.getByRole('radio', { checked: true })).toHaveCount(0);
-  await expect(stage.getByRole('status')).toContainText('10:00 AM: this time is not free any more');
+  await expect(stage.getByRole('status')).toContainText('10:00 AM: no longer free');
   await passes(page);
   await slot('3:30 PM').check({ force: true });
   await expect(stage.getByRole('status')).toBeEmpty();

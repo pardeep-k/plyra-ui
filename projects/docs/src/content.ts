@@ -1299,8 +1299,15 @@ export const DOCS: Doc[] = [
     ['Actions that can be undone: use a snackbar'],
     ['Question', 'Consequence', 'Cancel', 'Named final action'],
     MODAL,
-    ['It is an alert dialog and focus starts on Cancel.'],
-    ['Say what will be lost.', 'Ask for a typed name only for large, permanent losses.'],
+    [
+      'It is an alert dialog and focus starts on Cancel.',
+      'With an action, focus stays on the button while the work runs, and a failure is read out.',
+    ],
+    [
+      'Say what will be lost.',
+      'Ask for a typed name only for large, permanent losses.',
+      'Pass the work as action when it takes time or can fail.',
+    ],
     ['Do not use “Yes” and “No”.'],
     O.ExConfirm,
   ),

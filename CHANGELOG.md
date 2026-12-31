@@ -7,7 +7,8 @@ Changes are listed for people who upgrade. Versions follow the policy in the [co
 - Dialogs, drawers, popovers, menus, lists, tooltips and toasts now leave the screen with a short animation. Focus still returns at once.
 - In tabs and toggles, the mark of the chosen item glides to its new place. Accordion sections open and close smoothly, and ticks in checkboxes and radios grow in.
 - Buttons have a new `outcome` input. `done` shows a tick and `failed` a cross, and the result is read out.
-- `PL_MESSAGES` has two new texts, `done` and `failed`. If you provide your own object without `...PL_DEFAULT_MESSAGES`, add them.
+- `PlDialogs.confirm` can do the work itself. Pass `action`, and the dialog stays open with a spinner until it ends. When it fails, it shows `failure` and people can try again.
+- `PL_MESSAGES` has three new texts, `done`, `failed` and `actionFailed`. If you provide your own object without `...PL_DEFAULT_MESSAGES`, add them.
 - There is a new token, `--pl-z-behind`.
 - Everything above follows the reduced motion setting.
 

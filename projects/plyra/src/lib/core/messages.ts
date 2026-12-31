@@ -11,6 +11,7 @@ export const PL_DEFAULT_MESSAGES = {
   loading: 'Loading',
   done: 'Done',
   failed: 'Failed',
+  actionFailed: 'That did not work. Try again.',
   noResults: 'No matches',
   required: 'required',
   optional: 'optional',

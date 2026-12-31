@@ -5,7 +5,7 @@ Written by `npm run check:docs`. Do not edit.
 Every one of the 129 entries is built and has guidance, an API table, a live example and an accessibility check of its page in light and dark. The table shows which also have their own tests.
 
 - **Unit test**: a spec uses the component. 38 of 129.
-- **Interaction test**: a browser test operates it. 49 of 129.
+- **Interaction test**: a browser test operates it. 50 of 129.
 
 | Entry                                                        | Group                 | Unit test | Interaction test |
 | ------------------------------------------------------------ | --------------------- | --------- | ---------------- |
@@ -75,7 +75,7 @@ Every one of the 129 entries is built and has guidance, an API table, a live exa
 | [Statistics](/components/statistics)                         | Data display          | –         | –                |
 | [Empty state](/components/empty-state)                       | Data display          | –         | –                |
 | [Icon](/components/icon)                                     | Data display          | –         | –                |
-| [Alert](/components/alert)                                   | Feedback and overlays | –         | –                |
+| [Alert](/components/alert)                                   | Feedback and overlays | –         | Yes              |
 | [Toast](/components/toast)                                   | Feedback and overlays | Yes       | Yes              |
 | [Snackbar](/components/snackbar)                             | Feedback and overlays | Yes       | Yes              |
 | [Dialog](/components/dialog)                                 | Feedback and overlays | –         | Yes              |

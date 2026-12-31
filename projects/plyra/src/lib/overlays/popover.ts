@@ -145,6 +145,8 @@ export class PlTooltip {
       [cdkConnectedOverlayOrigin]="origin"
       [cdkConnectedOverlayOpen]="open()"
       [cdkConnectedOverlayPositions]="positions()"
+      [cdkConnectedOverlayPush]="true"
+      [cdkConnectedOverlayViewportMargin]="8"
       (overlayOutsideClick)="outside($event)"
       (overlayKeydown)="$event.key === 'Escape' && open.set(false)"
       (detach)="open.set(false)"

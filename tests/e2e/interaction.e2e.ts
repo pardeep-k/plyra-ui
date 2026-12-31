@@ -662,3 +662,14 @@ test('utility classes respond to state, space and theme', async ({ page }) => {
   await page.getByRole('searchbox', { name: 'Find a class' }).fill('pl-gap-4');
   await expect(page.locator('.docs-classes dt')).toHaveCount(1);
 });
+
+test('version menu opens the same page in the docs of an earlier version', async ({ page }) => {
+  const earlier = 'https://plyra-ui-v1-0-0.vercel.app';
+  await page.route(`${earlier}/**`, (r) => r.fulfill({ contentType: 'text/html', body: 'Old' }));
+  await page.goto('/components/button');
+  await page.getByRole('button', { name: /^Version/ }).press('Enter');
+  const menu = page.getByRole('menu', { name: 'Version' });
+  await expect(menu.getByRole('menuitemcheckbox', { name: /latest/ })).toBeChecked();
+  await menu.getByRole('menuitemcheckbox', { name: '1.0.0' }).press('Enter');
+  await expect(page).toHaveURL(`${earlier}/components/button`);
+});

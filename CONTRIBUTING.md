@@ -53,3 +53,5 @@ Plyra follows semantic versioning.
 Before a major change, mark the old name as deprecated for at least one minor version and say what to use instead.
 
 Write each change in `CHANGELOG.md` for the person who upgrades.
+
+The version menu in the docs lists earlier versions from `projects/docs/src/versions.ts`. After a release, publish the docs of the version before it at their own address and add it there.

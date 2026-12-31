@@ -116,6 +116,21 @@ test('popover edits a value and returns focus', async ({ page }) => {
   await expect(stage.getByRole('button', { name: 'Rename' })).toBeFocused();
 });
 
+test('popover next to the screen edge stays fully visible', async ({ page }) => {
+  await page.goto('/components/button');
+  const settings = page.getByRole('button', { name: 'Display settings' });
+  const popover = page.getByRole('dialog', { name: 'Display settings' });
+  for (const dir of ['ltr', 'rtl'])
+    for (const width of [1366, 768, 320]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.evaluate((d) => (document.documentElement.dir = d), dir);
+      await settings.click();
+      await expect(popover).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press('Escape');
+      await expect(popover).toHaveCount(0);
+    }
+});
+
 test('tooltip shows on focus and hides on Escape', async ({ page }) => {
   const stage = await open(page, 'tooltip');
   await stage.getByRole('button', { name: 'Refresh' }).focus();

@@ -2,6 +2,10 @@
 
 Changes are listed for people who upgrade. Versions follow the policy in the [contribution guidelines](/guide/contributing).
 
+## 1.0.2
+
+- A popover near the edge of the screen now moves inwards so all of it is visible.
+
 ## 1.0.1
 
 - Plyra now installs in Angular 22 applications. Angular 21.2 and later still work.

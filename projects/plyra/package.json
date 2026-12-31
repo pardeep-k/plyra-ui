@@ -1,6 +1,6 @@
 {
   "name": "@plyra/ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "description": "Plyra design system for Angular.",
   "author": "Pardeep K",
@@ -27,12 +27,12 @@
     "**/*.css"
   ],
   "peerDependencies": {
-    "@angular/cdk": "^21.2.0",
-    "@angular/common": "^21.2.0",
-    "@angular/core": "^21.2.0",
-    "@angular/forms": "^21.2.0",
-    "@angular/platform-browser": "^21.2.0",
-    "@angular/router": "^21.2.0",
+    "@angular/cdk": "^21.2.0 || ^22.0.0",
+    "@angular/common": "^21.2.0 || ^22.0.0",
+    "@angular/core": "^21.2.0 || ^22.0.0",
+    "@angular/forms": "^21.2.0 || ^22.0.0",
+    "@angular/platform-browser": "^21.2.0 || ^22.0.0",
+    "@angular/router": "^21.2.0 || ^22.0.0",
     "rxjs": "^7.8.0"
   },
   "dependencies": {

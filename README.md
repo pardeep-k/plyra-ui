@@ -25,11 +25,13 @@
 
 ## Quick start
 
-You need Angular 21.2 or later.
+You need Angular 21.2 or later, or Angular 22.
 
 ```bash
-npm install @plyra/ui @angular/cdk@21
+npm install @plyra/ui @angular/cdk@22
 ```
+
+The number after `cdk@` must match your Angular version, so use `@angular/cdk@21` with Angular 21.
 
 Add the stylesheet in `angular.json`:
 

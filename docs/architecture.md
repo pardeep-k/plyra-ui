@@ -28,7 +28,7 @@ So API pages cannot drift from the code. Never edit a generated file.
 
 ## Decisions
 
-**Angular, because this repository uses it.** The library targets Angular 21 with standalone components, signals and `OnPush`. It works without zone.js.
+**Angular, because this repository uses it.** The library is built with Angular 21 and also works in Angular 22. It uses standalone components, signals and `OnPush`. It works without zone.js.
 
 **Angular CDK under the overlays.** Positioning, focus traps and live announcements are hard to get right and have no look of their own. CDK is the only UI dependency.
 

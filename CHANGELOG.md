@@ -2,8 +2,9 @@
 
 Changes are listed for people who upgrade. Versions follow the policy in the [contribution guidelines](/guide/contributing).
 
-## Unreleased
+## 1.0.1
 
+- Plyra now installs in Angular 22 applications. Angular 21.2 and later still work.
 - A theme, contrast or density choice is now saved even when the page closes or reloads right after it.
 
 ## 1.0.0

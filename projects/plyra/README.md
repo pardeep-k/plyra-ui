@@ -1,14 +1,16 @@
 # Plyra
 
-A design system for Angular 21.2 or later: tokens, accessible components, layouts and patterns. Its only UI dependency is Angular CDK.
+A design system for Angular 21.2 or later and Angular 22: tokens, accessible components, layouts and patterns. Its only UI dependency is Angular CDK.
 
 [Documentation](https://plyra-ui.vercel.app) · [Playground](https://plyra-ui.vercel.app/playground) · [Source](https://github.com/pardeep-k/plyra-ui)
 
 ## Install
 
 ```bash
-npm install @plyra/ui @angular/cdk@21
+npm install @plyra/ui @angular/cdk@22
 ```
+
+The number after `cdk@` must match your Angular version, so use `@angular/cdk@21` with Angular 21.
 
 Add the stylesheet in `angular.json`:
 

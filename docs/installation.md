@@ -1,12 +1,14 @@
 # Installation
 
-Plyra needs Angular 21.2 or later. It uses Angular CDK for overlays and focus handling, and no other UI library.
+Plyra works with Angular 21.2 or later, and with Angular 22. It uses Angular CDK for overlays and focus handling, and no other UI library.
 
 ## Get the package
 
 ```bash
-npm install @plyra/ui @angular/cdk@21
+npm install @plyra/ui @angular/cdk@22
 ```
+
+The number after `cdk@` must match your Angular version, so use `@angular/cdk@21` with Angular 21.
 
 ## Add the stylesheet
 

@@ -36,6 +36,26 @@ jobs:
           name: library
           path: dist/plyra
 
+  consumer:
+    name: Install in Angular ${{ matrix.angular }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        angular: [21, 22]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: library
+          path: dist/plyra
+      - run: npm run check:consumer -- ${{ matrix.angular }}
+
   e2e:
     name: Browser tests (${{ matrix.shard }} of 3)
     runs-on: ubuntu-latest

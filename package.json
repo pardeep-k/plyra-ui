@@ -9,6 +9,7 @@
     "generate": "node scripts/build-tokens.mjs && node scripts/build-utilities.mjs && node scripts/build-api.mjs",
     "check:css": "node scripts/check-css.mjs",
     "check:docs": "node scripts/check-docs.mjs",
+    "check:consumer": "node scripts/check-consumer.mjs",
     "build:lib": "npm run generate && ng build plyra",
     "build:docs": "npm run generate && ng build docs",
     "build": "npm run build:lib && ng build docs",

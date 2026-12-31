@@ -9,6 +9,8 @@ export const PL_DEFAULT_MESSAGES = {
   clear: 'Clear',
   remove: 'Remove',
   loading: 'Loading',
+  done: 'Done',
+  failed: 'Failed',
   noResults: 'No matches',
   required: 'required',
   optional: 'optional',

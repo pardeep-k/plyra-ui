@@ -34,7 +34,7 @@ const TEMPLATE = `<div class="pl-combobox" cdkOverlayOrigin #origin="cdkOverlayO
 @if (multiple) { <span class="pl-visually-hidden" [id]="listId + '-chosen'">{{ chosenText() }}</span> }
 <span class="pl-visually-hidden" role="status">{{ open() ? (filtered().length ? filtered().length + ' options' : messages.noResults) : '' }}</span>
 <ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="origin" [cdkConnectedOverlayOpen]="open()" [cdkConnectedOverlayPositions]="positions" [cdkConnectedOverlayWidth]="width()" (overlayOutsideClick)="outside($event)" (detach)="open.set(false)">
-  <div class="pl-listbox" role="listbox" [id]="listId" [attr.aria-label]="listLabel()" [attr.aria-multiselectable]="multiple || null" (mousedown)="$event.preventDefault()">
+  <div class="pl-listbox" animate.leave="pl-leaving" role="listbox" [id]="listId" [attr.aria-label]="listLabel()" [attr.aria-multiselectable]="multiple || null" (mousedown)="$event.preventDefault()">
     @for (option of filtered(); track option.value; let i = $index) {
       @if (option.group && option.group !== filtered()[i - 1]?.group) { <div class="pl-listbox-group" role="presentation">{{ option.group }}</div> }
       <div class="pl-option" role="option" [id]="listId + '-' + i" [attr.aria-selected]="isChosen(option)" [attr.aria-disabled]="option.disabled || null" [attr.data-active]="i === active() || null" (click)="choose(option)" (mousemove)="active.set(i)">

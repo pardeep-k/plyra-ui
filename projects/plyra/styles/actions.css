@@ -122,6 +122,36 @@
     border-radius: var(--pl-radius-full);
     animation: pl-spin var(--pl-duration-spin) linear infinite;
   }
+  .pl-button[data-outcome]::before {
+    content: '';
+    inline-size: var(--pl-icon-sm);
+    block-size: var(--pl-icon-sm);
+    background: currentColor;
+    clip-path: polygon(14% 45%, 5% 55%, 37% 86%, 95% 24%, 85% 14%, 37% 65%);
+    animation: pl-wipe var(--pl-duration-slow) var(--pl-ease-standard);
+  }
+  .pl-button[data-outcome='failed']::before {
+    clip-path: polygon(
+      20% 10%,
+      50% 40%,
+      80% 10%,
+      90% 20%,
+      60% 50%,
+      90% 80%,
+      80% 90%,
+      50% 60%,
+      20% 90%,
+      10% 80%,
+      40% 50%,
+      10% 20%
+    );
+  }
+  @keyframes pl-wipe {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
 
   .pl-icon-button {
     position: relative;

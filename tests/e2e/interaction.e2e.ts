@@ -643,7 +643,11 @@ test('the main button takes the primary colour only when asked', async ({ page }
   const brand = page.getByRole('radio', { name: 'Primary colour' });
   await brand.click();
   // The pointer is still on it, and it must still look chosen.
-  await expect(brand).toHaveCSS('background-color', 'rgb(36, 36, 36)');
+  // Its colour is on ::before, so that it can glide from the last choice.
+  await expect
+    .poll(() => brand.evaluate((e) => getComputedStyle(e, '::before').backgroundColor))
+    .toBe('rgb(36, 36, 36)');
+  await expect(brand).toHaveCSS('color', 'rgb(245, 245, 245)');
   await expect(button).toHaveCSS('background-color', 'rgb(82, 54, 224)');
 });
 

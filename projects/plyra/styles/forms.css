@@ -217,8 +217,17 @@
     border-color: var(--pl-primary);
     background: var(--pl-primary);
   }
-  .pl-checkbox:checked::before {
+  :is(.pl-checkbox, .pl-radio)::before {
     content: '';
+    scale: 0;
+    transition: scale var(--pl-duration-fast) var(--pl-ease-enter);
+  }
+  /* Not `:indeterminate` for both: a radio group without an answer matches it too. */
+  :is(.pl-checkbox, .pl-radio):checked::before,
+  .pl-checkbox:indeterminate::before {
+    scale: 1;
+  }
+  .pl-checkbox::before {
     inline-size: 0.375rem;
     block-size: 0.625rem;
     border: solid currentColor;
@@ -227,7 +236,6 @@
     translate: 0 -1px;
   }
   .pl-checkbox:indeterminate::before {
-    content: '';
     inline-size: 0.625rem;
     block-size: 2px;
     background: currentColor;
@@ -238,8 +246,7 @@
   .pl-radio {
     border-radius: var(--pl-radius-full);
   }
-  .pl-radio:checked::before {
-    content: '';
+  .pl-radio::before {
     inline-size: 0.4375rem;
     block-size: 0.4375rem;
     border-radius: var(--pl-radius-full);
@@ -330,6 +337,7 @@
   }
 
   .pl-toggle {
+    isolation: isolate;
     display: inline-flex;
     gap: 2px;
     padding: 2px;
@@ -338,6 +346,7 @@
     background: var(--pl-surface);
   }
   .pl-toggle > button {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--pl-space-15);
@@ -349,6 +358,7 @@
     color: var(--pl-fg-muted);
     font: var(--pl-weight-medium) var(--pl-text-sm) / 1 var(--pl-font-sans);
     cursor: pointer;
+    transition: color var(--pl-duration-fast) var(--pl-ease-standard);
   }
   .pl-toggle[data-size='sm'] > button {
     min-block-size: calc(var(--pl-control-sm) - 6px);
@@ -359,8 +369,15 @@
     color: var(--pl-fg);
   }
   .pl-toggle > button[aria-checked='true'] {
-    background: var(--pl-surface-inverse);
     color: var(--pl-fg-inverse);
+  }
+  .pl-toggle > button[aria-checked='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: var(--pl-z-behind);
+    border-radius: inherit;
+    background: var(--pl-surface-inverse);
   }
   .pl-toggle > button:disabled {
     color: var(--pl-fg-disabled);

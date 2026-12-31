@@ -5,6 +5,7 @@ import {
   ElementRef,
   ViewEncapsulation,
   booleanAttribute,
+  effect,
   inject,
   input,
   model,
@@ -12,6 +13,8 @@ import {
 } from '@angular/core';
 import { CdkMenuTrigger } from '@angular/cdk/menu';
 import { PlIcon, PlIconName } from '../core/icons';
+import { PlAnnouncer } from '../core/a11y';
+import { PL_MESSAGES } from '../core/messages';
 import { PlSize } from '../core/util';
 import { PlMenu, PlMenuItem } from '../overlays/menu';
 
@@ -29,6 +32,7 @@ export type PlButtonTone = 'primary' | 'neutral' | 'danger';
     '[attr.data-full]': 'full() || null',
     '[attr.aria-busy]': 'loading() || null',
     '[attr.aria-disabled]': 'loading() || null',
+    '[attr.data-outcome]': 'loading() ? null : outcome()',
   },
 })
 export class PlButton {
@@ -39,7 +43,15 @@ export class PlButton {
   readonly full = input(false, { transform: booleanAttribute });
   /** Shows a spinner and ignores clicks, while keeping focus. */
   readonly loading = input(false, { transform: booleanAttribute });
+  /** Shows a tick or a cross once the work ends, and reads the result out. Change the label with it, and set it back to `null` after a moment. */
+  readonly outcome = input<'done' | 'failed' | null>(null);
   constructor() {
+    const announcer = inject(PlAnnouncer);
+    const messages = inject(PL_MESSAGES);
+    effect(() => {
+      const outcome = this.loading() ? null : this.outcome();
+      if (outcome) announcer.announce(messages[outcome], outcome === 'failed');
+    });
     // Capture runs before the click handler in the application's template, which a host listener does not.
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.addEventListener(
       'click',

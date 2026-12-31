@@ -208,6 +208,17 @@
       opacity: 0;
     }
   }
+  @keyframes pl-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pl-sink {
+    to {
+      opacity: 0;
+      translate: 0 var(--pl-space-2);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .pl-spinner {
       animation-duration: calc(var(--pl-duration-spin) * 4);

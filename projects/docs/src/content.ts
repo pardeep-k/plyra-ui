@@ -98,7 +98,12 @@ export const DOCS: Doc[] = [
     'Starts an action, such as saving a form or opening a dialog.',
     ['Submitting, saving, creating or deleting', 'Opening a dialog or drawer'],
     ['Moving to another page: use a link', 'More than one solid button in the same view'],
-    ['Container', 'Optional icon before the label', 'Label', 'Spinner while loading'],
+    [
+      'Container',
+      'Optional icon before the label',
+      'Label',
+      'Spinner while loading, then a tick or a cross',
+    ],
     PRESS,
     [
       'A loading button keeps focus and sets aria-busy, so people do not lose their place.',
@@ -107,6 +112,7 @@ export const DOCS: Doc[] = [
     [
       'Start the label with a verb: “Save changes”.',
       'Use one solid primary button for the main action.',
+      'After saving, set outcome and change the label with it: “Saved”. Set both back after about two seconds.',
     ],
     [
       'Do not use the danger tone just to attract attention.',

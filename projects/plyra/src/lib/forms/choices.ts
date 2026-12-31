@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { plId, PlRovingFocus } from '../core/a11y';
 import { PlIcon, PlIconName } from '../core/icons';
+import { plGlide } from '../core/motion';
 import { PL_MESSAGES } from '../core/messages';
 import { clamp } from '../core/util';
 import { PlControl } from './control';
@@ -208,6 +209,10 @@ export class PlToggle<T = string> extends PlControl<T | null> {
   readonly size = input<'sm' | 'md'>('md');
   /** Shows icons only. Labels are still read out. */
   readonly iconOnly = input(false, { transform: booleanAttribute });
+  constructor() {
+    super();
+    plGlide('[aria-checked="true"]', '::before', this.value);
+  }
   protected readonly hasValue = computed(() =>
     this.options().some((option) => option.value === this.value()),
   );

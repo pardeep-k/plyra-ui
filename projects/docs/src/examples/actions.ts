@@ -17,8 +17,15 @@ import {
   selector: 'ex-button',
   imports: [PlButton, PlIcon, PlCluster],
   template: `<div plCluster>
-    <button plButton variant="solid" tone="primary" [loading]="saving()" (click)="save()">
-      Save changes
+    <button
+      plButton
+      variant="solid"
+      tone="primary"
+      [loading]="saving()"
+      [outcome]="saved() ? 'done' : null"
+      (click)="save()"
+    >
+      {{ saved() ? 'Saved' : 'Save changes' }}
     </button>
     <button plButton><pl-icon name="download" />Export</button>
     <button plButton tone="danger">Delete</button>
@@ -26,9 +33,14 @@ import {
 })
 export class ExButton {
   saving = signal(false);
+  saved = signal(false);
   save() {
     this.saving.set(true);
-    setTimeout(() => this.saving.set(false), 1500);
+    setTimeout(() => {
+      this.saving.set(false);
+      this.saved.set(true);
+      setTimeout(() => this.saved.set(false), 2000);
+    }, 1500);
   }
 }
 

@@ -5,7 +5,7 @@ Written by `npm run check:docs`. Do not edit.
 Every one of the 129 entries is built and has guidance, an API table, a live example and an accessibility check of its page in light and dark. The table shows which also have their own tests.
 
 - **Unit test**: a spec uses the component. 38 of 129.
-- **Interaction test**: a browser test operates it. 48 of 129.
+- **Interaction test**: a browser test operates it. 49 of 129.
 
 | Entry                                                        | Group                 | Unit test | Interaction test |
 | ------------------------------------------------------------ | --------------------- | --------- | ---------------- |
@@ -24,7 +24,7 @@ Every one of the 129 entries is built and has guidance, an API table, a live exa
 | [Checkbox](/components/checkbox)                             | Forms                 | Yes       | Yes              |
 | [Radio](/components/radio)                                   | Forms                 | Yes       | Yes              |
 | [Switch](/components/switch)                                 | Forms                 | Yes       | Yes              |
-| [Toggle](/components/toggle)                                 | Forms                 | –         | –                |
+| [Toggle](/components/toggle)                                 | Forms                 | –         | Yes              |
 | [Slider](/components/slider)                                 | Forms                 | –         | –                |
 | [Range slider](/components/range-slider)                     | Forms                 | Yes       | –                |
 | [Date picker](/components/date-picker)                       | Forms                 | Yes       | Yes              |

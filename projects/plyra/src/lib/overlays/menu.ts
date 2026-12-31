@@ -41,7 +41,7 @@ export interface PlMenuItem {
   selector: 'pl-menu',
   imports: [CdkMenu, CdkMenuItem, CdkMenuItemCheckbox, CdkMenuTrigger, PlIcon, NgTemplateOutlet],
   template: `<ng-template #menu let-children="children">
-      <div cdkMenu class="pl-menu" [attr.aria-label]="label()">
+      <div cdkMenu class="pl-menu" animate.leave="pl-leaving" [attr.aria-label]="label()">
         @for (item of children ?? items(); track item.id) {
           @if (item.separator) {
             <div class="pl-menu-separator" role="separator"></div>

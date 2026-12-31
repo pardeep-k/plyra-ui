@@ -627,6 +627,7 @@ export const PL_FOUNDATIONS = {
   layers: {
     'z-base': '0',
     'z-raised': '1',
+    'z-behind': '-1',
     'z-sticky': '100',
     'z-nav': '200',
     'z-fab': '300',

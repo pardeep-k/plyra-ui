@@ -18,10 +18,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { Dialog, DialogRef, DIALOG_DATA } from '@angular/cdk/dialog';
+import type { OverlayRef } from '@angular/cdk/overlay';
 import { firstValueFrom } from 'rxjs';
 import { plId } from '../core/a11y';
 import { PlIconButton, PlButton } from '../actions/actions';
 import { PL_MESSAGES } from '../core/messages';
+import { plLeave } from '../core/motion';
 
 const PANEL = `<ng-template #panel>
   <header class="pl-dialog-header">
@@ -34,6 +36,12 @@ const PANEL = `<ng-template #panel>
   <div class="pl-dialog-body" [attr.tabindex]="scrollFocus() ? 0 : null"><ng-content /></div>
   <footer class="pl-dialog-footer"><ng-content select="[plDialogFooter]" /></footer>
 </ng-template>`;
+
+/** Runs just before a dialog closes, while it is still on screen. */
+const leave = (ref: { overlayRef: OverlayRef }): boolean => {
+  if (ref.overlayRef.hostElement) plLeave(ref.overlayRef.hostElement);
+  return true;
+};
 
 /** Shared open, close and focus behaviour of every modal panel. */
 @Directive()
@@ -58,11 +66,12 @@ export abstract class PlModalBase {
   constructor() {
     effect((onCleanup) => {
       if (!this.open()) return;
-      const ref = untracked(() =>
+      const ref: DialogRef<unknown, unknown> = untracked(() =>
         this.dialog.open(this.panel(), {
           panelClass: ['pl-dialog-pane', ...this.panelClass()],
           backdropClass: 'pl-scrim',
           disableClose: true,
+          closePredicate: () => leave(ref),
           role: this.role,
           ariaLabelledBy: this.titleId,
           ariaDescribedBy: this.description() ? this.descriptionId : null,
@@ -219,7 +228,8 @@ export class PlDialogs {
   private readonly dialog = inject(Dialog);
   /** Asks a yes or no question. Resolves to false when dismissed. */
   async confirm(options: PlConfirmOptions): Promise<boolean> {
-    const ref = this.dialog.open<boolean>(PlConfirmPanel, {
+    const ref: DialogRef<boolean, unknown> = this.dialog.open<boolean>(PlConfirmPanel, {
+      closePredicate: () => leave(ref),
       data: options,
       role: 'alertdialog',
       panelClass: ['pl-dialog-pane', 'pl-dialog', 'pl-dialog-sm'],
@@ -235,7 +245,8 @@ export class PlDialogs {
     component: Type<unknown>,
     options: { label: string; data?: D; size?: 'sm' | 'md' | 'lg' | 'full'; injector?: Injector },
   ): Promise<R | undefined> {
-    const ref = this.dialog.open<R, D>(component, {
+    const ref: DialogRef<R, unknown> = this.dialog.open<R, D>(component, {
+      closePredicate: () => leave(ref),
       data: options.data,
       injector: options.injector,
       ariaLabel: options.label,

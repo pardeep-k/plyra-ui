@@ -496,8 +496,33 @@
   .pl-accordion-heading [aria-expanded='true'] .pl-icon {
     rotate: 180deg;
   }
+  /* A grid row can grow from nothing to the height of its content. */
   .pl-accordion-panel {
-    padding: var(--pl-space-1) var(--pl-space-3) var(--pl-space-4);
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--pl-duration-base) var(--pl-ease-standard),
+      visibility var(--pl-duration-base);
+  }
+  .pl-accordion-panel[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .pl-accordion-panel > div {
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding-inline: var(--pl-space-3);
+    overflow: hidden;
+  }
+  .pl-accordion-panel > div::before,
+  .pl-accordion-panel > div::after {
+    content: '';
+    display: block;
+    block-size: var(--pl-space-1);
+  }
+  .pl-accordion-panel > div::after {
+    block-size: var(--pl-space-4);
   }
 
   .pl-timeline {

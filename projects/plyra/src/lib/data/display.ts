@@ -373,9 +373,9 @@ export class PlDivider {
       role="region"
       [id]="id"
       [attr.aria-labelledby]="id + '-button'"
-      [hidden]="!open()"
+      [attr.data-open]="open() || null"
     >
-      <ng-content />
+      <div><ng-content /></div>
     </div>`,
   host: { class: 'pl-accordion-item' },
   changeDetection: ChangeDetectionStrategy.OnPush,

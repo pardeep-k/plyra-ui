@@ -166,8 +166,11 @@ export class ExSidePanel {
 
 @Component({
   selector: 'ex-confirm',
-  imports: [PlButton],
-  template: `<button plButton tone="danger" (click)="remove()">Delete vessel</button>
+  imports: [PlButton, PlCluster],
+  template: `<div plCluster>
+      <button plButton tone="danger" (click)="remove()">Delete vessel</button>
+      <button plButton (click)="send()">Send invoice</button>
+    </div>
     <p role="status">{{ result() }}</p>`,
 })
 export class ExConfirm {
@@ -182,6 +185,21 @@ export class ExConfirm {
       typeToConfirm: 'Calypso',
     });
     this.result.set(sure ? 'Deleted' : 'Kept');
+  }
+  tries = 0;
+  async send() {
+    const sent = await this.dialogs.confirm({
+      title: 'Send invoice 2041?',
+      message: 'The owner gets it by email.',
+      confirmLabel: 'Send invoice',
+      failure: 'The mail server did not answer. Try again.',
+      // Fails the first time, to show both ends.
+      action: () =>
+        new Promise<void>((done, fail) =>
+          setTimeout(() => (this.tries++ % 2 ? done() : fail()), 1200),
+        ),
+    });
+    this.result.set(sent ? 'Sent' : 'Not sent');
   }
 }
 

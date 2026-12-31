@@ -66,6 +66,40 @@ test('confirmation-dialog needs the typed name', async ({ page }) => {
   await expect(stage.getByRole('status')).toHaveText('Deleted');
 });
 
+test('confirmation-dialog waits for the work, and can be tried again', async ({ page }) => {
+  const stage = await open(page, 'confirmation-dialog');
+  const opener = stage.getByRole('button', { name: 'Send invoice' });
+  await opener.click();
+  const dialog = page.getByRole('alertdialog', { name: 'Send invoice 2041?' });
+  const final = dialog.getByRole('button', { name: 'Send invoice' });
+  await final.click();
+  await expect(final).toHaveAttribute('aria-busy', 'true');
+  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeDisabled();
+  await page.keyboard.press('Escape');
+  await expect(final).toHaveAttribute('aria-busy', 'true');
+  await expect(dialog.getByRole('alert')).toContainText('The mail server did not answer');
+  await expect(final).toBeFocused();
+  await passes(page);
+  await final.click();
+  await expect(dialog.getByRole('alert')).toBeEmpty();
+  await expect(stage.getByRole('status')).toHaveText('Sent');
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test('confirmation-dialog goes away with its page, even while it works', async ({ page }) => {
+  await page.goto('/components/dialog');
+  await page.locator('nav a[href$="/confirmation-dialog"]').first().click();
+  const stage = page.locator('.docs-stage').first();
+  await stage.getByRole('button', { name: 'Send invoice' }).click();
+  const dialog = page.getByRole('alertdialog');
+  await dialog.getByRole('button', { name: 'Send invoice' }).click();
+  await page.goBack();
+  await expect(dialog).toHaveCount(0);
+  await page.locator('.docs-stage').first().getByRole('button', { name: 'Assign crew' }).click();
+  await expect(page.getByRole('dialog', { name: 'Assign crew' })).toBeVisible();
+});
+
 test('menu works with the keyboard, including its submenu', async ({ page }) => {
   const stage = await open(page, 'menu');
   await stage.getByRole('button', { name: 'File' }).focus();

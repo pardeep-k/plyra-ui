@@ -173,6 +173,13 @@ export interface PlConfirmOptions {
   tone?: 'primary' | 'danger';
   /** Text the person must type before confirming. For actions that cannot be undone. */
   typeToConfirm?: string;
+  /**
+   * The work to do. The dialog stays open with a spinner until it ends, then closes. When it fails, the dialog
+   * says so and people can try again.
+   */
+  action?: () => Promise<unknown>;
+  /** What to say when `action` fails, and how to fix it. */
+  failure?: string;
 }
 
 @Component({
@@ -191,13 +198,19 @@ export interface PlConfirmOptions {
           id="pl-confirm-type"
           class="pl-input"
           autocomplete="off"
+          [readOnly]="busy()"
           [value]="typed()"
           (input)="typed.set($any($event.target).value)"
         />
       }
+      <div role="alert">
+        @if (failed()) {
+          <p class="pl-error">{{ data.failure ?? messages.actionFailed }}</p>
+        }
+      </div>
     </div>
     <footer class="pl-dialog-footer">
-      <button type="button" plButton (click)="ref.close(false)">
+      <button type="button" plButton [disabled]="busy()" (click)="ref.close(false)">
         {{ data.cancelLabel ?? messages.cancel }}
       </button>
       <button
@@ -206,7 +219,8 @@ export interface PlConfirmOptions {
         variant="solid"
         [tone]="data.tone ?? 'primary'"
         [disabled]="!!data.typeToConfirm && typed() !== data.typeToConfirm"
-        (click)="ref.close(true)"
+        [loading]="busy()"
+        (click)="confirm()"
       >
         {{ data.confirmLabel ?? messages.confirm }}
       </button>
@@ -220,16 +234,36 @@ class PlConfirmPanel {
   protected readonly ref = inject<DialogRef<boolean>>(DialogRef);
   protected readonly messages = inject(PL_MESSAGES);
   protected readonly typed = signal('');
+  readonly busy = signal(false);
+  protected readonly failed = signal(false);
+  protected async confirm(): Promise<void> {
+    if (this.data.action) {
+      this.failed.set(false);
+      this.busy.set(true);
+      try {
+        await this.data.action();
+      } catch {
+        this.failed.set(true);
+        return;
+      } finally {
+        this.busy.set(false);
+      }
+    }
+    this.ref.close(true);
+  }
 }
 
 /** Opens dialogs from code. */
 @Injectable({ providedIn: 'root' })
 export class PlDialogs {
   private readonly dialog = inject(Dialog);
-  /** Asks a yes or no question. Resolves to false when dismissed. */
+  /** Asks a yes or no question, and can do the work too. Resolves to false when dismissed. */
   async confirm(options: PlConfirmOptions): Promise<boolean> {
     const ref: DialogRef<boolean, unknown> = this.dialog.open<boolean>(PlConfirmPanel, {
-      closePredicate: () => leave(ref),
+      // Escape and the backdrop wait for the work. An overlay that is already gone, after navigation, does not.
+      closePredicate: (_result, _config, panel) =>
+        !(panel instanceof PlConfirmPanel && panel.busy() && ref.overlayRef.hasAttached()) &&
+        leave(ref),
       data: options,
       role: 'alertdialog',
       panelClass: ['pl-dialog-pane', 'pl-dialog', 'pl-dialog-sm'],

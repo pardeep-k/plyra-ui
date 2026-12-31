@@ -42,6 +42,19 @@ const crew = await dialogs.open<string[]>(AssignCrew, {
 });
 ```
 
+When the work takes time or can fail, pass it as `action`. The dialog stays open until it ends, and people can try again after a failure. `confirm` resolves to `true` once the work is done.
+
+```typescript
+const deleted = await dialogs.confirm({
+  title: 'Delete order WO-1184?',
+  message: 'Its files are deleted too.',
+  confirmLabel: 'Delete order',
+  tone: 'danger',
+  action: () => api.deleteOrder('WO-1184'),
+  failure: 'The order was not deleted. Check your connection and try again.',
+});
+```
+
 `confirm` resolves to `false` when someone cancels. `open` resolves to `undefined` when the dialog is dismissed. Your component injects `DialogRef` and `DIALOG_DATA` from `@angular/cdk/dialog`.
 
 ## Toasts

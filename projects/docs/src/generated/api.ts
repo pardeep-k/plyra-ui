@@ -3592,6 +3592,47 @@ export const API = {
     ],
     types: [],
   },
+  PlTimeSlots: {
+    name: 'PlTimeSlots',
+    selector: 'pl-time-slots',
+    doc: 'The free times of one day, to book one of them. The value is `HH:mm`. When new slots arrive and the chosen time is not free any more, the choice is cleared and people are told.',
+    members: [
+      {
+        name: 'slots',
+        kind: 'input',
+        type: 'PlTimeSlot[] | null',
+        required: true,
+        doc: 'The times of the day, in order. Pass `null` while they load, so a value set early is kept.',
+      },
+      {
+        name: 'value',
+        kind: 'model',
+        type: 'T',
+        required: false,
+        default: 'this.emptyValue()',
+        doc: '',
+      },
+      {
+        name: 'disabled',
+        kind: 'input',
+        type: 'boolean',
+        required: false,
+        default: 'false',
+        doc: '',
+      },
+      {
+        name: 'label',
+        kind: 'input',
+        type: 'string',
+        required: false,
+        default: "''",
+        doc: 'Accessible name, when there is no `pl-field` label.',
+      },
+    ],
+    types: [
+      'interface PlTimeSlot {\n  /** `HH:mm`, on a 24 hour clock. */\n  time: string;\n  /** Someone else has it, so it cannot be chosen. */\n  taken?: boolean;\n  /** A few words below the time, such as a price or the places left. */\n  hint?: string;\n}',
+    ],
+  },
   PlContainer: {
     name: 'PlContainer',
     selector: '[plContainer]',

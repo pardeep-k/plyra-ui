@@ -246,6 +246,23 @@ test('date-range-picker takes a start and an end', async ({ page }) => {
   await expect(stage.getByRole('button').first()).toContainText('–');
 });
 
+test('time-slots skips taken times, and tells when the choice is lost', async ({ page }) => {
+  const stage = await open(page, 'time-slots');
+  const slot = (name: string) => stage.getByRole('radio', { name });
+  await expect(slot('9:00 AM taken')).toBeDisabled();
+  await slot('8:00 AM').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(slot('10:00 AM')).toBeChecked();
+  await expect(slot('10:00 AM')).toBeFocused();
+  await passes(page);
+  await stage.getByRole('button', { name: 'Let someone else take it' }).click();
+  await expect(stage.getByRole('radio', { checked: true })).toHaveCount(0);
+  await expect(stage.getByRole('status')).toContainText('10:00 AM: this time is not free any more');
+  await passes(page);
+  await slot('3:30 PM').check({ force: true });
+  await expect(stage.getByRole('status')).toBeEmpty();
+});
+
 test('otp-input spreads a pasted code', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const stage = await open(page, 'otp-input');

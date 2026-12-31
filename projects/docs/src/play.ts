@@ -256,6 +256,19 @@ export const PLAY: Record<string, Play> = {
     inputs: { label: 'Dock period', value: { start: '2026-03-09', end: '2026-03-16' } },
   },
   PlTimePicker: { component: K.PlTimePicker, inputs: { label: 'High water', value: '09:30' } },
+  PlTimeSlots: {
+    component: K.PlTimeSlots,
+    inputs: {
+      label: 'Lift out',
+      value: '10:00',
+      slots: [
+        { time: '09:00', taken: true },
+        { time: '10:00' },
+        { time: '13:30', hint: 'Low tide' },
+        { time: '17:30' },
+      ],
+    },
+  },
   PlFileUpload: { component: K.PlFileUpload, inputs: { label: 'Certificates', accept: '.pdf' } },
   PlSearchField: { component: K.PlSearchField, inputs: { label: 'Search parts', value: 'anode' } },
   PlAutocomplete: {

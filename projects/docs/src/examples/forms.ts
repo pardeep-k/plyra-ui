@@ -25,6 +25,8 @@ import {
   PlStack,
   PlSwitch,
   PlTimePicker,
+  PlTimeSlot,
+  PlTimeSlots,
   PlToggle,
   plDate,
 } from '@plyra/ui';
@@ -256,6 +258,38 @@ export class ExDateRange {
 })
 export class ExTimePicker {
   time = signal<string | null>('09:30');
+}
+
+@Component({
+  selector: 'ex-time-slots',
+  imports: [PlField, PlTimeSlots, PlButton, PlStack],
+  template: `<div plStack>
+    <pl-field label="Lift out on Friday"
+      ><pl-time-slots [slots]="slots()" [(value)]="time"
+    /></pl-field>
+    <div>
+      <button plButton size="sm" [disabled]="!time()" (click)="takeIt()">
+        Let someone else take it
+      </button>
+    </div>
+  </div>`,
+})
+export class ExTimeSlots {
+  time = signal<string | null>(null);
+  slots = signal<PlTimeSlot[]>([
+    { time: '08:00' },
+    { time: '09:00', taken: true },
+    { time: '10:00' },
+    { time: '11:00' },
+    { time: '13:30', hint: 'Low tide' },
+    { time: '14:30', taken: true },
+    { time: '15:30' },
+    { time: '17:30' },
+  ]);
+  takeIt() {
+    const time = this.time();
+    this.slots.update((all) => all.map((s) => (s.time === time ? { ...s, taken: true } : s)));
+  }
 }
 
 @Component({

@@ -18,6 +18,7 @@ export * from './lib/forms/mask';
 export * from './lib/forms/combobox';
 export * from './lib/forms/date';
 export * from './lib/forms/date-picker';
+export * from './lib/forms/time-slots';
 export * from './lib/forms/file-upload';
 export * from './lib/navigation/navigation';
 export * from './lib/data/display';

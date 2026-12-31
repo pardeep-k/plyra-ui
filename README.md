@@ -1,6 +1,6 @@
 # Plyra
 
-**An Angular design system for products people work in all day.** 108 components and layouts, 21 ready-made patterns and four themes, with accessibility checked on every component page.
+**An Angular design system for products people work in all day.** 109 components and layouts, 21 ready-made patterns and four themes, with accessibility checked on every component page.
 
 [See it live](https://plyra-ui.vercel.app) · [Try the playground](https://plyra-ui.vercel.app/playground) · [Build a theme](https://plyra-ui.vercel.app/theme-builder) · [View on npm](https://www.npmjs.com/package/@plyra/ui)
 

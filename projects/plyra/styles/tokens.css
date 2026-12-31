@@ -165,6 +165,7 @@
     --pl-shadow-4: 0 24px 56px -16px var(--pl-shadow-color), 0 6px 16px -6px var(--pl-shadow-color);
     --pl-z-base: 0;
     --pl-z-raised: 1;
+    --pl-z-behind: -1;
     --pl-z-sticky: 100;
     --pl-z-nav: 200;
     --pl-z-fab: 300;

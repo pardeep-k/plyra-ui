@@ -6,7 +6,7 @@ import * as K from '@plyra/ui';
   selector: 'button[playButton]',
   template: '<ng-content />',
   hostDirectives: [
-    { directive: K.PlButton, inputs: ['variant', 'tone', 'size', 'full', 'loading'] },
+    { directive: K.PlButton, inputs: ['variant', 'tone', 'size', 'full', 'loading', 'outcome'] },
   ],
 })
 class PlayButton {}

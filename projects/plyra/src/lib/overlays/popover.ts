@@ -59,7 +59,12 @@ export const PL_LIST_POSITIONS: ConnectedPosition[] = [
 @Component({
   selector: 'pl-tooltip-panel',
   template: `{{ text() }}`,
-  host: { class: 'pl-tooltip', role: 'tooltip', '[id]': 'id()' },
+  host: {
+    class: 'pl-tooltip',
+    role: 'tooltip',
+    '[id]': 'id()',
+    'animate.leave': 'pl-leaving',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
@@ -122,7 +127,8 @@ export class PlTooltip {
   private close(): void {
     clearTimeout(this.timer);
     if (!this.ref) return;
-    this.ref.dispose();
+    // Detaching keeps the panel until it has faded; the overlay then removes itself.
+    this.ref.detach();
     this.ref = undefined;
     const el = this.host.nativeElement;
     const rest = (el.getAttribute('aria-describedby') ?? '')
@@ -153,6 +159,7 @@ export class PlTooltip {
     >
       <div
         class="pl-popover"
+        animate.leave="pl-leaving"
         role="dialog"
         [attr.aria-label]="label()"
         [attr.data-padded]="padded() || null"

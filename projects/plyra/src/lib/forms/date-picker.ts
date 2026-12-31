@@ -299,6 +299,7 @@ abstract class PickerBase<T> extends PlControl<T> {
     >
       <div
         class="pl-popover"
+        animate.leave="pl-leaving"
         data-padded="true"
         role="dialog"
         cdkTrapFocus
@@ -380,6 +381,7 @@ export class PlDatePicker extends PickerBase<PlDate | null> {
     >
       <div
         class="pl-popover pl-range-panel"
+        animate.leave="pl-leaving"
         data-padded="true"
         role="dialog"
         cdkTrapFocus

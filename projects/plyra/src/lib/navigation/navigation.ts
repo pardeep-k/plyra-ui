@@ -23,6 +23,7 @@ import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/rou
 import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { plId, PlRovingFocus } from '../core/a11y';
 import { PlIcon, PlIconName } from '../core/icons';
+import { plGlide } from '../core/motion';
 import { PL_MESSAGES } from '../core/messages';
 import { PL_LIST_POSITIONS } from '../overlays/popover';
 
@@ -433,6 +434,7 @@ export class PlTabs {
   protected readonly tabs = contentChildren(PlTab);
   protected readonly seen = signal<ReadonlySet<number>>(new Set());
   constructor() {
+    plGlide('.pl-tab[aria-selected="true"]', '::after', this.index);
     effect(() => {
       const index = this.index();
       untracked(() =>
@@ -708,7 +710,7 @@ export interface PlMegaSection {
       (overlayKeydown)="$event.key === 'Escape' && close()"
       (detach)="open.set(-1)"
     >
-      <div class="pl-mega-panel" [id]="id" (focusout)="leave($event)">
+      <div class="pl-mega-panel" animate.leave="pl-leaving" [id]="id" (focusout)="leave($event)">
         @for (group of sections()[open()]?.groups; track group.heading) {
           <section>
             <h3>{{ group.heading }}</h3>

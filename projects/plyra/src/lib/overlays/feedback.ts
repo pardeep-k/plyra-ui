@@ -164,7 +164,7 @@ export class PlToasts {
       (focusout)="toasts.resume()"
     >
       @for (toast of toasts.items(); track toast.id) {
-        <div class="pl-toast" [attr.data-tone]="toast.tone">
+        <div class="pl-toast" animate.leave="pl-leaving" [attr.data-tone]="toast.tone">
           <pl-icon [name]="icons[toast.tone]" size="md" />
           <div class="pl-toast-content">
             @if (toast.heading) {
@@ -191,6 +191,7 @@ export class PlToasts {
     @if (toasts.snack(); as snack) {
       <section
         class="pl-snackbar"
+        animate.leave="pl-leaving"
         aria-label="Message"
         (mouseenter)="toasts.pause()"
         (mouseleave)="toasts.resume()"

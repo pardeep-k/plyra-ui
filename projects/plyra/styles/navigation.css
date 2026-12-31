@@ -296,6 +296,7 @@
     scrollbar-width: thin;
   }
   .pl-tab {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--pl-space-2);
@@ -307,6 +308,7 @@
     color: var(--pl-fg-muted);
     font: var(--pl-weight-medium) var(--pl-text-md) / 1 var(--pl-font-sans);
     cursor: pointer;
+    transition: color var(--pl-duration-fast) var(--pl-ease-standard);
   }
   .pl-tab:hover:not(:disabled) {
     color: var(--pl-fg);
@@ -317,7 +319,14 @@
   }
   .pl-tab[aria-selected='true'] {
     color: var(--pl-fg);
-    box-shadow: inset 0 calc(-1 * var(--pl-ply-line)) 0 var(--pl-primary);
+  }
+  .pl-tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    block-size: var(--pl-ply-line);
+    background: var(--pl-primary);
+    pointer-events: none;
   }
   .pl-tab:disabled {
     color: var(--pl-fg-disabled);
@@ -333,7 +342,9 @@
   .pl-tablist[data-variant='contained'] .pl-tab[aria-selected='true'] {
     border-color: var(--pl-border);
     background: var(--pl-surface);
-    box-shadow: inset 0 var(--pl-ply-line) 0 var(--pl-primary);
+  }
+  .pl-tablist[data-variant='contained'] .pl-tab[aria-selected='true']::after {
+    inset: 0 0 auto;
   }
   .pl-tabpanel {
     padding-block: var(--pl-space-4);
@@ -352,8 +363,11 @@
   .pl-tabs[data-orientation='vertical'] .pl-tab {
     justify-content: flex-start;
   }
-  .pl-tabs[data-orientation='vertical'] .pl-tab[aria-selected='true'] {
-    box-shadow: inset calc(-1 * var(--pl-ply-line)) 0 0 var(--pl-primary);
+  .pl-tabs[data-orientation='vertical'] .pl-tab[aria-selected='true']::after {
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: var(--pl-ply-line);
+    block-size: auto;
   }
   .pl-tabs[data-orientation='vertical'] .pl-tabpanel {
     flex: 1;
@@ -540,6 +554,7 @@
     border-radius: var(--pl-radius-lg);
     background: var(--pl-surface-overlay);
     box-shadow: var(--pl-shadow-3);
+    animation: pl-fade var(--pl-duration-fast) var(--pl-ease-enter);
   }
   .pl-mega-panel h3 {
     margin: 0 0 var(--pl-space-1);

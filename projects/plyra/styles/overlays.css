@@ -122,6 +122,34 @@
       translate: var(--_from) 0;
     }
   }
+  @keyframes pl-slide-out {
+    to {
+      opacity: 0;
+      translate: var(--_from) 0;
+    }
+  }
+
+  /* On the way out. Each class only lives until its animation ends. */
+  :is(.pl-popover, .pl-menu, .pl-listbox, .pl-mega-panel, .pl-tooltip).pl-leaving {
+    pointer-events: none;
+    animation: pl-fade-out var(--pl-duration-fast) var(--pl-ease-exit) forwards;
+  }
+  :is(.pl-toast, .pl-snackbar).pl-leaving {
+    pointer-events: none;
+    animation: pl-sink var(--pl-duration-fast) var(--pl-ease-exit) forwards;
+  }
+  .pl-leaving :is(.cdk-overlay-backdrop, .cdk-overlay-pane) {
+    pointer-events: none;
+  }
+  .pl-leaving .cdk-overlay-backdrop {
+    animation: pl-fade-out var(--pl-duration-base) var(--pl-ease-exit) forwards;
+  }
+  .pl-leaving :is(.pl-dialog, .pl-drawer-bottom) .cdk-dialog-container {
+    animation: pl-sink var(--pl-duration-base) var(--pl-ease-exit) forwards;
+  }
+  .pl-leaving :is(.pl-drawer-start, .pl-drawer-end) .cdk-dialog-container {
+    animation: pl-slide-out var(--pl-duration-base) var(--pl-ease-exit) forwards;
+  }
   .pl-side-panel {
     display: flex;
     flex-direction: column;

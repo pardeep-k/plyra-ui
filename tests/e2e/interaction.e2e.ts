@@ -745,3 +745,36 @@ test('version menu opens the same page in the docs of an earlier version', async
   await menu.getByRole('menuitemcheckbox', { name: '1.0.0 · Angular 21' }).press('Enter');
   await expect(page).toHaveURL(`${earlier}/components/button`);
 });
+
+test('home: a colour, dark mode and corners change the whole site and its code', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const start = page.getByRole('link', { name: 'Get started' });
+  await expect(start).toHaveCSS('background-color', 'rgb(27, 27, 27)');
+  await page.getByRole('radio', { name: 'Forest' }).check({ force: true });
+  await expect(start).toHaveCSS('background-color', 'rgb(29, 122, 70)');
+  await passes(page);
+  await page.getByRole('radio', { name: 'Dark' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-pl-theme', 'dark');
+  await page.getByRole('radio', { name: 'Square' }).click();
+  await expect(start).toHaveCSS('border-radius', '0px');
+  const code = page.locator('docs-make-yours pl-code-block');
+  await expect(code).toContainText("mode: 'dark'");
+  await expect(code).toContainText("primary: '#1d7a46'");
+  await passes(page);
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(start).toHaveCSS('background-color', 'rgb(27, 27, 27)');
+});
+
+test('home: the booking works, and the menu opens the navigation', async ({ page }) => {
+  await page.goto('/');
+  const demo = page.locator('docs-booking');
+  await demo.getByRole('radio', { name: '10:00 AM' }).check({ force: true });
+  await demo.getByRole('button', { name: 'Book this time' }).click();
+  await expect(demo.getByRole('button', { name: 'Booked' })).toBeVisible();
+  await page.getByRole('button', { name: 'Navigation' }).click();
+  await page.getByRole('dialog', { name: 'Documentation' }).getByText('Playground').click();
+  await expect(page).toHaveURL(/playground/);
+  await expect(page.getByRole('button', { name: 'Navigation' })).toHaveCount(0);
+});

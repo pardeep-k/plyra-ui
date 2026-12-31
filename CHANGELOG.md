@@ -8,9 +8,11 @@ Changes are listed for people who upgrade. Versions follow the policy in the [co
 - In tabs and toggles, the mark of the chosen item glides to its new place. Accordion sections open and close smoothly, and ticks in checkboxes and radios grow in.
 - Buttons have a new `outcome` input. `done` shows a tick and `failed` a cross, and the result is read out.
 - `PlDialogs.confirm` can do the work itself. Pass `action`, and the dialog stays open with a spinner until it ends. When it fails, it shows `failure` and people can try again.
-- New `pl-time-slots` shows the free times of a day to book one. If someone else takes the chosen time, it clears the choice and says so.
+- New `pl-time-slots` shows the free times of a day to book one. If someone else takes the chosen time, it clears the choice and says so. While times load, the last ones stay in place.
 - `PL_MESSAGES` has new texts: `done`, `failed`, `actionFailed`, `morning`, `afternoon`, `evening`, `slotTaken`, `slotLost` and `noSlots`. If you provide your own object without `...PL_DEFAULT_MESSAGES`, add them.
-- There is a new token, `--pl-z-behind`.
+- Fixed: `action: 'brand'` now colours main buttons when the brand also has a `neutral` colour.
+- Motion is softer: moving marks, switches, ticks and toasts use a spring, menus and dialogs grow in, drawers slide their whole width, and buttons give a little when pressed. `--pl-duration-base` is now 220ms and `--pl-duration-slow` 360ms.
+- There are two new tokens, `--pl-ease-spring` and `--pl-z-behind`.
 - Everything above follows the reduced motion setting.
 
 ## 1.0.2

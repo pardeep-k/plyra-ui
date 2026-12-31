@@ -292,6 +292,11 @@ it('PlTimeSlots keeps a value while times load, and clears it once it is taken',
   expect(host.time.value).toBeNull();
   expect(el.querySelector('input:checked')).toBeNull();
   expect(el.querySelector('[role=status]')?.textContent).toContain('not free any more');
+  host.slots.set(null);
+  await settle();
+  // The last times stay in place while the next ones load, but cannot be chosen.
+  expect(el.querySelectorAll('.pl-time-slot').length).toBe(2);
+  expect(el.querySelector('fieldset')?.disabled).toBe(true);
   host.slots.set([]);
   await settle();
   expect(el.querySelector('[role=status]')?.textContent).toBe('No free times on this day.');

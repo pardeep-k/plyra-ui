@@ -554,7 +554,7 @@
     border-radius: var(--pl-radius-lg);
     background: var(--pl-surface-overlay);
     box-shadow: var(--pl-shadow-3);
-    animation: pl-fade var(--pl-duration-fast) var(--pl-ease-enter);
+    animation: pl-pop var(--pl-duration-base) var(--pl-ease-enter);
   }
   .pl-mega-panel h3 {
     margin: 0 0 var(--pl-space-1);

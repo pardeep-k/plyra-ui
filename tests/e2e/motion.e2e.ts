@@ -175,3 +175,59 @@ test('reduced motion leaves no copy and no glide', async ({ page }) => {
   );
   expect(await seen(page)).not.toContain('glide ::after');
 });
+
+test('home: the booking plays once, and stops when someone touches it', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  const demo = page.locator('docs-booking');
+  await expect(demo.getByRole('button', { name: 'Stop' })).toBeVisible();
+  await expect(demo.locator('pl-card')).toHaveJSProperty('inert', true);
+  // Nothing around the form may jump while it plays.
+  await page.evaluate(() => {
+    const card = document.querySelector<HTMLElement>('docs-booking pl-card')!;
+    const heights = ((window as any).heights = new Set([card.offsetHeight]));
+    new ResizeObserver(() => heights.add(card.offsetHeight)).observe(card);
+  });
+  await expect(demo.getByText('Booked').first()).toBeVisible({ timeout: 15000 });
+  await expect(demo.getByText('not free any more')).toHaveCount(0);
+  expect(await page.evaluate(() => [...(window as any).heights].length)).toBe(1);
+  await expect(demo.locator('pl-card')).toHaveJSProperty('inert', false);
+  await demo.getByRole('button', { name: 'Play it' }).click();
+  await expect(demo.locator('pl-card')).toHaveJSProperty('inert', true);
+  await demo.locator('.docs-layer-screen').hover();
+  await page.mouse.move(700, 300);
+  await expect(demo.locator('pl-card')).toHaveJSProperty('inert', false);
+  await expect(demo.getByRole('radio', { name: '10:00 AM' })).toBeEnabled();
+  expect(errors).toEqual([]);
+});
+
+test('home: on a phone the booking waits until it is in view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 560 });
+  await page.goto('/');
+  const demo = page.locator('docs-booking');
+  await page.waitForTimeout(600);
+  await expect(demo).not.toHaveClass(/docs-seen/);
+  await demo.locator('.docs-demo-bar').scrollIntoViewIfNeeded();
+  await expect(demo).toHaveClass(/docs-seen/);
+  await expect(demo).toHaveCSS('opacity', '1');
+  await expect(demo.getByRole('button', { name: 'Stop' })).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+  ).toBeLessThanOrEqual(0);
+});
+
+test('home: everything below the fold arrives, and themes can change quickly', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  for (const name of ['Cobalt', 'Berry', 'Forest'])
+    await page.locator('.docs-preset', { hasText: name }).click({ force: true, noWaitAfter: true });
+  await expect(page.getByRole('radio', { name: 'Forest' })).toBeChecked();
+  await expect(page.locator('html')).toHaveCSS('--pl-primary', '#1d7a46');
+  for (const part of await page.locator('[docsWake]').all()) {
+    await part.scrollIntoViewIfNeeded();
+    await expect(part).toHaveCSS('opacity', '1');
+  }
+  expect(errors).toEqual([]);
+});

@@ -78,10 +78,10 @@ export class PlTheme {
   );
   /** Every CSS variable that `colors` and `tokens` change in the theme on screen. */
   readonly overrides = computed<Record<string, string>>(() => ({
-    ...createBrand(this.colors(), {
-      dark: this.resolvedMode() === 'dark',
-      high: this.contrast() === 'high' || (this.contrast() === 'system' && this.systemHigh()),
-    }),
+    ...this.brand(
+      this.resolvedMode() === 'dark',
+      this.contrast() === 'high' || (this.contrast() === 'system' && this.systemHigh()),
+    ),
     ...this.tokenVars(),
   }));
 
@@ -152,14 +152,21 @@ export class PlTheme {
     this.action.set(this.config.action ?? 'ink');
   }
 
+  private brand(dark: boolean, high: boolean): Record<string, string> {
+    const vars = createBrand(this.colors(), { dark, high });
+    // Tinted greys also colour the near black main button. With `brand` it takes the primary colour instead.
+    if (this.action() === 'brand')
+      for (const name of ['action', 'action-hover', 'action-active', 'on-action'])
+        delete vars[`--pl-${name}`];
+    return vars;
+  }
   private brandCss(): string {
-    const colors = this.colors();
     const mode = (name: string, system: boolean) =>
       `[data-pl-theme='${name}']${system ? ",[data-pl-theme='system']" : ''}`;
     const more = `[data-pl-contrast='high']${this.systemHigh() ? ",[data-pl-contrast='system']" : ''}`;
     const rules = [false, true].flatMap((dark) =>
       [false, true].map((high) => {
-        const vars = Object.entries(createBrand(colors, { dark, high }));
+        const vars = Object.entries(this.brand(dark, high));
         if (!vars.length) return '';
         const theme = mode(dark ? 'dark' : 'light', dark === this.systemDark());
         return `:is(${theme})${high ? ':is' : ':not'}(${more}){${vars.map((v) => v.join(':')).join(';')}}`;

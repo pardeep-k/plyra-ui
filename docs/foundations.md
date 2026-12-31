@@ -53,7 +53,7 @@ The grid has 12 columns. Breakpoints are 480, 768, 1024, 1280 and 1536px. See [C
 
 ## Motion
 
-Motion shows where something came from. Small changes take 120ms, panels 280ms. When someone asks their system for less motion, durations drop to almost nothing.
+Motion shows where something came from. Small changes take 120ms, panels 360ms. Things that move from one place to another use a soft spring, `ease-spring`. When someone asks their system for less motion, durations drop to almost nothing.
 
 Things leave as well as arrive. A dialog, menu or toast fades or slides away, faster than a person can wait for it: focus moves back at once, and the next click works. In tabs and switches the mark of the chosen item glides from the last one, so the eye can follow it.
 

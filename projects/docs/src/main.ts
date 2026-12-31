@@ -191,7 +191,7 @@ const routes: Routes = [
     PlToggle,
     PlStack,
   ],
-  template: `<pl-app-shell #shell navLabel="Documentation">
+  template: `<pl-app-shell #shell navLabel="Documentation" [forceNarrow]="home()">
       <pl-navbar
         plShellTop
         class="docs-bar"
@@ -206,8 +206,32 @@ const routes: Routes = [
             /></svg
           >Plyra</a
         >
-        <ng-container plNavbarActions
-          ><button
+        <ng-container plNavbarActions>
+          @if (home()) {
+            <a
+              plButton
+              size="sm"
+              variant="ghost"
+              class="docs-bar-link"
+              routerLink="/guide/getting-started"
+              >Docs</a
+            >
+            <a plButton size="sm" variant="ghost" class="docs-bar-link" routerLink="/components"
+              >Components</a
+            >
+            <a plButton size="sm" variant="ghost" class="docs-bar-link" routerLink="/theme-builder"
+              >Theme builder</a
+            >
+            <a
+              plButton
+              size="sm"
+              variant="ghost"
+              class="docs-bar-link"
+              href="https://github.com/pardeep-k/plyra-ui"
+              >GitHub</a
+            >
+          }
+          <button
             plButton
             size="sm"
             variant="ghost"
@@ -298,8 +322,10 @@ class Root {
       filter((e) => e instanceof NavigationEnd),
       map((e) => e.urlAfterRedirects.split(/[?#]/)[0]),
     ),
-    { initialValue: '/' },
+    { initialValue: location.pathname },
   );
+  /** The home page has no room for the navigation. It opens from the menu button there. */
+  protected readonly home = computed(() => this.url() === '/');
   protected readonly nav = computed(() => mark(NAV, this.url()));
   protected readonly commands = flat(NAV, 'Guides').concat(
     DOCS.filter((d) => d.api.length).map((d) => ({

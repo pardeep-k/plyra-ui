@@ -208,6 +208,13 @@
       opacity: 0;
     }
   }
+  @keyframes pl-pop {
+    from {
+      opacity: 0;
+      scale: 0.97;
+      translate: 0 calc(-1 * var(--pl-space-1));
+    }
+  }
   @keyframes pl-fade-out {
     to {
       opacity: 0;

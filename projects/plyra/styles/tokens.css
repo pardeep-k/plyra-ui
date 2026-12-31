@@ -183,13 +183,40 @@
     --pl-page-margin: clamp(1rem, 0.4rem + 2.4vw, 2.5rem);
     --pl-duration-instant: 70ms;
     --pl-duration-fast: 120ms;
-    --pl-duration-base: 180ms;
-    --pl-duration-slow: 280ms;
+    --pl-duration-base: 220ms;
+    --pl-duration-slow: 360ms;
     --pl-duration-spin: 800ms;
     --pl-duration-pulse: 1.6s;
     --pl-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-    --pl-ease-enter: cubic-bezier(0, 0, 0, 1);
+    --pl-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
     --pl-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+    --pl-ease-spring: linear(
+      0,
+      0.06,
+      0.196,
+      0.358,
+      0.518,
+      0.658,
+      0.773,
+      0.861,
+      0.924,
+      0.967,
+      0.995,
+      1.01,
+      1.018,
+      1.02,
+      1.019,
+      1.016,
+      1.013,
+      1.01,
+      1.007,
+      1.005,
+      1.003,
+      1.002,
+      1.001,
+      1,
+      1
+    );
     --pl-opacity-0: 0;
     --pl-opacity-disabled: 0.45;
     --pl-opacity-muted: 0.7;

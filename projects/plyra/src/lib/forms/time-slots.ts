@@ -7,6 +7,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   signal,
   untracked,
 } from '@angular/core';
@@ -38,7 +39,8 @@ export interface PlTimeSlot {
       [attr.aria-labelledby]="labelledBy()"
       [attr.aria-describedby]="describedBy()"
       [attr.aria-invalid]="invalid() || null"
-      [disabled]="isDisabled()"
+      [attr.data-loading]="!slots() || null"
+      [disabled]="isDisabled() || !slots()"
     >
       @for (part of parts(); track part.name) {
         <div role="group" [attr.aria-labelledby]="name + part.name">
@@ -85,8 +87,13 @@ export class PlTimeSlots extends PlControl<string | null> {
     timeStyle: 'short',
     timeZone: 'UTC',
   });
+  /** While the next times load, the last ones stay in place, so the page does not jump. */
+  private readonly shown = linkedSignal<PlTimeSlot[] | null, PlTimeSlot[]>({
+    source: this.slots,
+    computation: (slots, last) => slots ?? last?.value ?? [],
+  });
   protected readonly parts = computed(() => {
-    const slots = this.slots() ?? [];
+    const slots = this.shown();
     return (
       [
         ['morning', '00:00', '12:00'],
@@ -103,7 +110,9 @@ export class PlTimeSlots extends PlControl<string | null> {
   protected readonly note = computed(() => {
     const slots = this.slots();
     if (slots && !slots.some((slot) => !slot.taken)) return this.messages.noSlots;
-    return this.lost() ? `${this.show(this.lost())}: ${this.messages.slotLost}` : '';
+    return this.lost() && !this.value()
+      ? `${this.show(this.lost())}: ${this.messages.slotLost}`
+      : '';
   });
 
   constructor() {

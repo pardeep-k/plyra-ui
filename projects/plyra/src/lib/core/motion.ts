@@ -23,7 +23,7 @@ export function plGlide(
     const from = last;
     last = next;
     if (!from?.isConnected || !next?.animate || from === next) return;
-    const time = duration(next, '--pl-duration-base');
+    const time = duration(next, '--pl-duration-slow');
     const [a, b] = [from.getBoundingClientRect(), next.getBoundingClientRect()];
     // Nothing to show for a hidden control, or when motion is reduced.
     if (time < 20 || !a.width || !b.width) return;
@@ -38,7 +38,7 @@ export function plGlide(
       ],
       {
         duration: time,
-        easing: getComputedStyle(next).getPropertyValue('--pl-ease-standard').trim() || 'ease',
+        easing: getComputedStyle(next).getPropertyValue('--pl-ease-spring').trim() || 'ease',
         pseudoElement: mark,
       },
     );

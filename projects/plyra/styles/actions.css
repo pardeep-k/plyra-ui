@@ -22,7 +22,11 @@
     user-select: none;
     transition:
       background-color var(--pl-duration-fast) var(--pl-ease-standard),
-      border-color var(--pl-duration-fast) var(--pl-ease-standard);
+      border-color var(--pl-duration-fast) var(--pl-ease-standard),
+      scale var(--pl-duration-slow) var(--pl-ease-spring);
+  }
+  .pl-button:active:not(:disabled, [aria-busy='true']) {
+    scale: 0.97;
   }
   .pl-button:hover {
     background: linear-gradient(var(--_hover), var(--_hover)), var(--_bg);
@@ -128,7 +132,7 @@
     block-size: var(--pl-icon-sm);
     background: currentColor;
     clip-path: polygon(14% 45%, 5% 55%, 37% 86%, 95% 24%, 85% 14%, 37% 65%);
-    animation: pl-wipe var(--pl-duration-slow) var(--pl-ease-standard);
+    animation: pl-wipe var(--pl-duration-slow) var(--pl-ease-spring);
   }
   .pl-button[data-outcome='failed']::before {
     clip-path: polygon(

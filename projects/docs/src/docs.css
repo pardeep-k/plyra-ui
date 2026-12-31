@@ -458,8 +458,20 @@ pl-split-layout + .docs-section {
   .docs-hero {
     padding-block: var(--pl-space-10);
   }
+  .docs-bar > .pl-navbar {
+    gap: var(--pl-space-2);
+  }
   .docs-search kbd {
     display: none;
+  }
+  /* Only an icon fits. The text stays as the button's name for screen readers. */
+  .docs-search span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .docs-stage {
     padding: var(--pl-space-4);

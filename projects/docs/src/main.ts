@@ -19,6 +19,9 @@ import {
   PlCommandPalette,
   PlIcon,
   PlIconButton,
+  PlMenu,
+  PlMenuItem,
+  PlMenuTrigger,
   PlNavItem,
   PlNavbar,
   PlPopover,
@@ -31,6 +34,7 @@ import {
   providePlyra,
 } from '@plyra/ui';
 import { DOCS } from './content';
+import { CURRENT, EARLIER } from './versions';
 
 const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-');
 const page = (label: string, route: string): PlNavItem => ({ label, route });
@@ -180,6 +184,8 @@ const routes: Routes = [
     PlButton,
     PlIconButton,
     PlIcon,
+    PlMenu,
+    PlMenuTrigger,
     PlPopover,
     PlPopoverTrigger,
     PlToggle,
@@ -188,6 +194,7 @@ const routes: Routes = [
   template: `<pl-app-shell #shell navLabel="Documentation">
       <pl-navbar
         plShellTop
+        class="docs-bar"
         [menuButton]="shell.narrow()"
         [menuOpen]="shell.navOpen()"
         (menuToggle)="shell.toggleNav()"
@@ -200,7 +207,20 @@ const routes: Routes = [
           >Plyra</a
         >
         <ng-container plNavbarActions
-          ><button plButton size="sm" class="docs-search" (click)="palette.set(true)">
+          ><button
+            plButton
+            size="sm"
+            variant="ghost"
+            [plMenuFor]="versionMenu"
+            [attr.aria-label]="'Version ' + version"
+          >
+            {{ version }}<pl-icon name="chevron-down" /></button
+          ><pl-menu
+            #versionMenu
+            label="Version"
+            [items]="versions"
+            (selected)="openVersion($event.id)" />
+          <button plButton size="sm" class="docs-search" (click)="palette.set(true)">
             <pl-icon name="search" /><span>Search docs</span><kbd>Ctrl K</kbd>
           </button>
           <pl-popover label="Display settings">
@@ -249,6 +269,11 @@ class Root {
   private readonly router = inject(Router);
   protected readonly theme = inject(PlTheme);
   protected readonly palette = signal(false);
+  protected readonly version = CURRENT;
+  protected readonly versions: PlMenuItem[] = [
+    { id: '', label: `${CURRENT} (latest)`, checked: true },
+    ...EARLIER.map((v) => ({ id: v.url, label: v.version, checked: false })),
+  ];
   protected readonly modes = [
     { value: 'light' as const, label: 'Light' },
     { value: 'dark' as const, label: 'Dark' },
@@ -281,6 +306,10 @@ class Root {
   );
   protected go(url: string): void {
     void this.router.navigateByUrl(url);
+  }
+  /** Opens the same page in the docs of another version. */
+  protected openVersion(site: string): void {
+    if (site) location.href = site + this.router.url;
   }
   /** Links inside examples point to "#…". Without this they would leave the page they are on. */
   protected keepPlace(event: Event): void {

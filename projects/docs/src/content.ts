@@ -451,6 +451,31 @@ export const DOCS: Doc[] = [
   ),
   d(
     'Forms',
+    'time-slots',
+    'Time slots',
+    'PlTimeSlots',
+    'The free times of a day, to book one of them.',
+    ['Booking an appointment, a table or a court'],
+    ['Any time will do: use a time picker', 'Choosing the day: put a calendar before it'],
+    ['Part of the day', 'Time', 'Optional hint', 'Note when a choice is lost'],
+    [
+      ['Tab', 'Moves to the chosen time, or the first free one'],
+      ['Arrow keys', 'Choose the next or previous free time'],
+    ],
+    [
+      'The times are native radio buttons. A taken time is crossed out and read as taken.',
+      'When the chosen time is taken by someone else, the choice is cleared and that is read out.',
+    ],
+    [
+      'Pass null while times load.',
+      'Refresh the slots before the last step, and check the time again on the server.',
+      'When people change a booking, pass their own time as free.',
+    ],
+    ['Do not hide taken times if people may wonder where they went.'],
+    F.ExTimeSlots,
+  ),
+  d(
+    'Forms',
     'file-upload',
     'File upload',
     'PlFileUpload',

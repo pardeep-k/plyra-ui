@@ -2,10 +2,10 @@
 
 Written by `npm run check:docs`. Do not edit.
 
-Every one of the 129 entries is built and has guidance, an API table, a live example and an accessibility check of its page in light and dark. The table shows which also have their own tests.
+Every one of the 130 entries is built and has guidance, an API table, a live example and an accessibility check of its page in light and dark. The table shows which also have their own tests.
 
-- **Unit test**: a spec uses the component. 38 of 129.
-- **Interaction test**: a browser test operates it. 50 of 129.
+- **Unit test**: a spec uses the component. 39 of 130.
+- **Interaction test**: a browser test operates it. 51 of 130.
 
 | Entry                                                        | Group                 | Unit test | Interaction test |
 | ------------------------------------------------------------ | --------------------- | --------- | ---------------- |
@@ -30,6 +30,7 @@ Every one of the 129 entries is built and has guidance, an API table, a live exa
 | [Date picker](/components/date-picker)                       | Forms                 | Yes       | Yes              |
 | [Date range picker](/components/date-range-picker)           | Forms                 | –         | Yes              |
 | [Time picker](/components/time-picker)                       | Forms                 | –         | –                |
+| [Time slots](/components/time-slots)                         | Forms                 | Yes       | Yes              |
 | [File upload](/components/file-upload)                       | Forms                 | Yes       | –                |
 | [Search field](/components/search-field)                     | Forms                 | –         | –                |
 | [Autocomplete](/components/autocomplete)                     | Forms                 | –         | Yes              |

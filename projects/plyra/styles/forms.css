@@ -716,6 +716,110 @@
     block-size: var(--pl-space-8);
   }
 
+  .pl-time-slots {
+    display: grid;
+    gap: var(--pl-space-4);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .pl-time-slots:empty {
+    display: none;
+  }
+  .pl-time-slots-part {
+    margin: 0 0 var(--pl-space-2);
+    color: var(--pl-fg-muted);
+    font-size: var(--pl-text-sm);
+    font-weight: var(--pl-weight-medium);
+  }
+  .pl-time-slots-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: var(--pl-space-2);
+  }
+  .pl-time-slot {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-block-size: var(--pl-control-md);
+    padding: var(--pl-space-1) var(--pl-space-2);
+    border: var(--pl-border-hairline) solid var(--pl-border-control);
+    border-radius: var(--pl-radius-md);
+    background: var(--pl-surface);
+    color: var(--pl-fg);
+    font: var(--pl-weight-medium) var(--pl-text-md) / var(--pl-leading-snug) var(--pl-font-sans);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color var(--pl-duration-fast) var(--pl-ease-standard),
+      color var(--pl-duration-fast) var(--pl-ease-standard);
+  }
+  .pl-time-slot > input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .pl-time-slot-hint {
+    color: var(--pl-fg-muted);
+    font-size: var(--pl-text-xs);
+    font-weight: var(--pl-weight-regular);
+  }
+  .pl-time-slot:hover:not(:has(:disabled, :checked)) {
+    background: linear-gradient(var(--pl-state-hover), var(--pl-state-hover)), var(--pl-surface);
+  }
+  .pl-time-slot:has(:focus-visible) {
+    outline: var(--pl-focus-width) solid var(--pl-focus);
+    outline-offset: var(--pl-focus-offset);
+  }
+  .pl-time-slot:has(:checked) {
+    border-color: var(--pl-primary);
+    background: var(--pl-primary);
+    color: var(--pl-on-primary);
+  }
+  .pl-time-slot:has(:checked) > .pl-time-slot-hint {
+    color: inherit;
+  }
+  .pl-time-slot:has(:disabled) {
+    border-color: var(--pl-border-disabled);
+    background: var(--pl-state-disabled);
+    color: var(--pl-fg-disabled);
+    cursor: not-allowed;
+  }
+  /* A taken time is crossed out, so it does not depend on colour. */
+  .pl-time-slot > input:disabled + span {
+    text-decoration: line-through;
+  }
+  .pl-time-slots:disabled .pl-time-slot > input:not([disabled]) + span {
+    text-decoration: none;
+  }
+  .pl-time-slots-note {
+    margin: var(--pl-space-3) 0 0;
+    color: var(--pl-fg);
+    font-size: var(--pl-text-sm);
+  }
+  .pl-time-slots-note:empty {
+    margin: 0;
+  }
+  @media (pointer: coarse) {
+    .pl-time-slot {
+      min-block-size: var(--pl-control-lg);
+    }
+  }
+  @media (forced-colors: active) {
+    .pl-time-slot:has(:checked) {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+
   .pl-upload {
     display: grid;
     justify-items: center;

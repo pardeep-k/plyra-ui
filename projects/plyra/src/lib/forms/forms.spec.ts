@@ -13,6 +13,8 @@ import {
   PlRadioGroup,
   PlRangeSlider,
   PlSwitch,
+  PlTimeSlot,
+  PlTimeSlots,
   plApplyMask,
   plDate,
   plFileSize,
@@ -266,4 +268,31 @@ it('PlMask reports a value that is too short', async () => {
   expect(host.mask.errors).toEqual({ mask: true });
   host.mask.setValue('1234');
   expect(host.mask.valid || host.mask.value === '1234').toBe(true);
+});
+
+@Component({
+  imports: [PlTimeSlots, ReactiveFormsModule],
+  template: `<pl-time-slots label="Time" [slots]="slots()" [formControl]="time" />`,
+})
+class SlotsHost {
+  slots = signal<PlTimeSlot[] | null>(null);
+  time = new FormControl<string | null>('10:00');
+}
+it('PlTimeSlots keeps a value while times load, and clears it once it is taken', async () => {
+  const { el, host, settle } = await render(SlotsHost);
+  expect(host.time.value).toBe('10:00');
+  host.slots.set([{ time: '10:00' }, { time: '18:00' }]);
+  await settle();
+  expect(host.time.value).toBe('10:00');
+  expect(el.querySelector<HTMLInputElement>('input:checked')?.value).toBe('10:00');
+  expect(el.textContent).toContain('Morning');
+  expect(el.textContent).not.toContain('Afternoon');
+  host.slots.set([{ time: '10:00', taken: true }, { time: '18:00' }]);
+  await settle();
+  expect(host.time.value).toBeNull();
+  expect(el.querySelector('input:checked')).toBeNull();
+  expect(el.querySelector('[role=status]')?.textContent).toContain('not free any more');
+  host.slots.set([]);
+  await settle();
+  expect(el.querySelector('[role=status]')?.textContent).toBe('No free times on this day.');
 });

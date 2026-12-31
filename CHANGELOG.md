@@ -8,7 +8,8 @@ Changes are listed for people who upgrade. Versions follow the policy in the [co
 - In tabs and toggles, the mark of the chosen item glides to its new place. Accordion sections open and close smoothly, and ticks in checkboxes and radios grow in.
 - Buttons have a new `outcome` input. `done` shows a tick and `failed` a cross, and the result is read out.
 - `PlDialogs.confirm` can do the work itself. Pass `action`, and the dialog stays open with a spinner until it ends. When it fails, it shows `failure` and people can try again.
-- `PL_MESSAGES` has three new texts, `done`, `failed` and `actionFailed`. If you provide your own object without `...PL_DEFAULT_MESSAGES`, add them.
+- New `pl-time-slots` shows the free times of a day to book one. If someone else takes the chosen time, it clears the choice and says so.
+- `PL_MESSAGES` has new texts: `done`, `failed`, `actionFailed`, `morning`, `afternoon`, `evening`, `slotTaken`, `slotLost` and `noSlots`. If you provide your own object without `...PL_DEFAULT_MESSAGES`, add them.
 - There is a new token, `--pl-z-behind`.
 - Everything above follows the reduced motion setting.
 

@@ -34,7 +34,7 @@ import {
   providePlyra,
 } from '@plyra/ui';
 import { DOCS } from './content';
-import { CURRENT, EARLIER } from './versions';
+import { ANGULAR, CURRENT, EARLIER } from './versions';
 
 const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-');
 const page = (label: string, route: string): PlNavItem => ({ label, route });
@@ -271,8 +271,12 @@ class Root {
   protected readonly palette = signal(false);
   protected readonly version = CURRENT;
   protected readonly versions: PlMenuItem[] = [
-    { id: '', label: `${CURRENT} (latest)`, checked: true },
-    ...EARLIER.map((v) => ({ id: v.url, label: v.version, checked: false })),
+    { id: '', label: `${CURRENT} (latest) · Angular ${ANGULAR}`, checked: true },
+    ...EARLIER.map((v) => ({
+      id: v.url,
+      label: `${v.version} · Angular ${v.angular}`,
+      checked: false,
+    })),
   ];
   protected readonly modes = [
     { value: 'light' as const, label: 'Light' },

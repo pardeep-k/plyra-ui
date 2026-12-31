@@ -1,6 +1,15 @@
 # Installation
 
-Plyra works with Angular 21.2 or later, and with Angular 22. It uses Angular CDK for overlays and focus handling, and no other UI library.
+## Angular versions
+
+| Plyra           | Angular                  |
+| --------------- | ------------------------ |
+| 1.0.1 and later | 21.2 or later, and 22    |
+| 1.0.0           | 21.2 or later, before 22 |
+
+Angular 20 and earlier are not supported. Update Angular first: npm stops the install when the versions do not match.
+
+Plyra uses Angular CDK for overlays and focus handling, and no other UI library.
 
 ## Get the package
 

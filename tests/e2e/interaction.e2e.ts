@@ -684,7 +684,9 @@ test('version menu opens the same page in the docs of an earlier version', async
   await page.goto('/components/button');
   await page.getByRole('button', { name: /^Version/ }).press('Enter');
   const menu = page.getByRole('menu', { name: 'Version' });
-  await expect(menu.getByRole('menuitemcheckbox', { name: /latest/ })).toBeChecked();
-  await menu.getByRole('menuitemcheckbox', { name: '1.0.0' }).press('Enter');
+  await expect(
+    menu.getByRole('menuitemcheckbox', { name: /latest.*Angular 21, 22/ }),
+  ).toBeChecked();
+  await menu.getByRole('menuitemcheckbox', { name: '1.0.0 · Angular 21' }).press('Enter');
   await expect(page).toHaveURL(`${earlier}/components/button`);
 });

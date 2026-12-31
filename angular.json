@@ -40,7 +40,11 @@
             "browser": "projects/docs/src/main.ts",
             "tsConfig": "projects/docs/tsconfig.app.json",
             "styles": [
-              "node_modules/@fontsource-variable/archivo/wdth.css",
+              "node_modules/@fontsource/poppins/400.css",
+              "node_modules/@fontsource/poppins/500.css",
+              "node_modules/@fontsource/poppins/600.css",
+              "node_modules/@fontsource/poppins/700.css",
+              "node_modules/@fontsource-variable/archivo/index.css",
               "projects/plyra/styles/plyra.css",
               "projects/plyra/styles/utilities.css",
               "projects/docs/src/docs.css"

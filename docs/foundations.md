@@ -20,7 +20,7 @@ Use `--pl-on-primary` for text on `--pl-primary`, and `--pl-primary-fg` for prim
 
 ## Typography
 
-Archivo at normal width sets all working text. Headings use its wider cut. Body text is 14px; form text is at least 16px on touch screens, so phones do not zoom in.
+Poppins sets all text. Numbers that must line up, in tables and statistics, use `font-numeric`, which is Archivo, because the digits of Poppins have different widths. Body text is 14px; form text is at least 16px on touch screens, so phones do not zoom in.
 
 - `pl-display-1` and `pl-display-2` for landing pages
 - `pl-h1` to `pl-h6` for headings; choose the element by outline, and the class by size

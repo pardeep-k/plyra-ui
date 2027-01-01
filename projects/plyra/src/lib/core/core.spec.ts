@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { contrastRatio, createBrand, createIntent, createScale, isHexColor } from './color';
+import { PL_PRESETS } from './presets';
 import { PlTheme, providePlyra } from './theme';
 import { PL_FOUNDATIONS, PL_THEMES } from './tokens';
 
@@ -161,6 +162,31 @@ describe('PlTheme', () => {
     expect(root.dataset['plAction']).toBe('ink');
     start({ action: 'brand' });
     expect(root.dataset['plAction']).toBe('brand');
+  });
+  it('starts from a preset, and lets the app change single values', () => {
+    const theme = start({
+      preset: 'cobalt',
+      density: 'spacious',
+      colors: { primary: '#c2185b' },
+      tokens: { 'radius-md': '9px' },
+    });
+    expect(theme.density()).toBe('spacious');
+    expect(theme.colors()).toEqual({ primary: '#c2185b', neutral: '#5a6b8a' });
+    expect(theme.tokens()).toEqual({ ...PL_PRESETS.cobalt.tokens, 'radius-md': '9px' });
+    theme.setColor('primary', '#000000');
+    theme.action.set('brand');
+    theme.reset();
+    expect(theme.colors().primary).toBe('#c2185b');
+    expect(theme.action()).toBe('ink');
+  });
+  it('keeps a density the person chose over the one in the preset', () => {
+    localStorage.setItem('pl-theme', '{"density":"comfortable"}');
+    expect(start({ preset: 'cobalt' }).density()).toBe('comfortable');
+  });
+  it('only uses tokens that exist in presets', () => {
+    const known = Object.values(PL_FOUNDATIONS).flatMap((group) => Object.keys(group));
+    for (const { tokens } of Object.values(PL_PRESETS))
+      for (const name of Object.keys(tokens ?? {})) expect(known).toContain(name);
   });
   it('skips a colour that is not hex', () => {
     const theme = start();

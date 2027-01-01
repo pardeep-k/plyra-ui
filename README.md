@@ -28,6 +28,14 @@
 You need Angular 21.2 or later, or Angular 22.
 
 ```bash
+ng add @plyra/ui
+```
+
+This installs Plyra with the Angular CDK that matches your version, adds the styles and the provider, and asks which look to start from.
+
+To do it by hand instead:
+
+```bash
 npm install @plyra/ui @angular/cdk@22
 ```
 
@@ -96,16 +104,17 @@ npm ci
 npm start            # documentation and playground on http://localhost:4300
 ```
 
-| Command              | Does                                                                              |
-| -------------------- | --------------------------------------------------------------------------------- |
-| `npm run generate`   | Builds tokens, API data and guides                                                |
-| `npm run build`      | Builds the library to `dist/plyra` and the site to `dist/docs`                    |
-| `npm run typecheck`  | Checks types and templates                                                        |
-| `npm run check:css`  | Finds raw colours and unknown tokens                                              |
-| `npm run check:docs` | Finds components without complete documentation, and updates the checklist        |
-| `npm test`           | Unit tests                                                                        |
-| `npm run test:e2e`   | Browser and accessibility tests; run `npx playwright install chromium` once first |
-| `npm run verify`     | All of the above, in order                                                        |
+| Command                | Does                                                                              |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| `npm run generate`     | Builds tokens, API data and guides                                                |
+| `npm run build`        | Builds the library to `dist/plyra` and the site to `dist/docs`                    |
+| `npm run typecheck`    | Checks types and templates                                                        |
+| `npm run check:css`    | Finds raw colours and unknown tokens                                              |
+| `npm run check:docs`   | Finds components without complete documentation, and updates the checklist        |
+| `npm run check:ng-add` | Tests `ng add` on new applications                                                |
+| `npm test`             | Unit tests                                                                        |
+| `npm run test:e2e`     | Browser and accessibility tests; run `npx playwright install chromium` once first |
+| `npm run verify`       | All of the above, in order                                                        |
 
 Read more: [Architecture](docs/architecture.md) · [Theming](docs/theming.md) · [Accessibility](docs/accessibility.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 

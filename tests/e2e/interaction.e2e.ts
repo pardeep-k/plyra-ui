@@ -609,6 +609,21 @@ test('theme-builder writes settings for the chosen colour', async ({ page }) => 
   await expect(page.locator('pl-code-block')).toContainText("primary: '#c2185b'");
 });
 
+test('theme-builder states every value once a preset is changed', async ({ page }) => {
+  await page.goto('/theme-builder');
+  const code = page.locator('main pl-code-block');
+  await page.getByRole('button', { name: 'Cobalt' }).click();
+  await expect(code).toContainText("preset: 'cobalt'");
+  await page.getByRole('textbox', { name: 'Primary colour', exact: true }).fill('#c2185b');
+  await expect(code).not.toContainText('preset:');
+  await expect(code).toContainText("density: 'compact'");
+  await expect(code).toContainText("'radius-md': '4px'");
+  await expect(page.getByRole('button', { name: 'Cobalt' })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
+});
+
 test('search opens with Ctrl+K and goes to a page, and the display settings last', async ({
   page,
 }) => {
@@ -668,7 +683,7 @@ test('a palette can be tried on the whole site, and reaches parts with their own
 }) => {
   await page.goto('/theme-builder');
   await page.getByRole('button', { name: 'Cobalt' }).click();
-  await expect(page.locator('main pl-code-block')).toContainText("neutral: '#5a6b8a'");
+  await expect(page.locator('main pl-code-block')).toContainText("preset: 'cobalt'");
   await page.getByRole('button', { name: 'Use on this whole site' }).click();
   const read = (role: string) =>
     page.evaluate((name) => {

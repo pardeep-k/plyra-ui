@@ -13,6 +13,7 @@ import {
   DestroyRef,
 } from '@angular/core';
 import { PlBrandColors, createBrand } from './color';
+import { PL_PRESETS, PlPreset } from './presets';
 
 export type PlThemeMode = 'light' | 'dark' | 'system';
 export type PlContrast = 'standard' | 'high' | 'system';
@@ -21,6 +22,8 @@ export type PlAction = 'ink' | 'brand';
 export type PlDensity = 'comfortable' | 'compact' | 'spacious';
 
 export interface PlThemeConfig {
+  /** A ready-made look to start from. Anything else you set here wins over it. */
+  preset?: PlPreset;
   mode?: PlThemeMode;
   contrast?: PlContrast;
   density?: PlDensity;
@@ -41,10 +44,23 @@ export const PL_THEME_CONFIG = new InjectionToken<PlThemeConfig>('PL_THEME_CONFI
 const pick = <T extends string>(value: unknown, allowed: readonly T[], fallback: T): T =>
   allowed.includes(value as T) ? (value as T) : fallback;
 
+/* Colours and tokens merge one by one, so an app can keep a preset and change a single value. */
+function withPreset(config: PlThemeConfig): PlThemeConfig {
+  const preset = config.preset && PL_PRESETS[config.preset];
+  if (!preset) return config;
+  return {
+    ...config,
+    density: config.density ?? preset.density,
+    action: config.action ?? preset.action,
+    colors: { ...preset.colors, ...config.colors },
+    tokens: { ...preset.tokens, ...config.tokens },
+  };
+}
+
 /** Switches theme, contrast, density, brand colours and tokens at runtime. */
 @Injectable({ providedIn: 'root' })
 export class PlTheme {
-  private readonly config = inject(PL_THEME_CONFIG);
+  private readonly config = withPreset(inject(PL_THEME_CONFIG));
   private readonly document = inject(DOCUMENT);
   private readonly key = this.config.storageKey === undefined ? 'pl-theme' : this.config.storageKey;
   private readonly nonce = inject(CSP_NONCE, { optional: true });

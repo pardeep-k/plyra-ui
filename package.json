@@ -9,6 +9,7 @@
     "generate": "node scripts/build-tokens.mjs && node scripts/build-utilities.mjs && node scripts/build-api.mjs",
     "check:css": "node scripts/check-css.mjs",
     "check:docs": "node scripts/check-docs.mjs",
+    "check:ng-add": "node --test scripts/check-ng-add.mjs",
     "check:consumer": "node scripts/check-consumer.mjs",
     "build:lib": "npm run generate && ng build plyra",
     "build:docs": "npm run generate && ng build docs",
@@ -17,7 +18,7 @@
     "typecheck": "ngc -p tsconfig.json --noEmit",
     "test": "ng test plyra --watch=false",
     "test:e2e": "playwright test",
-    "verify": "npm run generate && npm run check:css && npm run check:docs && npm run check:format && npm run typecheck && npm test && npm run build && npm run test:e2e",
+    "verify": "npm run generate && npm run check:css && npm run check:docs && npm run check:format && npm run typecheck && npm test && npm run check:ng-add && npm run build && npm run test:e2e",
     "format": "prettier --write .",
     "check:format": "prettier --check ."
   },

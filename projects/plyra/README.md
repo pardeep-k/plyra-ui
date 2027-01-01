@@ -7,6 +7,14 @@ A design system for Angular 21.2 or later and Angular 22: tokens, accessible com
 ## Install
 
 ```bash
+ng add @plyra/ui
+```
+
+This installs Plyra with the Angular CDK that matches your version, adds the styles and the provider, and asks which look to start from.
+
+To do it by hand instead:
+
+```bash
 npm install @plyra/ui @angular/cdk@22
 ```
 

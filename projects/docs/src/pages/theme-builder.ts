@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
+  PL_PRESETS,
   PL_THEMES,
   PlAction,
   PlAlert,
@@ -13,6 +14,7 @@ import {
   PlField,
   PlInput,
   PlPage,
+  PlPreset,
   PlProgressBar,
   PlSlider,
   PlSplitLayout,
@@ -31,21 +33,31 @@ import {
 
 interface Preset {
   name: string;
+  /** Its name in the library, when an app can ask for it with `preset`. */
+  id?: PlPreset;
   colors: PlBrandColors;
   action: PlAction;
+  density: PlDensity;
+  radius: number;
+  font: string;
 }
 const DEFAULTS = { primary: '#5236e0', secondary: '#595959', tertiary: '#703362', neutral: '' };
+const SHAPE = { density: 'comfortable' as PlDensity, radius: 10, font: '' };
 const PRESETS: Preset[] = [
-  { name: 'White and ink', colors: {}, action: 'ink' },
-  { name: 'Violet', colors: {}, action: 'brand' },
-  {
-    name: 'Cobalt',
-    colors: { primary: '#1f5fd6', neutral: '#5a6b8a' },
-    action: 'ink',
-  },
-  { name: 'Harbour', colors: { primary: '#0a7d94', neutral: '#3f6f80' }, action: 'brand' },
-  { name: 'Forest', colors: { primary: '#1d7a46', neutral: '#5f7a4a' }, action: 'brand' },
-  { name: 'Berry', colors: { primary: '#b0246b', neutral: '#7a5a70' }, action: 'ink' },
+  { name: 'White and ink', colors: {}, action: 'ink', ...SHAPE },
+  { name: 'Violet', colors: {}, action: 'brand', ...SHAPE },
+  ...(Object.keys(PL_PRESETS) as PlPreset[]).map((id) => {
+    const { colors = {}, action = 'ink', density = SHAPE.density, tokens = {} } = PL_PRESETS[id];
+    return {
+      id,
+      name: id[0].toUpperCase() + id.slice(1),
+      colors,
+      action,
+      density,
+      radius: parseInt(tokens['radius-md'] ?? `${SHAPE.radius}`),
+      font: tokens['font-sans'] ?? SHAPE.font,
+    };
+  }),
 ];
 
 @Component({
@@ -71,10 +83,10 @@ const PRESETS: Preset[] = [
   ],
   template: `<pl-page
     heading="Theme builder"
-    description="Start from a palette or your own colours, see them on real components, then copy the settings."
+    description="Start from a preset or your own colours, see them on real components, then copy the settings."
     width="wide"
   >
-    <div class="docs-presets" role="group" aria-label="Palettes">
+    <div class="docs-presets" role="group" aria-label="Presets">
       @for (p of presets; track p.name) {
         <button plButton [attr.aria-pressed]="chosen(p)" (click)="apply(p)">
           <span class="docs-preset-dots" aria-hidden="true" [style]="dots(p)"></span>{{ p.name }}
@@ -221,12 +233,18 @@ export class ThemeBuilder {
     const want: Record<string, string> = { ...DEFAULTS, ...p.colors };
     return (
       this.action() === p.action &&
+      this.density() === p.density &&
+      this.radius() === p.radius &&
+      this.font() === p.font &&
       Object.entries(want).every(([name, hex]) => this.colors()[name] === hex)
     );
   }
   protected apply(p: Preset): void {
     this.colors.set({ ...DEFAULTS, ...p.colors });
     this.action.set(p.action);
+    this.density.set(p.density);
+    this.radius.set(p.radius);
+    this.font.set(p.font);
   }
   protected dots(p: Preset): Record<string, string> {
     const v = this.look(p.colors, p.action, false);
@@ -291,11 +309,17 @@ export class ThemeBuilder {
   protected readonly code = computed(() => {
     const line = (o: [string, unknown][]) =>
       `{ ${o.map(([k, v]) => `${/^\w+$/.test(k) ? k : `'${k}'`}: '${v}'`).join(', ')} }`;
-    const parts = [`mode: 'system'`, `density: '${this.density()}'`];
+    const preset = PRESETS.find((p) => p.id && this.chosen(p));
+    const parts = [`mode: 'system'`];
+    if (preset) return this.snippet([...parts, `preset: '${preset.id}'`]);
+    parts.push(`density: '${this.density()}'`);
     if (this.changed().length) parts.push(`colors: ${line(this.changed())}`);
     if (this.action() === 'brand') parts.push(`action: 'brand'`);
     if (Object.keys(this.tokens()).length)
       parts.push(`tokens: ${line(Object.entries(this.tokens()))}`);
-    return `import { providePlyra } from '@plyra/ui';\n\nprovidePlyra({\n${parts.map((p) => `  ${p},`).join('\n')}\n});`;
+    return this.snippet(parts);
   });
+  private snippet(parts: string[]): string {
+    return `import { providePlyra } from '@plyra/ui';\n\nprovidePlyra({\n${parts.map((p) => `  ${p},`).join('\n')}\n});`;
+  }
 }

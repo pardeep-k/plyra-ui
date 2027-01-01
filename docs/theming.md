@@ -19,6 +19,7 @@ providePlyra({
 
 | Option       | Values                                                                               | Notes                                           |
 | ------------ | ------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| `preset`     | `cobalt`, `harbour`, `forest`, `berry`                                               | A look to start from                            |
 | `mode`       | `light`, `dark`, `system`                                                            | `system` follows the device                     |
 | `contrast`   | `standard`, `high`, `system`                                                         | `system` follows the device                     |
 | `density`    | `compact`, `comfortable`, `spacious`                                                 | Control heights and padding                     |
@@ -26,6 +27,30 @@ providePlyra({
 | `action`     | `ink`, `brand`                                                                       | Main buttons: near black, or the primary colour |
 | `tokens`     | Any token without `--pl-`                                                            | Used as given                                   |
 | `storageKey` | Text or `null`                                                                       | Where the person's choice is saved              |
+
+## Start from a preset
+
+A preset sets colours, corners, density and font together.
+
+```typescript
+providePlyra({ preset: 'cobalt' });
+```
+
+| Preset    | Accent | Main button    | Corners | Density     | Font    |
+| --------- | ------ | -------------- | ------- | ----------- | ------- |
+| None      | Violet | Near black     | 10px    | Comfortable | Poppins |
+| `cobalt`  | Blue   | Near black     | 4px     | Compact     | Archivo |
+| `harbour` | Teal   | Primary colour | 10px    | Comfortable | Poppins |
+| `forest`  | Green  | Primary colour | 6px     | Comfortable | Poppins |
+| `berry`   | Pink   | Near black     | 14px    | Spacious    | Poppins |
+
+Anything else you set wins over the preset, one value at a time. This keeps Cobalt's greys and corners with your own brand colour:
+
+```typescript
+providePlyra({ preset: 'cobalt', colors: { primary: '#0b6e4f' } });
+```
+
+A density that someone already chose in your application also wins. `PL_PRESETS` holds the values, if you want to build your own from one.
 
 ## Choose a palette
 

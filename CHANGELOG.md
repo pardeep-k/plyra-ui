@@ -2,6 +2,13 @@
 
 Changes are listed for people who upgrade. Versions follow the policy in the [contribution guidelines](/guide/contributing).
 
+## 1.3.0
+
+- `ng add @plyra/ui` sets up an application with one command. It installs the matching Angular CDK, adds the styles and the provider, and asks which look to start from.
+- `providePlyra` has a new `preset` option: `cobalt`, `harbour`, `forest` or `berry`. Each sets colours, corners, density and font together, and your own settings win over it. `PL_PRESETS` holds the values.
+- The theme builder starts from the same presets.
+- **Check your `package.json`:** npm no longer adds `@angular/cdk` by itself, because it could pick a version for a newer Angular. Plyra still needs it. If `@angular/cdk` is not in your dependencies, add the version that matches your Angular.
+
 ## 1.2.0
 
 - The default font is now Poppins. Apps that load only Archivo keep it. Load Poppins as the installation guide shows, or set the `font-sans` token.

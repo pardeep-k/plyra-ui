@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "PlyraNgAdd",
+  "title": "Plyra ng-add options",
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "The application to add Plyra to.",
+      "$default": { "$source": "projectName" }
+    },
+    "preset": {
+      "type": "string",
+      "description": "The look to start from.",
+      "default": "default",
+      "enum": ["default", "cobalt", "harbour", "forest", "berry"],
+      "x-prompt": {
+        "message": "Which look do you want to start from?",
+        "type": "list",
+        "items": [
+          { "value": "default", "label": "Default: white, near-black buttons, violet accents" },
+          { "value": "cobalt", "label": "Cobalt: blue, compact, small corners, Archivo font" },
+          { "value": "harbour", "label": "Harbour: teal, coloured buttons" },
+          { "value": "forest", "label": "Forest: green, coloured buttons, smaller corners" },
+          { "value": "berry", "label": "Berry: pink, spacious, large corners" }
+        ]
+      }
+    },
+    "fonts": {
+      "type": "boolean",
+      "description": "Install the Poppins and Archivo fonts. Without them Plyra uses the system font.",
+      "default": true,
+      "x-prompt": "Add the Poppins and Archivo fonts?"
+    },
+    "utilities": {
+      "type": "boolean",
+      "description": "Add the utility classes, such as pl-p-4.",
+      "default": false,
+      "x-prompt": "Add the utility classes, such as pl-p-4?"
+    }
+  }
+}

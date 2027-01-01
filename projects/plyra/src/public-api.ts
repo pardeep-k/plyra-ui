@@ -1,5 +1,6 @@
 export * from './lib/core/tokens';
 export * from './lib/core/color';
+export * from './lib/core/presets';
 export * from './lib/core/theme';
 export * from './lib/core/messages';
 export * from './lib/core/a11y';

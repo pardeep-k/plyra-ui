@@ -1,6 +1,14 @@
-/* Installs the built library in a new Angular app and builds the getting started guide with it. Run `npm run build:lib` first, then pass an Angular version: `node scripts/check-consumer.mjs 22`. */
+/* Installs the built library in a new Angular app, by hand and with `ng add`, and builds the getting started guide with it. Run `npm run build:lib` first, then pass an Angular version: `node scripts/check-consumer.mjs 22`. */
 import { execSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 const major = process.argv[2] ?? '';
@@ -19,20 +27,25 @@ try {
     work,
   );
   const consumer = join(work, 'consumer');
+  const added = join(work, 'added');
+  cpSync(consumer, added, { recursive: true, verbatimSymlinks: true });
   // A plain install, so npm refuses it when the version range does not cover this Angular.
   run(`npm install "${join(work, pack)}" @angular/cdk@${major}`, consumer);
-  const src = (name) => join(consumer, 'src/app', name);
-  writeFileSync(src('app.ts'), app);
-  writeFileSync(src('new-order.ts'), page);
-  writeFileSync(
-    src('app.routes.ts'),
-    `import { Routes } from '@angular/router';
+  const writeGuide = (root) => {
+    const src = (name) => join(root, 'src/app', name);
+    writeFileSync(src('app.ts'), app);
+    writeFileSync(src('new-order.ts'), page);
+    writeFileSync(
+      src('app.routes.ts'),
+      `import { Routes } from '@angular/router';
 import { NewOrder } from './new-order';
 export const routes: Routes = [{ path: '', component: NewOrder }];
 `,
-  );
+    );
+  };
+  writeGuide(consumer);
   writeFileSync(
-    src('app.config.ts'),
+    join(consumer, 'src/app/app.config.ts'),
     `import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { providePlyra } from '@plyra/ui';
@@ -49,7 +62,23 @@ export const appConfig: ApplicationConfig = {
   ];
   writeFileSync(join(consumer, 'angular.json'), JSON.stringify(config));
   run('npx ng build', consumer);
-  console.log(`Consumer: the packed library installs and builds with Angular ${major}.`);
+
+  run(`npx ng add "${join(work, pack)}" --skip-confirmation --defaults --preset=cobalt`, added);
+  const text = (file) => readFileSync(join(added, file), 'utf8');
+  const cdk = JSON.parse(text('node_modules/@angular/cdk/package.json')).version;
+  if (cdk.split('.')[0] !== major) throw new Error(`ng add installed CDK ${cdk}`);
+  if (!text('src/app/app.config.ts').includes("preset: 'cobalt'"))
+    throw new Error('ng add did not provide Plyra');
+  writeGuide(added);
+  run('npx ng build', added);
+  const css = readdirSync(join(added, 'dist'), { recursive: true }).find((f) =>
+    /styles.*\.css$/.test(f),
+  );
+  if (!css || !text(join('dist', css)).includes('--pl-primary'))
+    throw new Error('ng add did not add the styles');
+  console.log(
+    `Consumer: the packed library installs, adds itself and builds with Angular ${major}.`,
+  );
 } finally {
   rmSync(work, { recursive: true, force: true, maxRetries: 5 });
 }

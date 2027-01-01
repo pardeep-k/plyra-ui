@@ -192,7 +192,7 @@ export class Home {
   protected readonly tokens =
     Object.keys(PL_THEMES.light).length +
     Object.values(PL_FOUNDATIONS).reduce((n, group) => n + Object.keys(group).length, 0);
-  protected readonly install = 'npm install @plyra/ui @angular/cdk@22';
+  protected readonly install = 'ng add @plyra/ui';
 
   /** How far the numbers have counted, from 0 to 1. */
   private readonly counted = signal(1);

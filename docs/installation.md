@@ -11,13 +11,32 @@ Angular 20 and earlier are not supported. Update Angular first: npm stops the in
 
 Plyra uses Angular CDK for overlays and focus handling, and no other UI library.
 
+## Install with one command
+
+```bash
+ng add @plyra/ui
+```
+
+This installs Plyra with the Angular CDK that matches your version, adds the styles and the provider, and asks which look to start from.
+
+| Option        | Values                                            | Default                                        |
+| ------------- | ------------------------------------------------- | ---------------------------------------------- |
+| `--preset`    | `default`, `cobalt`, `harbour`, `forest`, `berry` | `default`. See [Theming](/guide/theming)       |
+| `--fonts`     | `true`, `false`                                   | `true`: installs Poppins and Archivo           |
+| `--utilities` | `true`, `false`                                   | `false`. See [Using classes](/guide/utilities) |
+| `--project`   | The name of an application                        | Needed when the workspace has several          |
+
+Running it again changes nothing that is already set up. To change the look later, edit `providePlyra`.
+
+The rest of this page does the same by hand. If you used the command, go straight to the last section.
+
 ## Get the package
 
 ```bash
 npm install @plyra/ui @angular/cdk@22
 ```
 
-The number after `cdk@` must match your Angular version, so use `@angular/cdk@21` with Angular 21.
+The number after `cdk@` must match your Angular version, so use `@angular/cdk@21` with Angular 21. Plyra does not work without it, and npm does not add it for you.
 
 ## Add the stylesheet
 
